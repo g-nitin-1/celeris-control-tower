@@ -1,0 +1,529 @@
+MKS AI/ML Hackathon · Phase 2
+Celeris Automobili Industrial
+Demand forecasting analysis
+===========================
+Second edition · 22 November 2026
+
+This edition replaces the first analysis, written earlier on 22 November. The first edition is kept
+in archive/analysis_first_edition_2026-11-22.txt, and analysis.html still shows it. Every count
+carried over was re-derived from the raw CSVs. This edition resolves the issues the first edition
+left open, adds the demand patterns and real events found since, and reports backtest results. All
+figures come from the code in celeris/ unless a section says otherwise.
+
+
+Summary
+=======
+
+- Most errors in the ERP extract can be corrected rather than dropped. The cleaned history has
+  244,185 SKU-region-months with known demand, against 240,407 usable months in the first-edition
+  benchmark. After cleaning, 99.38% of the stockout-ledger months with a recorded quantity match the
+  history exactly, up from 98.91%.
+- Three errors change demand itself, and the stockout ledger confirms each one. India Aftermarket
+  orders for July–December 2021 were recorded in packs of ten (385 rows). Negative quantities are
+  sign flips (491 rows). Some quantities were typed 10 or 100 times too large (368 rows).
+- The stockout ledger is incomplete. Electrical Assemblies months in the 2021–22 chip shortage that
+  have no ledger entry run at 0.73 times their normal level, so their shipments understate demand.
+- Several unusual patterns are real and must be modelled, not corrected: buying ahead of the 9% price
+  rise of January 2023, a strike at Nexon Motor Group in Europe (−80%), the Red Sea shipping delays,
+  a capacity increase at Helios Auto Parts in India (+17%), the Middle East & Africa launch ramp,
+  235 one-off large orders, 23 account switches and 16 lost accounts that remain in the test file.
+- Every region has a holiday dip. Lunar New Year and Ramadan move between months, and both start in
+  late January 2028.
+- We backtested on three 19-month windows that start in November, like the real forecast. The
+  submitted model blends two global LightGBM models, which also read the provided macro
+  indicators, with the order-cycle method, then anchors its overall level to the order-cycle total.
+  It scores 30.0% pooled WAPE against 35.2% for the best classical method, with −3.7% bias, and
+  27.4% on the most recent window. Added up to family × region level it is also the most accurate
+  method (9.8% WAPE). The P10–P90 range contains 80.1% of actual values.
+
+
+The data
+========
+
+File                     Rows     Coverage
+───────────────────────  ───────  ─────────────────────────────────────────────────────────────
+train.csv                248,248  94 delivery months, January 2019 – October 2026
+test.csv                  58,219  19 months, November 2026 – May 2028; 595 SKUs, 3,068 series
+macro_indicators.csv         114  113 months, January 2019 – May 2028 (June 2022 appears twice)
+sku_master.csv               601  601 SKUs: 598 with sales history and 3 planned launches
+events_calendar.csv           68  Business events 2019–2028, including the forecast window
+inventory_stockouts.csv    5,830  Selected supply-constrained months, 2019–2026
+sample_submission.csv          5  Output format only
+
+- Middle East & Africa opened in January 2022, so its history has 58 months.
+- 3,083 SKU-region series have history. 3,058 of them continue into the test file with all 19
+  months; 25 ended earlier and are not in it. The test file adds 10 series for the three planned
+  launches, each starting in its launch month.
+- In the test file, every series has the customer and sales channel it last had in the history.
+- The brief says the data is synthetic. There is no public copy of it and no public scoring of the
+  forecast file, so backtests on the history are the only measure of accuracy.
+
+
+What needed cleaning
+====================
+
+Counts use the latest load of each ERP record unless marked raw. Categories overlap. The rules are in
+celeris/data.py, and every corrected row carries a flag saying what changed.
+
+Records, dates and labels
+-------------------------
+
+Issue                                  Rows       Fix
+─────────────────────────────────────  ─────────  ────────────────────────────────────────────────
+Repeated Record_ID (raw)                   3,682  Keep the latest Load_Timestamp. 2,946 are
+                                                  identical copies. 736 are revised versions loaded
+                                                  5–24 days after the first; 732 change the quantity.
+Date written in another format             9,821  Read seven formats, such as 2019/01, Jan-2019 and
+                                                  01/2019.
+Year or Month disagrees with Date            246  Keep Date (rule 1). Year/Month is one month later
+                                                  in 230 rows and 11 months off in 16.
+Date in 2062                                  30  A typo for 2026: the Year field says 2026 and the
+                                                  row was loaded the month after that 2026 month.
+SKU_ID not in AAA-999 form                 3,683  Upper-case, trim and pad: BSS6, bss-006 and
+                                                  BSS_006 all become BSS-006.
+Region label variant                       6,117  Map 24 variants to the six regions, including 205
+                                                  literal "NA" for North America.
+Region blank                                 737  Infer the region when exactly one fits the SKU,
+                                                  customer, channel and month: 723 recovered,
+                                                  14 dropped.
+Sales channel variant                      3,683  Map to the four channels.
+Customer spelling variant                  2,455  Match 220 spellings to the 12 accounts (case,
+                                                  spacing, "Inc." and one or two typos).
+Product family / description blank   1,228 / 982  Take both from sku_master.
+
+Every raw row was loaded in the month after its delivery month: 247,512 on the 1st–3rd and the
+revised versions later in that month. This is what confirms the 2062 typos and the Date-over-Year
+rule.
+
+Quantities, prices and invoices
+-------------------------------
+
+Issue                                Rows   Evidence                               Fix
+───────────────────────────────────  ─────  ─────────────────────────────────────  ────────────────
+India Aftermarket, Jul–Dec 2021:       385  Price exactly 10× the SKU's price, the  Units × 10
+quantity in packs of ten                    invoice balances, units about 0.1× the
+                                            series' usual level; ledger: units =
+                                            shipped ÷ 10
+Negative quantity                      491  Sizes are normal; ledger: units =       Flip the sign
+                                            −shipped
+Quantity typed 10× or 100× too large   368  Revenue ÷ price gives a normal          Revenue ÷ price
+                                            quantity; ledger confirms the 100×
+Missing quantity; revenue and        2,545  Revenue ÷ price is a whole number       Revenue ÷ price
+price present
+Missing quantity; zero price and       619  All 35,390 recorded zero orders have    Zero order
+zero revenue                                zero price and zero revenue
+Missing quantity and revenue           380  All in Latin America, Mar–May 2023,     Leave unknown
+                                            during the ERP migration
+Price in cents (100×)                  614  Revenue fits the true price; units      Price ÷ 100 *
+                                            normal
+Price and revenue 0.89× (Europe        498  Units normal; looks like euros entered  Revenue ÷ 0.89 *
+Direct OEM, Jan–Mar 2022)                   as dollars
+Revenue 10× too large                  425  Units normal                            Units × price *
+Small revenue typos                    311  Units normal; digits slipped            Units × price *
+Positive quantity with zero price      295  Units normal; revenue blank             SKU's price for
+                                                                                    that year *
+
+* Flagged in the cleaned data but not yet applied. The revenue views need these fixes; demand does
+  not. Prices are one USD price per SKU and year (rule 4), with July–December 2022 treated
+  separately for the 6% surcharge.
+
+The 1,718 invoices where units × price ≠ revenue are fully explained by the rows marked: 614 prices
+in cents, 425 revenues 10× too large, 368 quantities typed 10× or 100× and 311 small revenue typos.
+
+Result
+------
+
+- The cleaned panel has one row per month, SKU and region: 244,578 SKU-region-months. Demand is
+  known for 244,185 of them, including 36,145 zero orders. It is unknown for 393: the 379 Latin
+  America months lost in the migration that the ledger does not cover, and 14 months whose shipment
+  is smaller than the backorder carried into them.
+- After cleaning, 5,678 of the 5,714 ledger months with a recorded quantity match Shipped_Units
+  exactly. The other 36 are all packs-of-ten rows and are within 5 units, as expected when
+  quantities were rounded to whole packs.
+- Zero orders make up 14.5–15.3% of known months in every year. A missing month stays missing; it is
+  not treated as a zero (rule 3).
+
+Product master against transactions
+-----------------------------------
+
+- PMP-004 is in Advanced Manufacturing in all 524 history rows and all 114 test rows, but the master
+  says Power & Drive Systems. Every other Precision Machined Parts SKU is in Advanced Manufacturing,
+  so the master is the error.
+- BSS-018 has 16 rows before its listed June 2025 launch, 15 of them with units. They are kept and
+  flagged.
+- No SKU sells after its end-of-life month, every SKU in the history is in the master, and the
+  descriptions agree.
+
+
+Shipments versus demand
+=======================
+
+The stockout ledger balances exactly on all 5,830 rows: requested + carried in − shipped −
+backordered = lost.
+
+Stockout ledger                Units
+─────────────────────────────  ───────
+Requested for the month        235,319
+Backorders carried in            3,948
+Total due                      239,267
+Shipped                        140,554
+Backordered to the next month   16,886
+Permanently lost                81,827
+
+The quantity-weighted fill rate is 58.74%. Semiconductor allocation accounts for 4,314 rows, all in
+Electrical Assemblies from March 2021 to September 2022, where 66% of requested units shipped. The
+Fill_Rate_Pct column does not follow its own formula (median gap 1.3 points, largest 93.4), so it is
+recomputed.
+
+Demand is taken in this order (rule 7):
+1. Where the ledger has the month, demand is its requested units: 5,804 months, plus 26 months that
+   exist only in the ledger.
+2. In the month after a ledger backorder, if the ledger has no row, demand is the shipment minus the
+   backorder carried in: 1,034 months. In 14 months the shipment is smaller than the backorder, and
+   demand is left unknown.
+3. Otherwise demand is the cleaned shipment.
+
+Unreported stockouts
+--------------------
+
+The ledger lists only some shortages. Each month below is compared with the same series' average in
+2019, 2023 and 2024:
+
+Months                                                      Count  Demand ÷ normal level
+──────────────────────────────────────────────────────────  ──────  ─────────────────────
+Electrical Assemblies, Mar 2021–Sep 2022, ledger requests    4,314  1.12
+Electrical Assemblies, Mar 2021–Sep 2022, no ledger entry    1,925  0.73
+Other families, same months, no ledger entry                40,217  1.02
+
+The unledgered Electrical Assemblies months fall short by about what the ledger's fill rate predicts
+(0.73 ÷ 0.66 ≈ 1.10, against 1.12 for the reported months). They are supply-constrained too. The
+panel keeps their shipments for the history views and flags them (shortage_unreported, 1,925 rows);
+the models treat their demand as unknown.
+
+
+Real events
+===========
+
+These patterns are genuine. They stay in the history, flagged, and are either modelled or kept out
+of the estimates they would distort.
+
+Event                              Evidence in the cleaned data                 Treatment
+─────────────────────────────────  ───────────────────────────────────────────  ────────────────────────
+COVID-19 lockdowns, 2020           Total demand fell to 51–53k units in April   Keep; do not treat 2020
+                                   and May 2020, about 58% below 2019           as a normal year
+Chip shortage, Electrical          Ledger: 66% of requested units shipped;      Use requested units;
+Assemblies, Mar 2021–Sep 2022      unledgered months at 0.73× normal            others unknown in training
+Middle East & Africa opening,      1.5k units in Jan 2022, 11.9k by Dec 2022,   Model the ramp; the
+Jan 2022                           steady since 2023                            region is mature now
+Buying ahead of the 9% price       Dec/Nov 1.04 against 0.87–0.94 in other      Flag Dec 2022–Jan 2023;
+rise, Jan 2023 (announced          years; Jan/Dec 0.79 against 1.04–1.11        keep out of seasonality
+15 Nov 2022)
+Latin America ERP migration,       380 of 1,426 quantities lost                 Unknown, not zero
+Mar–May 2023
+Nexon Motor Group strike,          −79.7% year on year; other European          Keep out of training;
+Europe, Oct–Nov 2023               customers −1.5%; no catch-up (+4.2% after)   guide for Orion 2027
+Red Sea disruption, Export to      −3.6% year on year against +5.2% for other   A delay, not a loss
+Europe and MEA, Jan–Mar 2024       exports; +10.6% in April–May
+Helios Auto Parts second line,     +17.4% year on year, Sep 2025–Oct 2026;      Permanent step: use the
+India, from Sep 2025               other Indian customers −3.4%                 level since Sep 2025
+One-off large orders               235 months above 5× the series' median in    Keep and flag; cap
+                                   monthly-ordering series; 0.54% of units;     when training
+                                   no dip before or after
+Account switches                   23 series; volume 0.52–2.15× after the       Estimate the level from
+                                   switch; cadence unchanged; 6 in 2025         after the switch
+Lost accounts                      16 test series end with 10–19 zero months,   Forecast zero
+                                   e.g. HYD-081, PTC-002, THM-015 and ELA-040
+                                   in North America
+Changes in ordering cadence        125 of 2,249 series changed order-frequency  Use the recent cadence
+                                   band between 2019–21 and 2024–26
+
+Not yet tested: the catalogue rebrand (Oct 2019), the new Asia Pacific sales director (Jul 2023),
+Hannover Messe (Apr 2024), the CRM upgrade (Feb 2025) and the Pune dealer conference (Sep 2026).
+Price rises of 3.7–5% (2019–22, 2024–26) showed no buying ahead, so none is expected before the
+rises of January 2027 (4.5%) and January 2028 (4.0%).
+
+
+Demand patterns
+===============
+
+Seasonality
+-----------
+
+Average demand in each month divided by the series' mean for its year, 2023–2025:
+
+Region                Lowest months                            Calendar event
+────────────────────  ───────────────────────────────────────  ──────────────────────────
+Europe                August 0.52                              Summer plant shutdowns
+North America         July 0.63 (0.53–0.85 by customer)        Summer retooling weeks
+Asia Pacific          0.64–0.72 in the holiday month           Lunar New Year
+                      (0.82 in 2025, when it spanned two months)
+Middle East & Africa  0.83–0.90 in the Ramadan month in 2023,  Ramadan
+                      2025 and 2026
+Latin America         December 0.79, January 0.83              None recorded
+India                 January 0.86                             None recorded
+
+Lunar New Year and Ramadan move. In the forecast window, Lunar New Year falls on 6–15 February 2027
+and 26 January–4 February 2028; Ramadan on 8 February–9 March 2027 and 28 January–26 February 2028.
+A same-month-last-year forecast will miss January 2028, so the model uses holiday days per region
+and month.
+
+The move to electric vehicles
+-----------------------------
+
+Average demand per active SKU-region-month (2026 is January–October):
+
+Powertrain    2019  2020  2021  2022  2023  2024  2025  2026
+────────────  ────  ────  ────  ────  ────  ────  ────  ────
+EV             1.6   6.8  15.9  18.2  27.6  42.1  43.7  43.7
+ICE           72.2  51.6  70.6  48.8  43.3  42.8  39.9  41.2
+Universal     52.1  42.2  60.8  46.2  47.1  50.1  48.0  49.6
+
+EV demand per series grew more than twentyfold and has been flat since 2024, as has the EV adoption
+index (about 86–93). Combustion-only demand fell by about 40% and has also levelled off.
+
+Intermittency and ordering cadence
+----------------------------------
+
+Class (Syntetos–Boylan, last 24 months)   Series
+────────────────────────────────────────  ──────
+Smooth                                     2,208
+Intermittent                                 761
+Erratic                                       72
+Lumpy                                         17
+No demand                                     25
+
+Ordering cadence (last 36 months)         Series
+────────────────────────────────────────  ──────
+Every month                                2,222
+Every 2 months                               287
+Every 3 months                               234
+Irregular                                    248
+Too short to classify                         92
+
+Most intermittent series belong to customers who order every second or third month. Forecasts that
+know the order phase beat smoothing, which spreads units into months when those customers seldom
+order.
+
+
+Macroeconomic indicators
+========================
+
+Cleaning (outputs/analysis/macro_fixes.csv):
+- June 2022 appears twice. The later row is kept because it lies between its neighbours (PMI 52.7
+  and new vehicle orders 104.3, against 53.9 and 102.9 in the other row).
+- May 2023 PMI of 4.79 is a decimal shift for 47.9.
+- Auto production growth for 2019 is recorded as fractions (−0.015 for −1.5%) and is multiplied by
+  100.
+- Five missing cells are filled by linear interpolation.
+
+Lead/lag screen. Family demand growth is year-over-year growth on series present in both months.
+Indicators are year-over-year changes: points for PMI and capacity utilisation, percent for the
+indices, and auto production growth as given. For each family the strongest Spearman correlation
+over 8 indicators and leads of 1–6 months is chosen on 2020–2022, then checked on January 2023 –
+October 2026. The full grid is in outputs/analysis/macro_lead_lag.csv, ready for the heatmap view.
+
+Family                    Chosen on 2020–22       Lead  2020–22  2023–26  Strongest in 2023–26
+────────────────────────  ──────────────────────  ────  ───────  ───────  ───────────────────────────
+Brake & Safety Systems    Capacity utilisation       6    −0.79    +0.58  Fuel price, 1 month, −0.74
+Chassis & Structural      Auto production growth     3    +0.79    +0.75  Auto production, 4, +0.80
+Electrical Assemblies     New vehicle orders         1    +0.83    +0.69  Capacity utilisation, 1, +0.89
+Hydraulic Systems         New vehicle orders         1    +0.95    +0.75  New vehicle orders, 3, +0.91
+Powertrain Components     New vehicle orders         1    +0.80    +0.48  Capacity utilisation, 1, +0.84
+Precision Machined Parts  New vehicle orders         1    +0.83    +0.48  Capacity utilisation, 2, +0.88
+Thermal Management        Manufacturing PMI          1    +0.79    +0.56  Capacity utilisation, 2, +0.65
+
+The 2020–22 correlations are inflated by the shared COVID shock. Two links hold up: auto production
+growth three months earlier for Chassis & Structural, and new vehicle orders one month earlier for
+Hydraulic Systems. The Brake & Safety link reverses sign, so it is spurious. In 2023–26, capacity
+utilisation one or two months earlier is the strongest signal for four families, but that column
+picks the best of 48 options in-sample and flatters it. The lead structure is not stable over time.
+Because the structure shifts, the model does not hard-code one lead per family. LightGBM gets the
+change in every indicator from the forecast origin to one and three months before the target month,
+and learns which ones matter; in validation this cut its error by about 1.5 points. The first
+edition used different transforms and left the suspect values out, so its picks differ.
+
+
+The forecast file
+=================
+
+The file needs one non-negative whole number for each of the 58,219 test rows, with the columns
+Date, SKU_ID, Region and Units_Sold_Forecast in that order. Rules for specific rows:
+
+Rows   What                                          Rule
+─────  ────────────────────────────────────────────  ─────────────────────────────────────────────
+  156  After end of life: PTC-005 from Jun 2027      Zero (rule 5)
+       (72 rows), PMP-003 from Sep 2027 (54) and
+       THM-001 from Jan 2028 (30)
+  117  Three planned launches in 10 series           Start from the predecessor's level in the
+                                                     same region; all 10 have one. Split the
+                                                     overlap so demand is not counted twice.
+  304  16 lost accounts, 19 months each (6 in       Zero
+       North America, 5 in India)
+  124  Orion Driveline, North America, Jul–Aug 2027  Reduce for the retooling shutdown; the Nexon
+                                                     strike (−80%) is the closest guide
+    —  Lunar New Year and Ramadan                    Holiday days per region and month
+    —  Price rises, Jan 2027 and Jan 2028            No buying-ahead adjustment; revenue only
+
+New SKU and launch      Predecessor and last eligible month  New-SKU forecast rows  Predecessor rows after EOL
+──────────────────────  ───────────────────────────────────  ─────────────────────  ──────────────────────────
+PTC-029 · March 2027    PTC-005 · May 2027                   45 in 3 regions        72
+PMP-020 · June 2027     PMP-003 · August 2027                48 in 4 regions        54
+THM-012 · October 2027  THM-001 · December 2027              24 in 3 regions        30
+
+Headline forecast (version 4, submitted)
+----------------------------------------
+
+- 2.70 million units over the 19 months. The first 12 months (November 2026 – October 2027) total
+  1.731 million, 1.6% above the last 12 months of history. Every region is within 3% of last year;
+  Powertrain Components is the only family below it (−1.7%).
+- By month: 7–13% above last year from November 2026 to March 2027, when the previous winter was
+  weak; 2–4% above in April and May; 3–9% below the strong summer and autumn of 2026 from June to
+  October 2027.
+- The level anchor raised the model's total by 1.5%. Within the 19 months, the forecast eases from
+  spring to late 2027 in step with the provided macro path, in which capacity utilisation falls from
+  83.4 to 78.4 and dealer inventory days rise from 50 to 57. Holding the indicators flat (before the
+  anchor) gave up to 7.3% more in October 2027.
+
+
+Backtesting and model results
+=============================
+
+Protocol
+--------
+
+- Three windows of 19 months that start in November: Nov 2022–May 2024, Nov 2023–May 2025 and
+  Nov 2024–May 2026. Each forecast month lines up with the same calendar month in the real test.
+- Each window trains only on rows loaded by the third day after its last training month, using the
+  load timestamps. Ledger rows are assumed known at the monthly close.
+- The truth is estimated unconstrained demand from the cleaned panel. All methods are scored on the
+  same 168,160 SKU-region-months.
+- WAPE = 100 × Σ|forecast − actual| ÷ Σ actual. Bias = 100 × Σ(forecast − actual) ÷ Σ actual;
+  negative means under-forecasting. Forecasts are rounded to non-negative whole units first.
+- Model settings were chosen on separate, more recent validation splits, never on these windows.
+- Macro features use each window's recorded indicator values, as if the macro path were known in
+  advance. The real forecast is in the same position: the macro file covers the forecast window.
+
+Methods
+-------
+
+- Trailing 12 months: the average of the last 12 months.
+- Seasonal naïve: the same month last year.
+- Seasonal blend: up to three past same-month values averaged with the 12-month level.
+- Seasonal blend + order cycle: as above, but series that order every 2, 3 or 6 months get separate
+  on-phase and off-phase levels. These four match demand_benchmark.py.
+- Croston, SBA and TSB: textbook intermittent-demand methods (smoothed order size and interval, or
+  order probability), flat forecasts from the last 36 months.
+- LightGBM (global): one model for all series, trained on forecast origins from the 36 months
+  before the window, with newer origins weighted more (half-life 12 months). Features: recent
+  levels, same-month values from past years, order rate and phase, trailing zero months, series age,
+  region-month seasonality, holiday days, the change in each macro indicator from the origin to one
+  and three months before the target month, region, family, channel, customer and powertrain. It
+  predicts demand ÷ recent level with an L1 loss weighted by that level, which targets WAPE. A
+  second LightGBM with a Tweedie loss on raw demand is averaged in with equal weight; its errors
+  differ, so the average is more accurate than either. Training leaves out the Electrical Assemblies
+  months with unreported shortages and the months of one-off events: buying ahead of the January 2023
+  price rise (Dec 2022 – Feb 2023), the Nexon strike (Oct–Nov 2023, Nexon in Europe) and the Red Sea
+  delays (Jan–May 2024, exports to Europe and MEA). Quantile models at 0.1 and 0.9 give P10 and P90.
+- Blend: LightGBM and the order-cycle method mixed by ordering pattern. LightGBM's share is 100% for
+  irregular orderers, 80% for monthly orderers and 30% for customers who order every 2–3 months,
+  where the order-cycle method is stronger.
+- Level anchor (the submitted model): LightGBM carries the trend of its training period forward,
+  which biased the blend by −7.8% pooled. One factor per window rescales the blend so that its total
+  over the horizon equals the order-cycle total, which does not extrapolate trends. LightGBM still
+  decides how that total splits across series and months. Months before a launch, after end of life
+  or in lost accounts are left out of both totals. P10 and P90 are scaled by the same factor.
+
+Results
+-------
+
+WAPE % (bias %)                Nov 2022–May 2024  Nov 2023–May 2025  Nov 2024–May 2026  Pooled
+─────────────────────────────  ─────────────────  ─────────────────  ─────────────────  ─────────────
+Croston                        54.6 (−3.0)        51.5 (−6.1)        50.3 (+0.5)        52.1 (−2.9)
+SBA                            54.3 (−7.7)        51.5 (−10.7)       50.0 (−4.5)        51.9 (−7.6)
+TSB                            53.8 (−2.1)        50.9 (−6.1)        49.9 (+0.3)        51.5 (−2.7)
+Trailing 12 months             54.4 (−4.6)        50.9 (−6.7)        50.0 (+0.8)        51.7 (−3.5)
+Seasonal naïve                 43.1 (−5.0)        39.0 (−6.8)        36.4 (−0.7)        39.4 (−4.2)
+Seasonal blend                 40.8 (−4.8)        38.0 (−4.4)        35.3 (−2.8)        37.9 (−4.0)
+Seasonal blend + order cycle   38.8 (−3.4)        35.1 (−5.0)        31.9 (−2.6)        35.2 (−3.7)
+LightGBM (two-loss average)    33.5 (−11.8)       28.6 (−6.4)        27.4 (−3.4)        29.7 (−7.0)
+Blend before level anchor      33.6 (−9.5)        29.1 (−6.5)        27.3 (−3.3)        29.9 (−6.3)
+Blend, level-anchored          33.8 (−3.4)        29.2 (−5.0)        27.4 (−2.6)        30.0 (−3.7)
+
+The first model version (no macro features, an equal 50/50 blend, no anchor) scored 34.5%, 30.9%
+and 28.6% on the three windows: 31.2% pooled with −5.7% bias. The submitted version is more accurate
+on all three windows and less biased overall, although no setting was chosen on them.
+
+WAPE % added up, pooled        Order cycle  Blend before anchor  Blend, level-anchored
+─────────────────────────────  ───────────  ───────────────────  ─────────────────────
+SKU × region × month (rows)    35.2         29.9                 30.0
+Family × region × month        10.9         10.5                  9.8
+Total × month                   6.1          7.0                  5.2
+
+Without the anchor, the blend's bias made it less accurate than the order-cycle method once rows are
+added up. With the anchor, it is the most accurate method at every level.
+
+Pooled WAPE % by months ahead  1–3    4–6    7–12   13–19
+─────────────────────────────  ─────  ─────  ─────  ─────
+Seasonal blend + order cycle   35.7   33.6   34.2   36.5
+LightGBM (two-loss average)    28.7   28.3   29.5   31.0
+Blend, level-anchored          29.3   28.5   29.6   31.3
+
+Pooled WAPE % by region        Order cycle  LightGBM  Anchored blend  Its bias
+─────────────────────────────  ───────────  ────────  ──────────────  ────────
+North America                  31.8         26.6      27.0            −1.2
+Europe                         32.0         27.0      27.3            −4.0
+Asia Pacific                   33.0         27.9      28.1            −2.9
+India                          36.0         30.5      30.8            −3.6
+Latin America                  37.9         32.4      33.1            −1.6
+Middle East & Africa           47.1         39.4      39.4            −14.0
+
+By family, pooled WAPE for the anchored blend runs from 28.5% (Brake & Safety Systems) to 33.1%
+(Electrical Assemblies). By channel it runs from 28.1% (Aftermarket) to 33.1% (Export).
+
+P10–P90 range: 80.1% of actual values fall inside, against an 80% target; 10.0% fall below P10 and
+9.9% above P90. Coverage holds at 80–81% at every horizon. The range is on average 84% as wide as
+the actual units.
+
+What the results say
+--------------------
+
+- LightGBM and the blend beat every classical method in every window, at every horizon and in every
+  region, by about five points pooled.
+- The macro features help most for Electrical Assemblies, whose error fell by about 4 points; that
+  family tracks new vehicle orders and capacity utilisation closely.
+- The textbook intermittent-demand methods (Croston, SBA, TSB) score 51–52%, worse than repeating
+  last year. Most sparse demand here is a regular ordering rhythm, which they spread evenly across
+  months; the order-cycle method models the rhythm directly (35.2%).
+- LightGBM carries the trend of its training period forward, so on its own it under-forecast by up
+  to 12% in these growth windows. The level anchor cuts the pooled bias from −6.3% to −3.7% for 0.1
+  points of row-level WAPE, and makes the totals the most accurate of any method.
+- Middle East & Africa is the hardest region (40% WAPE, −13% bias). It was a young, fast-growing
+  market in the early windows; in more recent validation its bias is close to zero.
+- Forecasts add up across the hierarchy by construction: family, region and total forecasts are sums
+  of the SKU-region forecasts.
+
+
+How to reproduce
+================
+
+Run these from this folder with Python, pandas, NumPy and LightGBM:
+
+python3 run_backtest.py --set official   Backtest above, about 4.5 minutes; --no-gbm takes seconds.
+                                          Writes outputs/backtest/.
+python3 run_macro_screen.py               Macro cleaning and lead/lag screen; writes
+                                          outputs/analysis/.
+python3 run_forecast.py --label v4_2026-11-22
+                                          The forecast file; about 4 minutes. Writes
+                                          outputs/forecast/.
+python3 demand_benchmark.py               First-edition benchmark: the four classical methods on
+                                          windows starting Feb 2022, Sep 2023 and Apr 2025
+                                          (35.92% pooled WAPE for the order-cycle method).
+
+Local files
+-----------
+Cleaning, models and backtests   celeris/
+Backtest scores and predictions  outputs/backtest/
+Macro outputs                    outputs/analysis/
+Forecast files                   outputs/forecast/ (submission.csv is the latest version)
+Original project brief           problem_statement.txt, problem_statement.html
+CSV directory                    student_data (6)ee1afb6/student_data/

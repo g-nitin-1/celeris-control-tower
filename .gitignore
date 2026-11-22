@@ -1,0 +1,28 @@
+# Raw data: download the official ZIP and extract it here (see README)
+student_data*/
+*.zip
+
+# Organiser material
+Problem_Statement_Extended*.pdf
+problem_statement.txt
+problem_statement.html
+problem_statement_assets/
+
+# Internal working files (not part of the submission)
+progress.txt
+experiments/
+archive/
+submission/
+outputs/personal_backtest/
+analysis.html
+
+# Earlier forecast versions (kept locally)
+outputs/forecast/*_v1_*
+outputs/forecast/*_v2_*
+outputs/forecast/*_v3_*
+
+# Python and tooling
+__pycache__/
+.pytest_cache/
+*.pyc
+.streamlit/secrets.toml

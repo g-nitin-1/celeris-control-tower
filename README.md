@@ -1,0 +1,62 @@
+# Celeris demand forecasting & planning control tower
+
+MKS AI/ML Hackathon, Phase 2. The pipeline cleans the raw ERP extract, separates data errors from real events, forecasts unconstrained demand for November 2026 – May 2028 with P10/P50/P90 ranges, and feeds a planner dashboard.
+
+## Setup
+
+Python 3.10 or later.
+
+```bash
+pip install -r requirements.txt
+```
+
+Put the official data where the code expects it: extract `student_data (6)ee1afb6.zip` into this folder, so that `student_data (6)ee1afb6/student_data/train.csv` exists. The code finds any `*/student_data/` folder.
+
+## Run
+
+```bash
+python3 run_pipeline.py --label v1      # everything, about 10 minutes
+streamlit run dashboard/app.py          # the dashboard, at http://localhost:8501
+python3 -m pytest -q                    # 16 checks on cleaning, forecast and tables
+```
+
+`run_pipeline.py` runs these steps:
+
+1. Cleans the history.
+2. Writes the anomaly register and the data-quality report.
+3. Cleans and screens the macro indicators.
+4. Runs the official backtest.
+5. Builds the forecast and checks it against `test.csv`.
+6. Writes the tables the dashboard reads.
+
+`--skip-backtest --skip-forecast` rebuilds only the data tables, in about 20 seconds.
+
+The forecast file to submit is `outputs/forecast/submission.csv`: 58,219 rows of `Date, SKU_ID, Region, Units_Sold_Forecast`. Each build also keeps a labelled copy.
+
+## What is where
+
+| Path | Contents |
+|---|---|
+| `celeris/data.py` | Cleaning rules, with a flag for every fix. Demand is unconstrained: the stockout ledger's requested units where it has the month, otherwise shipments minus carried-in backorders. |
+| `celeris/classical.py` | Baselines: trailing 12 months, seasonal naïve, seasonal blend, order cycle, and Croston, SBA and TSB. |
+| `celeris/gbm.py` | Global LightGBM model: an L1 model and a Tweedie model averaged, with macro-indicator features and P10/P90 quantile models. |
+| `celeris/backtest.py` | Rolling-origin backtests: three 19-month windows that start in November, like the real forecast. Also the blend and level anchor. |
+| `celeris/forecast.py` | The final forecast plus business rules: end of life, lost accounts, launches from predecessors, the Orion shutdown. |
+| `celeris/anomalies.py`, `quality.py`, `profiles.py`, `export.py` | Anomaly register, data-quality report, series profiles and dashboard tables. |
+| `dashboard/` | Streamlit app. Five required views and six optional ones, with one set of filters (family, SKU, region, channel, customer) shared by every view. |
+| `outputs/` | Everything the pipeline writes. The dashboard reads only these files. |
+| `analysis.txt` | Findings, method and backtest results. |
+| `tests/` | pytest checks. |
+
+## Method in brief
+
+- **Cleaning.** Repeated loads, seven date formats, label variants and blank regions are fixed. So are quantities in packs of ten, sign flips and quantities typed ten or a hundred times too large; the stockout ledger confirms these. Price and currency errors are corrected. Missing months stay missing, not zero.
+- **Model.**
+  1. Two LightGBM models, one with an L1 loss on demand ÷ recent level and one with a Tweedie loss on raw demand, are averaged.
+  2. That average is blended with the order-cycle method according to each customer's ordering rhythm.
+  3. One factor anchors the overall level to the order-cycle total, because LightGBM alone carries the trend of its training period forward.
+- **Backtest, pooled over the three official windows.** WAPE is 30.0% against 35.2% for the best classical method. Bias is −3.7%. P10–P90 ranges contain 80.1% of actual values.
+
+## AI assistance
+
+This project was developed with the help of an AI coding assistant (Anthropic's Claude) for analysis, code and documentation. Every result was checked against the data.

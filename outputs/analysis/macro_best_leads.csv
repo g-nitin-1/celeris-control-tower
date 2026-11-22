@@ -1,0 +1,8 @@
+family,indicator,lead_months,rho_2020_22,rho_2023_26,best_2023_26
+Brake & Safety Systems,Industrial_Util_Rate_Pct,6,-0.787,0.58,"Fuel_Price_Index, lead 1, rho -0.74"
+Chassis & Structural,Auto_Production_YoY_Pct,3,0.787,0.749,"Auto_Production_YoY_Pct, lead 4, rho +0.80"
+Electrical Assemblies,New_Vehicle_Orders_Index,1,0.835,0.685,"Industrial_Util_Rate_Pct, lead 1, rho +0.89"
+Hydraulic Systems,New_Vehicle_Orders_Index,1,0.953,0.747,"New_Vehicle_Orders_Index, lead 3, rho +0.91"
+Powertrain Components,New_Vehicle_Orders_Index,1,0.8,0.479,"Industrial_Util_Rate_Pct, lead 1, rho +0.84"
+Precision Machined Parts,New_Vehicle_Orders_Index,1,0.826,0.481,"Industrial_Util_Rate_Pct, lead 2, rho +0.88"
+Thermal Management,ISM_Manufacturing_PMI,1,0.793,0.562,"Industrial_Util_Rate_Pct, lead 2, rho +0.65"

@@ -1,0 +1,50 @@
+file,check,rows_affected,action,example
+train.csv,repeated Record_ID: identical copy,2950,keep the latest load,
+train.csv,repeated Record_ID: revised version,732,keep the latest load (rule 2),
+train.csv,Date in another format,9821,parsed (7 formats),2019-01-01
+train.csv,Year/Month disagree with Date,246,kept Date (rule 1),
+train.csv,Date in 2062,30,corrected to 2026 from the Year field,2062-01
+train.csv,SKU_ID not in AAA-999 form,3683,"upper-cased, trimmed and padded",THM008
+train.csv,Region label variant,6117,mapped to the six regions,Latin-America
+train.csv,Region blank,737,"723 inferred, rest dropped",
+train.csv,Sales_Channel variant,3683,mapped to the four channels,direct oem
+train.csv,Customer_Name variant,2455,220 spellings matched to 12 accounts,Orion Drivline
+train.csv,Product_Family blank,1228,taken from sku_master,
+train.csv,SKU_Description blank,982,taken from sku_master,
+train.csv,Units_Sold with thousands separator,44,parsed,"9,600"
+train.csv,Units_Sold: missing quantity,2545,recovered as revenue / price,
+train.csv,Units_Sold: missing quantity with zero price and revenue,619,zero order,
+train.csv,Units_Sold: negative quantity,490,sign flipped,
+train.csv,"Units_Sold: quantity in packs of 10 (price 10x, invoice balances)",385,units x10,
+train.csv,Units_Sold: quantity typed 10x or 100x,368,used revenue / price,
+train.csv,Units_Sold unrecoverable,379,left unknown (not zero),
+train.csv,Unit_Price_USD: price in cents,614,divided by 100,
+train.csv,Unit_Price_USD: price in euros,498,replaced by the USD list price,
+train.csv,Unit_Price_USD: price per pack of 10,385,divided by 10,
+train.csv,Unit_Price_USD: price missing,295,SKU list price for the period,
+train.csv,Revenue_USD: euro invoice converted to USD,498,recomputed as units x price,
+train.csv,Revenue_USD: sign flipped with the quantity,490,recomputed as units x price,
+train.csv,Revenue_USD: revenue was 10x too large,425,recomputed as units x price,
+train.csv,Revenue_USD: revenue typo; recomputed,311,recomputed as units x price,
+train.csv,Revenue_USD: recomputed with the list price,295,recomputed as units x price,
+train.csv,Business_Unit differs from master (PMP-004),524,master corrected to Advanced Manufacturing,PMP-004
+test.csv,repeated keys,0,none found,
+test.csv,rows after the SKU's end of life,156,forecast zero (rule 5),
+test.csv,rows for SKUs with no history (planned launches),117,forecast from predecessor,
+test.csv,Business_Unit differs from master (PMP-004),114,master corrected,PMP-004
+sku_master.csv,Business_Unit conflicts with transactions,1,corrected to Advanced Manufacturing,PMP-004
+sku_master.csv,sales before the listed Launch_Date,16,kept and flagged,BSS-018
+inventory_stockouts.csv,Fill_Rate_Pct differs from its formula by more than 1 point,2945,recomputed,"median gap 1.28, max 93.4"
+inventory_stockouts.csv,lost units do not balance,0,none found,
+inventory_stockouts.csv,ledger months with no ERP row,26,demand = requested units,
+inventory_stockouts.csv,"unreported stockout months (Electrical Assemblies, chip shortage)",1925,left out of model training,
+macro_indicators.csv,all 2022-06,1,"month appears twice; kept the later row, which lies between its neighbours",
+macro_indicators.csv,ISM_Manufacturing_PMI 2023-05,1,4.79 -> 47.9 (decimal shift),
+macro_indicators.csv,Auto_Production_YoY_Pct 2019,12,12 months recorded as fractions; multiplied by 100,
+macro_indicators.csv,Vehicle_Inventory_Days 2019-07,1,missing; linear interpolation,
+macro_indicators.csv,New_Vehicle_Orders_Index 2023-08,1,missing; linear interpolation,
+macro_indicators.csv,Industrial_Util_Rate_Pct 2021-02,1,missing; linear interpolation,
+macro_indicators.csv,Fuel_Price_Index 2020-09,1,missing; linear interpolation,
+macro_indicators.csv,EV_Adoption_Index 2024-11,1,missing; linear interpolation,
+events_calendar.csv,Start_Date given as a day (YYYY-MM-DD),20,used as days in the month,
+events_calendar.csv,open-ended events (blank End_Date),1,treated as continuing,EV-052

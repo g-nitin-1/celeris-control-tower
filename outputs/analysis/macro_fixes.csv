@@ -1,0 +1,9 @@
+month,indicator,fix
+2022-06,all,"month appears twice; kept the later row, which lies between its neighbours"
+2023-05,ISM_Manufacturing_PMI,4.79 -> 47.9 (decimal shift)
+2019,Auto_Production_YoY_Pct,12 months recorded as fractions; multiplied by 100
+2019-07,Vehicle_Inventory_Days,missing; linear interpolation
+2023-08,New_Vehicle_Orders_Index,missing; linear interpolation
+2021-02,Industrial_Util_Rate_Pct,missing; linear interpolation
+2020-09,Fuel_Price_Index,missing; linear interpolation
+2024-11,EV_Adoption_Index,missing; linear interpolation

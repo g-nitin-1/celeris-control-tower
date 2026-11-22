@@ -1,0 +1,134 @@
+"""Checks on the cleaning rules, the forecast file and the pipeline tables.
+
+    python3 -m pytest -q
+"""
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from celeris import anomalies, data, forecast, macro
+
+ROOT = Path(__file__).resolve().parents[1]
+FORECASTS = ROOT / "outputs" / "forecast"
+
+
+@pytest.fixture(scope="session")
+def data_dir():
+    try:
+        return data.find_data_dir(ROOT)
+    except FileNotFoundError:
+        pytest.skip("official data not found: extract student_data (6)ee1afb6.zip here (see README)")
+
+
+@pytest.fixture(scope="session")
+def panel(data_dir):
+    return data.build_panel(data_dir)
+
+
+@pytest.fixture(scope="session")
+def master(data_dir):
+    return pd.read_csv(data_dir / "sku_master.csv", dtype=str, keep_default_na=False).set_index("SKU_ID")
+
+
+def latest_detail():
+    files = sorted(FORECASTS.glob("forecast_detail_*.csv"), key=lambda p: p.stat().st_mtime)
+    if not files:
+        pytest.skip("no forecast built yet")
+    return pd.read_csv(files[-1])
+
+
+def test_one_row_per_month_sku_region(panel):
+    assert not panel.duplicated(["month", "sku", "region"]).any()
+
+
+def test_months_and_labels_are_clean(panel):
+    assert panel.month.min() == data.FIRST and panel.month.max() == data.LAST
+    assert set(panel.region) == set(data.REGIONS.values())
+    assert set(panel.channel) == set(data.CHANNELS.values())
+    assert set(panel.customer) == set(data.CUSTOMERS)
+    assert panel.sku.str.fullmatch(r"[A-Z]{3}-\d{3}").all()
+
+
+@pytest.mark.parametrize("fix, count", [
+    ("negative quantity; sign flipped", 490),
+    ("quantity in packs of 10 (price 10x, invoice balances); units x10", 385),
+    ("quantity typed 10x or 100x; used revenue / price", 368),
+    ("missing quantity; recovered as revenue / price", 2545),
+    ("missing quantity with zero price and revenue; zero order", 619),
+])
+def test_quantity_fix_counts(panel, fix, count):
+    assert (panel.unit_fix == fix).sum() == count
+
+
+def test_key_and_flag_counts(panel):
+    assert (panel.region_fix != "").sum() == 723
+    assert (panel.date_fix != "").sum() == 30
+    assert panel.shortage_unreported.sum() == 1925
+    assert (panel.sku == "PMP-004").any() and (panel.business_unit[panel.sku == "PMP-004"] == "Advanced Manufacturing").all()
+
+
+def test_demand_is_non_negative_and_unknown_stays_unknown(panel):
+    assert (panel.demand.dropna() >= 0).all()
+    unknown = panel.demand_src == "unknown"
+    assert unknown.sum() == 379 and panel.demand[unknown].isna().all()
+    assert (panel.demand == 0).sum() == 36145
+
+
+def test_invoices_balance_after_cleaning(panel):
+    erp = panel[panel.Record_ID.notna() & panel.units_clean.notna() & panel.price_clean.notna()]
+    assert ((erp.revenue_clean - erp.units_clean * erp.price_clean).abs() <= 0.011).all()
+
+
+def test_ledger_agrees_with_cleaned_history(panel):
+    m = panel[panel.Requested_Units.notna() & panel.units_clean.notna()]
+    diff = m.units_clean - m.Shipped_Units
+    assert (diff == 0).mean() > 0.99
+    off = m[diff != 0]
+    assert off.unit_fix.str.startswith("quantity in packs of 10").all()
+    assert (diff[diff != 0].abs() <= 5).all()
+
+
+def test_ledger_demand_is_requested_units(panel):
+    led = panel[panel.demand_src.str.startswith("ledger requested")]
+    assert (led.demand == led.Requested_Units).all()
+
+
+def test_macro_cleaning(data_dir):
+    m, fixes = macro.clean_macro(data_dir)
+    assert m.index.is_unique and len(m) == 113 and not m.isna().any().any()
+    assert m.at[pd.Period("2023-05", "M"), "ISM_Manufacturing_PMI"] == pytest.approx(47.9)
+    assert m.loc["2019", "Auto_Production_YoY_Pct"].abs().min() > 1
+    assert len(fixes) == 8
+
+
+def test_submission_file_meets_the_brief(data_dir):
+    path = FORECASTS / "submission.csv"
+    if not path.exists():
+        pytest.skip("no forecast built yet")
+    sub = pd.read_csv(path, dtype={"Date": str, "SKU_ID": str, "Region": str}, keep_default_na=False)
+    test = pd.read_csv(data_dir / "test.csv", dtype=str, keep_default_na=False)
+    forecast.check_submission(sub, test)
+
+
+def test_forecast_rules_and_ranges():
+    d = latest_detail()
+    eol = d.rule.str.contains("after end of life")
+    lost = d.rule.str.contains("lost account")
+    assert eol.sum() == 156 and (d.P50[eol] == 0).all()
+    assert lost.sum() == 304 and (d.P50[lost] == 0).all()
+    assert d.rule.str.contains("new SKU").sum() == 117
+    assert (d.P10 <= d.P50).all() and (d.P50 <= d.P90).all()
+
+
+def test_anomaly_register(panel, master, data_dir):
+    events = pd.read_csv(data_dir / "events_calendar.csv", dtype=str, keep_default_na=False)
+    reg = anomalies.build(panel, master, events)
+    counts = reg.groupby("type").size()
+    assert counts["quantity in packs of ten"] == 385
+    assert counts["negative quantity"] == 490
+    assert counts["lost account"] == 16
+    assert counts["account switch"] == 23
+    assert counts["stockout (in ledger)"] == 5830
+    assert reg.anomaly_id.is_unique
+    assert set(reg.kind) >= {"data error", "real event", "outlier"}

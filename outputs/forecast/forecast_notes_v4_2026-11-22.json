@@ -1,0 +1,25 @@
+{
+  "training_rows_lightgbm": 783191,
+  "lost_accounts": 16,
+  "level_anchor_factor": 1.0154,
+  "succession_profile": {
+    "ramp": [
+      0.132,
+      0.53,
+      0.571,
+      0.719,
+      0.719
+    ],
+    "plateau": 1.082,
+    "fade": [
+      0.644,
+      0.576,
+      0.496,
+      0.364
+    ],
+    "p10_multiplier": 0.084,
+    "p90_multiplier": 2.071,
+    "pairs": 21
+  },
+  "shutdown_factor": 0.184
+}

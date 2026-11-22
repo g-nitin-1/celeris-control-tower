@@ -1,0 +1,54 @@
+{
+  "set": "official",
+  "windows": [
+    {
+      "name": "Nov 2022–May 2024",
+      "train": "2019-01..2022-10 (46 months)",
+      "validate": "2022-11..2024-05 (19 months)"
+    },
+    {
+      "name": "Nov 2023–May 2025",
+      "train": "2019-01..2023-10 (58 months)",
+      "validate": "2023-11..2025-05 (19 months)"
+    },
+    {
+      "name": "Nov 2024–May 2026",
+      "train": "2019-01..2024-10 (70 months)",
+      "validate": "2024-11..2026-05 (19 months)"
+    }
+  ],
+  "truth": "estimated unconstrained demand from the cleaned panel: the stockout ledger's requested units where the ledger covers the month, otherwise the cleaned shipment minus any backorder carried in",
+  "training_data": "rows loaded by the third day after the origin month (ledger rows assumed known at the monthly close)",
+  "scored_rows": "every SKU-region-month in the window with known demand; all methods on identical rows",
+  "WAPE": "100 x sum|forecast - actual| / sum actual",
+  "bias": "100 x sum(forecast - actual) / sum actual",
+  "rounding": "forecasts rounded to non-negative whole units before scoring",
+  "settings": "fixed in advance; nothing was tuned on these windows",
+  "lightgbm": {
+    "training_origins": "every 2 months within the 36 months before the origin",
+    "objective": "L1 on demand / recent level, weighted by recent level and by recency (half-life 12 months)",
+    "macro_features": "change in each indicator from the origin to (1, 3) months before the target month (the macro file covers the forecast window; backtests use the recorded values, i.e. assume the macro path is known)",
+    "rounds": 600,
+    "params": {
+      "learning_rate": 0.05,
+      "num_leaves": 63,
+      "min_data_in_leaf": 200,
+      "feature_fraction": 0.8,
+      "bagging_fraction": 0.8,
+      "bagging_freq": 1,
+      "verbose": -1,
+      "seed": 17,
+      "deterministic": true,
+      "force_row_wise": true
+    },
+    "second_model": "Tweedie (power 1.2) on raw demand; P50 = 0.5 x L1 model + 0.5 x Tweedie model"
+  },
+  "blend": "LightGBM share by ordering cadence {'irregular': 1.0, 'monthly': 0.8, 'periodic': 0.3}, rest order-cycle forecast; then one factor per window sets the blend's total over the horizon to the order-cycle total (level anchor). P10/P90 are scaled by the same factor",
+  "unreported_shortage": "Electrical Assemblies shipments Mar 2021-Sep 2022 without a ledger row are unknown in training",
+  "training_exclusions": [
+    "buying ahead of the 9% price rise (EV-030/EV-031): 2022-12, 2023-01, 2023-02",
+    "Nexon Motor Group strike, Europe (EV-038): 2023-10, 2023-11",
+    "Red Sea delays and catch-up, Export to Europe and MEA (EV-039): 2024-01, 2024-02, 2024-03, 2024-04, 2024-05"
+  ],
+  "P10_P90": "LightGBM quantile models (alpha 0.1 and 0.9), widened where needed to contain the blend"
+}

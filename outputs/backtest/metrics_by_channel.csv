@@ -1,0 +1,161 @@
+window,channel,method,rows,actual_units,WAPE_pct,bias_pct
+Nov 2022–May 2024,Aftermarket,Croston,8674,369774,53.07,-5.33
+Nov 2022–May 2024,Aftermarket,SBA (Syntetos-Boylan),8674,369774,52.94,-9.95
+Nov 2022–May 2024,Aftermarket,TSB (Teunter-Syntetos-Babai),8674,369774,52.18,-5.3
+Nov 2022–May 2024,Aftermarket,Trailing 12 months,8674,369774,52.0,-8.65
+Nov 2022–May 2024,Aftermarket,Seasonal naïve,8674,369774,38.37,-7.86
+Nov 2022–May 2024,Aftermarket,Seasonal blend,8674,369774,38.51,-4.08
+Nov 2022–May 2024,Aftermarket,Seasonal blend + order cycle,8674,369774,36.14,-3.16
+Nov 2022–May 2024,Aftermarket,"LightGBM (global, L1 + Tweedie average)",8674,369774,32.04,-17.74
+Nov 2022–May 2024,Aftermarket,Blend before level anchor,8674,369774,31.63,-13.88
+Nov 2022–May 2024,Aftermarket,"Blend, level-anchored (submitted model)",8674,369774,31.01,-8.04
+Nov 2022–May 2024,Direct OEM,Croston,20300,1033006,53.19,1.42
+Nov 2022–May 2024,Direct OEM,SBA (Syntetos-Boylan),20300,1033006,52.67,-3.51
+Nov 2022–May 2024,Direct OEM,TSB (Teunter-Syntetos-Babai),20300,1033006,52.84,1.52
+Nov 2022–May 2024,Direct OEM,Trailing 12 months,20300,1033006,53.56,-1.35
+Nov 2022–May 2024,Direct OEM,Seasonal naïve,20300,1033006,41.92,-1.94
+Nov 2022–May 2024,Direct OEM,Seasonal blend,20300,1033006,38.83,-2.24
+Nov 2022–May 2024,Direct OEM,Seasonal blend + order cycle,20300,1033006,36.77,-0.64
+Nov 2022–May 2024,Direct OEM,"LightGBM (global, L1 + Tweedie average)",20300,1033006,31.89,-9.67
+Nov 2022–May 2024,Direct OEM,Blend before level anchor,20300,1033006,32.07,-7.2
+Nov 2022–May 2024,Direct OEM,"Blend, level-anchored (submitted model)",20300,1033006,32.63,-0.94
+Nov 2022–May 2024,Export,Croston,8009,263437,57.81,-19.4
+Nov 2022–May 2024,Export,SBA (Syntetos-Boylan),8009,263437,58.1,-23.28
+Nov 2022–May 2024,Export,TSB (Teunter-Syntetos-Babai),8009,263437,55.17,-14.66
+Nov 2022–May 2024,Export,Trailing 12 months,8009,263437,55.76,-16.79
+Nov 2022–May 2024,Export,Seasonal naïve,8009,263437,48.21,-18.45
+Nov 2022–May 2024,Export,Seasonal blend,8009,263437,46.73,-17.67
+Nov 2022–May 2024,Export,Seasonal blend + order cycle,8009,263437,45.66,-16.77
+Nov 2022–May 2024,Export,"LightGBM (global, L1 + Tweedie average)",8009,263437,36.97,-15.9
+Nov 2022–May 2024,Export,Blend before level anchor,8009,263437,37.69,-15.58
+Nov 2022–May 2024,Export,"Blend, level-anchored (submitted model)",8009,263437,37.32,-9.87
+Nov 2022–May 2024,Tier-1 Distributor,Croston,17326,799601,56.19,-2.07
+Nov 2022–May 2024,Tier-1 Distributor,SBA (Syntetos-Boylan),17326,799601,55.71,-6.87
+Nov 2022–May 2024,Tier-1 Distributor,TSB (Teunter-Syntetos-Babai),17326,799601,55.21,-1.19
+Nov 2022–May 2024,Tier-1 Distributor,Trailing 12 months,17326,799601,56.07,-2.89
+Nov 2022–May 2024,Tier-1 Distributor,Seasonal naïve,17326,799601,45.13,-3.34
+Nov 2022–May 2024,Tier-1 Distributor,Seasonal blend,17326,799601,42.44,-4.18
+Nov 2022–May 2024,Tier-1 Distributor,Seasonal blend + order cycle,17326,799601,40.49,-2.73
+Nov 2022–May 2024,Tier-1 Distributor,"LightGBM (global, L1 + Tweedie average)",17326,799601,34.95,-10.38
+Nov 2022–May 2024,Tier-1 Distributor,Blend before level anchor,17326,799601,35.04,-8.5
+Nov 2022–May 2024,Tier-1 Distributor,"Blend, level-anchored (submitted model)",17326,799601,35.55,-2.32
+Nov 2023–May 2025,Aftermarket,Croston,9107,410614,49.7,-6.5
+Nov 2023–May 2025,Aftermarket,SBA (Syntetos-Boylan),9107,410614,49.98,-11.19
+Nov 2023–May 2025,Aftermarket,TSB (Teunter-Syntetos-Babai),9107,410614,49.05,-7.63
+Nov 2023–May 2025,Aftermarket,Trailing 12 months,9107,410614,48.96,-7.29
+Nov 2023–May 2025,Aftermarket,Seasonal naïve,9107,410614,37.57,-7.87
+Nov 2023–May 2025,Aftermarket,Seasonal blend,9107,410614,35.56,-5.32
+Nov 2023–May 2025,Aftermarket,Seasonal blend + order cycle,9107,410614,32.72,-6.1
+Nov 2023–May 2025,Aftermarket,"LightGBM (global, L1 + Tweedie average)",9107,410614,27.21,-7.2
+Nov 2023–May 2025,Aftermarket,Blend before level anchor,9107,410614,27.51,-7.24
+Nov 2023–May 2025,Aftermarket,"Blend, level-anchored (submitted model)",9107,410614,27.46,-5.85
+Nov 2023–May 2025,Direct OEM,Croston,20905,1118315,51.31,-4.15
+Nov 2023–May 2025,Direct OEM,SBA (Syntetos-Boylan),20905,1118315,51.29,-8.89
+Nov 2023–May 2025,Direct OEM,TSB (Teunter-Syntetos-Babai),20905,1118315,50.94,-4.17
+Nov 2023–May 2025,Direct OEM,Trailing 12 months,20905,1118315,50.87,-6.02
+Nov 2023–May 2025,Direct OEM,Seasonal naïve,20905,1118315,36.96,-6.0
+Nov 2023–May 2025,Direct OEM,Seasonal blend,20905,1118315,36.87,-2.51
+Nov 2023–May 2025,Direct OEM,Seasonal blend + order cycle,20905,1118315,34.07,-3.18
+Nov 2023–May 2025,Direct OEM,"LightGBM (global, L1 + Tweedie average)",20905,1118315,27.44,-6.01
+Nov 2023–May 2025,Direct OEM,Blend before level anchor,20905,1118315,27.97,-5.73
+Nov 2023–May 2025,Direct OEM,"Blend, level-anchored (submitted model)",20905,1118315,28.03,-4.33
+Nov 2023–May 2025,Export,Croston,8432,305219,52.77,-14.88
+Nov 2023–May 2025,Export,SBA (Syntetos-Boylan),8432,305219,53.21,-19.02
+Nov 2023–May 2025,Export,TSB (Teunter-Syntetos-Babai),8432,305219,52.13,-12.66
+Nov 2023–May 2025,Export,Trailing 12 months,8432,305219,51.91,-10.38
+Nov 2023–May 2025,Export,Seasonal naïve,8432,305219,41.69,-10.8
+Nov 2023–May 2025,Export,Seasonal blend,8432,305219,41.49,-12.16
+Nov 2023–May 2025,Export,Seasonal blend + order cycle,8432,305219,38.42,-12.7
+Nov 2023–May 2025,Export,"LightGBM (global, L1 + Tweedie average)",8432,305219,32.12,-7.73
+Nov 2023–May 2025,Export,Blend before level anchor,8432,305219,32.56,-9.39
+Nov 2023–May 2025,Export,"Blend, level-anchored (submitted model)",8432,305219,32.54,-8.05
+Nov 2023–May 2025,Tier-1 Distributor,Croston,18018,871472,52.13,-5.26
+Nov 2023–May 2025,Tier-1 Distributor,SBA (Syntetos-Boylan),18018,871472,52.02,-9.88
+Nov 2023–May 2025,Tier-1 Distributor,TSB (Teunter-Syntetos-Babai),18018,871472,51.43,-5.68
+Nov 2023–May 2025,Tier-1 Distributor,Trailing 12 months,18018,871472,51.41,-6.01
+Nov 2023–May 2025,Tier-1 Distributor,Seasonal naïve,18018,871472,41.33,-6.01
+Nov 2023–May 2025,Tier-1 Distributor,Seasonal blend,18018,871472,39.22,-3.62
+Nov 2023–May 2025,Tier-1 Distributor,Seasonal blend + order cycle,18018,871472,36.3,-4.15
+Nov 2023–May 2025,Tier-1 Distributor,"LightGBM (global, L1 + Tweedie average)",18018,871472,29.53,-5.95
+Nov 2023–May 2025,Tier-1 Distributor,Blend before level anchor,18018,871472,30.16,-5.96
+Nov 2023–May 2025,Tier-1 Distributor,"Blend, level-anchored (submitted model)",18018,871472,30.24,-4.56
+Nov 2024–May 2026,Aftermarket,Croston,9250,417247,48.91,-4.31
+Nov 2024–May 2026,Aftermarket,SBA (Syntetos-Boylan),9250,417247,49.16,-8.99
+Nov 2024–May 2026,Aftermarket,TSB (Teunter-Syntetos-Babai),9250,417247,48.58,-5.28
+Nov 2024–May 2026,Aftermarket,Trailing 12 months,9250,417247,48.65,-4.14
+Nov 2024–May 2026,Aftermarket,Seasonal naïve,9250,417247,33.36,-4.57
+Nov 2024–May 2026,Aftermarket,Seasonal blend,9250,417247,33.75,-7.49
+Nov 2024–May 2026,Aftermarket,Seasonal blend + order cycle,9250,417247,30.02,-7.29
+Nov 2024–May 2026,Aftermarket,"LightGBM (global, L1 + Tweedie average)",9250,417247,26.17,-8.22
+Nov 2024–May 2026,Aftermarket,Blend before level anchor,9250,417247,26.21,-8.24
+Nov 2024–May 2026,Aftermarket,"Blend, level-anchored (submitted model)",9250,417247,26.13,-7.63
+Nov 2024–May 2026,Direct OEM,Croston,21317,1087257,50.89,3.18
+Nov 2024–May 2026,Direct OEM,SBA (Syntetos-Boylan),21317,1087257,50.31,-1.9
+Nov 2024–May 2026,Direct OEM,TSB (Teunter-Syntetos-Babai),21317,1087257,50.58,2.98
+Nov 2024–May 2026,Direct OEM,Trailing 12 months,21317,1087257,50.54,3.23
+Nov 2024–May 2026,Direct OEM,Seasonal naïve,21317,1087257,36.0,1.48
+Nov 2024–May 2026,Direct OEM,Seasonal blend,21317,1087257,34.99,-0.07
+Nov 2024–May 2026,Direct OEM,Seasonal blend + order cycle,21317,1087257,31.6,-0.05
+Nov 2024–May 2026,Direct OEM,"LightGBM (global, L1 + Tweedie average)",21317,1087257,27.05,-2.12
+Nov 2024–May 2026,Direct OEM,Blend before level anchor,21317,1087257,27.05,-1.8
+Nov 2024–May 2026,Direct OEM,"Blend, level-anchored (submitted model)",21317,1087257,27.12,-1.14
+Nov 2024–May 2026,Export,Croston,8569,300419,50.28,-3.52
+Nov 2024–May 2026,Export,SBA (Syntetos-Boylan),8569,300419,50.12,-8.42
+Nov 2024–May 2026,Export,TSB (Teunter-Syntetos-Babai),8569,300419,50.13,-2.4
+Nov 2024–May 2026,Export,Trailing 12 months,8569,300419,50.6,-0.07
+Nov 2024–May 2026,Export,Seasonal naïve,8569,300419,40.55,-1.72
+Nov 2024–May 2026,Export,Seasonal blend,8569,300419,37.54,-7.01
+Nov 2024–May 2026,Export,Seasonal blend + order cycle,8569,300419,34.23,-6.64
+Nov 2024–May 2026,Export,"LightGBM (global, L1 + Tweedie average)",8569,300419,30.44,-1.75
+Nov 2024–May 2026,Export,Blend before level anchor,8569,300419,29.82,-3.01
+Nov 2024–May 2026,Export,"Blend, level-anchored (submitted model)",8569,300419,29.85,-2.37
+Nov 2024–May 2026,Tier-1 Distributor,Croston,18253,858171,50.28,0.79
+Nov 2024–May 2026,Tier-1 Distributor,SBA (Syntetos-Boylan),18253,858171,49.86,-4.16
+Nov 2024–May 2026,Tier-1 Distributor,TSB (Teunter-Syntetos-Babai),18253,858171,49.55,0.45
+Nov 2024–May 2026,Tier-1 Distributor,Trailing 12 months,18253,858171,49.75,0.57
+Nov 2024–May 2026,Tier-1 Distributor,Seasonal naïve,18253,858171,36.99,-1.11
+Nov 2024–May 2026,Tier-1 Distributor,Seasonal blend,18253,858171,35.49,-2.4
+Nov 2024–May 2026,Tier-1 Distributor,Seasonal blend + order cycle,18253,858171,32.4,-2.19
+Nov 2024–May 2026,Tier-1 Distributor,"LightGBM (global, L1 + Tweedie average)",18253,858171,27.38,-3.13
+Nov 2024–May 2026,Tier-1 Distributor,Blend before level anchor,18253,858171,27.37,-2.89
+Nov 2024–May 2026,Tier-1 Distributor,"Blend, level-anchored (submitted model)",18253,858171,27.42,-2.22
+All windows (pooled),Aftermarket,Croston,27031,1197635,50.46,-5.37
+All windows (pooled),Aftermarket,SBA (Syntetos-Boylan),27031,1197635,50.61,-10.04
+All windows (pooled),Aftermarket,TSB (Teunter-Syntetos-Babai),27031,1197635,49.85,-6.09
+All windows (pooled),Aftermarket,Trailing 12 months,27031,1197635,49.79,-6.61
+All windows (pooled),Aftermarket,Seasonal naïve,27031,1197635,36.35,-6.72
+All windows (pooled),Aftermarket,Seasonal blend,27031,1197635,35.84,-5.69
+All windows (pooled),Aftermarket,Seasonal blend + order cycle,27031,1197635,32.84,-5.61
+All windows (pooled),Aftermarket,"LightGBM (global, L1 + Tweedie average)",27031,1197635,28.34,-10.81
+All windows (pooled),Aftermarket,Blend before level anchor,27031,1197635,28.33,-9.64
+All windows (pooled),Aftermarket,"Blend, level-anchored (submitted model)",27031,1197635,28.09,-7.14
+All windows (pooled),Direct OEM,Croston,62522,3238578,51.77,0.09
+All windows (pooled),Direct OEM,SBA (Syntetos-Boylan),62522,3238578,51.4,-4.83
+All windows (pooled),Direct OEM,TSB (Teunter-Syntetos-Babai),62522,3238578,51.43,0.05
+All windows (pooled),Direct OEM,Trailing 12 months,62522,3238578,51.62,-1.42
+All windows (pooled),Direct OEM,Seasonal naïve,62522,3238578,38.22,-2.19
+All windows (pooled),Direct OEM,Seasonal blend,62522,3238578,36.86,-1.61
+All windows (pooled),Direct OEM,Seasonal blend + order cycle,62522,3238578,34.1,-1.32
+All windows (pooled),Direct OEM,"LightGBM (global, L1 + Tweedie average)",62522,3238578,28.73,-5.87
+All windows (pooled),Direct OEM,Blend before level anchor,62522,3238578,28.97,-4.88
+All windows (pooled),Direct OEM,"Blend, level-anchored (submitted model)",62522,3238578,29.19,-2.18
+All windows (pooled),Export,Croston,25010,869075,53.44,-12.32
+All windows (pooled),Export,SBA (Syntetos-Boylan),25010,869075,53.63,-16.65
+All windows (pooled),Export,TSB (Teunter-Syntetos-Babai),25010,869075,52.36,-9.72
+All windows (pooled),Export,Trailing 12 months,25010,869075,52.62,-8.76
+All windows (pooled),Export,Seasonal naïve,25010,869075,43.27,-9.98
+All windows (pooled),Export,Seasonal blend,25010,869075,41.72,-12.05
+All windows (pooled),Export,Seasonal blend + order cycle,25010,869075,39.17,-11.84
+All windows (pooled),Export,"LightGBM (global, L1 + Tweedie average)",25010,869075,33.01,-8.14
+All windows (pooled),Export,Blend before level anchor,25010,869075,33.17,-9.06
+All windows (pooled),Export,"Blend, level-anchored (submitted model)",25010,869075,33.06,-6.64
+All windows (pooled),Tier-1 Distributor,Croston,53597,2529244,52.79,-2.2
+All windows (pooled),Tier-1 Distributor,SBA (Syntetos-Boylan),53597,2529244,52.45,-6.99
+All windows (pooled),Tier-1 Distributor,TSB (Teunter-Syntetos-Babai),53597,2529244,51.99,-2.18
+All windows (pooled),Tier-1 Distributor,Trailing 12 months,53597,2529244,52.32,-2.79
+All windows (pooled),Tier-1 Distributor,Seasonal naïve,53597,2529244,41.06,-3.5
+All windows (pooled),Tier-1 Distributor,Seasonal blend,53597,2529244,38.97,-3.38
+All windows (pooled),Tier-1 Distributor,Seasonal blend + order cycle,53597,2529244,36.3,-3.03
+All windows (pooled),Tier-1 Distributor,"LightGBM (global, L1 + Tweedie average)",53597,2529244,30.51,-6.39
+All windows (pooled),Tier-1 Distributor,Blend before level anchor,53597,2529244,30.76,-5.72
+All windows (pooled),Tier-1 Distributor,"Blend, level-anchored (submitted model)",53597,2529244,30.96,-3.06

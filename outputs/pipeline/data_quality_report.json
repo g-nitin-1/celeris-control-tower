@@ -1,0 +1,525 @@
+{
+  "files": {
+    "train.csv": {
+      "rows": 248248,
+      "columns": [
+        "Record_ID",
+        "Date",
+        "Year",
+        "Month",
+        "Product_Family",
+        "Business_Unit",
+        "SKU_ID",
+        "SKU_Description",
+        "Customer_Name",
+        "Sales_Channel",
+        "Region",
+        "Units_Sold",
+        "Unit_Price_USD",
+        "Revenue_USD",
+        "Load_Timestamp"
+      ],
+      "blank_cells": {
+        "Product_Family": 1252,
+        "SKU_Description": 996,
+        "Region": 745,
+        "Units_Sold": 3362,
+        "Revenue_USD": 383
+      }
+    },
+    "test.csv": {
+      "rows": 58219,
+      "columns": [
+        "Date",
+        "Year",
+        "Month",
+        "Product_Family",
+        "Business_Unit",
+        "SKU_ID",
+        "SKU_Description",
+        "Customer_Name",
+        "Sales_Channel",
+        "Region"
+      ],
+      "blank_cells": {}
+    },
+    "sku_master.csv": {
+      "rows": 601,
+      "columns": [
+        "SKU_ID",
+        "Product_Family",
+        "Business_Unit",
+        "SKU_Description",
+        "Size_Class",
+        "Powertrain_Application",
+        "Launch_Date",
+        "EOL_Date",
+        "Replaces_SKU",
+        "Lifecycle_Status"
+      ],
+      "blank_cells": {
+        "EOL_Date": 592,
+        "Replaces_SKU": 592
+      }
+    },
+    "events_calendar.csv": {
+      "rows": 68,
+      "columns": [
+        "Event_ID",
+        "Start_Date",
+        "End_Date",
+        "Scope_Type",
+        "Scope_Value",
+        "Event_Type",
+        "Description"
+      ],
+      "blank_cells": {
+        "End_Date": 1
+      }
+    },
+    "inventory_stockouts.csv": {
+      "rows": 5830,
+      "columns": [
+        "Date",
+        "SKU_ID",
+        "Region",
+        "Requested_Units",
+        "Carried_In_Units",
+        "Shipped_Units",
+        "Backordered_Units",
+        "Lost_Units",
+        "Fill_Rate_Pct",
+        "Stockout_Days",
+        "Reason"
+      ],
+      "blank_cells": {}
+    },
+    "macro_indicators.csv": {
+      "rows": 114,
+      "columns": [
+        "Date",
+        "Year",
+        "Month",
+        "ISM_Manufacturing_PMI",
+        "Auto_Production_YoY_Pct",
+        "Vehicle_Inventory_Days",
+        "Raw_Material_Cost_Index",
+        "New_Vehicle_Orders_Index",
+        "Industrial_Util_Rate_Pct",
+        "Fuel_Price_Index",
+        "EV_Adoption_Index"
+      ],
+      "blank_cells": {
+        "Vehicle_Inventory_Days": 1,
+        "New_Vehicle_Orders_Index": 1,
+        "Industrial_Util_Rate_Pct": 1,
+        "Fuel_Price_Index": 1,
+        "EV_Adoption_Index": 1
+      }
+    },
+    "sample_submission.csv": {
+      "rows": 5,
+      "columns": [
+        "Date",
+        "SKU_ID",
+        "Region",
+        "Units_Sold_Forecast"
+      ],
+      "blank_cells": {}
+    }
+  },
+  "before_after": {
+    "rows": {
+      "raw": 248248,
+      "after removing repeated loads": 244566,
+      "clean month-SKU-region rows": 244578
+    },
+    "unique month-SKU-region keys": {
+      "before": 244564,
+      "after": 244578
+    },
+    "region label variants": {
+      "before": 31,
+      "after": 6
+    },
+    "sales channel labels": {
+      "before": 17,
+      "after": 4
+    },
+    "customer spellings": {
+      "before": 220,
+      "after": 12
+    },
+    "SKU_ID spellings": {
+      "before": 2659,
+      "after": 598
+    },
+    "missing quantities": {
+      "before": 3544,
+      "after": 380
+    },
+    "negative quantities": {
+      "before": 491,
+      "after": 0
+    },
+    "invoices where units x price != revenue": {
+      "before": 1719,
+      "after": 0
+    },
+    "ledger months where ERP units = shipped units (%)": {
+      "before": 98.91,
+      "after": 99.38
+    },
+    "months with known demand": {
+      "after": 244185
+    },
+    "zero-order months": {
+      "after": 36145
+    }
+  },
+  "issues": [
+    {
+      "file": "train.csv",
+      "check": "repeated Record_ID: identical copy",
+      "rows_affected": 2950,
+      "action": "keep the latest load",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "repeated Record_ID: revised version",
+      "rows_affected": 732,
+      "action": "keep the latest load (rule 2)",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "Date in another format",
+      "rows_affected": 9821,
+      "action": "parsed (7 formats)",
+      "example": "2019-01-01"
+    },
+    {
+      "file": "train.csv",
+      "check": "Year/Month disagree with Date",
+      "rows_affected": 246,
+      "action": "kept Date (rule 1)",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "Date in 2062",
+      "rows_affected": 30,
+      "action": "corrected to 2026 from the Year field",
+      "example": "2062-01"
+    },
+    {
+      "file": "train.csv",
+      "check": "SKU_ID not in AAA-999 form",
+      "rows_affected": 3683,
+      "action": "upper-cased, trimmed and padded",
+      "example": "THM008"
+    },
+    {
+      "file": "train.csv",
+      "check": "Region label variant",
+      "rows_affected": 6117,
+      "action": "mapped to the six regions",
+      "example": "Latin-America"
+    },
+    {
+      "file": "train.csv",
+      "check": "Region blank",
+      "rows_affected": 737,
+      "action": "723 inferred, rest dropped",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "Sales_Channel variant",
+      "rows_affected": 3683,
+      "action": "mapped to the four channels",
+      "example": "direct oem"
+    },
+    {
+      "file": "train.csv",
+      "check": "Customer_Name variant",
+      "rows_affected": 2455,
+      "action": "220 spellings matched to 12 accounts",
+      "example": "Orion Drivline"
+    },
+    {
+      "file": "train.csv",
+      "check": "Product_Family blank",
+      "rows_affected": 1228,
+      "action": "taken from sku_master",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "SKU_Description blank",
+      "rows_affected": 982,
+      "action": "taken from sku_master",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "Units_Sold with thousands separator",
+      "rows_affected": 44,
+      "action": "parsed",
+      "example": "9,600"
+    },
+    {
+      "file": "train.csv",
+      "check": "Units_Sold: missing quantity",
+      "rows_affected": 2545,
+      "action": "recovered as revenue / price",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "Units_Sold: missing quantity with zero price and revenue",
+      "rows_affected": 619,
+      "action": "zero order",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "Units_Sold: negative quantity",
+      "rows_affected": 490,
+      "action": "sign flipped",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "Units_Sold: quantity in packs of 10 (price 10x, invoice balances)",
+      "rows_affected": 385,
+      "action": "units x10",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "Units_Sold: quantity typed 10x or 100x",
+      "rows_affected": 368,
+      "action": "used revenue / price",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "Units_Sold unrecoverable",
+      "rows_affected": 379,
+      "action": "left unknown (not zero)",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "Unit_Price_USD: price in cents",
+      "rows_affected": 614,
+      "action": "divided by 100",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "Unit_Price_USD: price in euros",
+      "rows_affected": 498,
+      "action": "replaced by the USD list price",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "Unit_Price_USD: price per pack of 10",
+      "rows_affected": 385,
+      "action": "divided by 10",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "Unit_Price_USD: price missing",
+      "rows_affected": 295,
+      "action": "SKU list price for the period",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "Revenue_USD: euro invoice converted to USD",
+      "rows_affected": 498,
+      "action": "recomputed as units x price",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "Revenue_USD: sign flipped with the quantity",
+      "rows_affected": 490,
+      "action": "recomputed as units x price",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "Revenue_USD: revenue was 10x too large",
+      "rows_affected": 425,
+      "action": "recomputed as units x price",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "Revenue_USD: revenue typo; recomputed",
+      "rows_affected": 311,
+      "action": "recomputed as units x price",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "Revenue_USD: recomputed with the list price",
+      "rows_affected": 295,
+      "action": "recomputed as units x price",
+      "example": ""
+    },
+    {
+      "file": "train.csv",
+      "check": "Business_Unit differs from master (PMP-004)",
+      "rows_affected": 524,
+      "action": "master corrected to Advanced Manufacturing",
+      "example": "PMP-004"
+    },
+    {
+      "file": "test.csv",
+      "check": "repeated keys",
+      "rows_affected": 0,
+      "action": "none found",
+      "example": ""
+    },
+    {
+      "file": "test.csv",
+      "check": "rows after the SKU's end of life",
+      "rows_affected": 156,
+      "action": "forecast zero (rule 5)",
+      "example": ""
+    },
+    {
+      "file": "test.csv",
+      "check": "rows for SKUs with no history (planned launches)",
+      "rows_affected": 117,
+      "action": "forecast from predecessor",
+      "example": ""
+    },
+    {
+      "file": "test.csv",
+      "check": "Business_Unit differs from master (PMP-004)",
+      "rows_affected": 114,
+      "action": "master corrected",
+      "example": "PMP-004"
+    },
+    {
+      "file": "sku_master.csv",
+      "check": "Business_Unit conflicts with transactions",
+      "rows_affected": 1,
+      "action": "corrected to Advanced Manufacturing",
+      "example": "PMP-004"
+    },
+    {
+      "file": "sku_master.csv",
+      "check": "sales before the listed Launch_Date",
+      "rows_affected": 16,
+      "action": "kept and flagged",
+      "example": "BSS-018"
+    },
+    {
+      "file": "inventory_stockouts.csv",
+      "check": "Fill_Rate_Pct differs from its formula by more than 1 point",
+      "rows_affected": 2945,
+      "action": "recomputed",
+      "example": "median gap 1.28, max 93.4"
+    },
+    {
+      "file": "inventory_stockouts.csv",
+      "check": "lost units do not balance",
+      "rows_affected": 0,
+      "action": "none found",
+      "example": ""
+    },
+    {
+      "file": "inventory_stockouts.csv",
+      "check": "ledger months with no ERP row",
+      "rows_affected": 26,
+      "action": "demand = requested units",
+      "example": ""
+    },
+    {
+      "file": "inventory_stockouts.csv",
+      "check": "unreported stockout months (Electrical Assemblies, chip shortage)",
+      "rows_affected": 1925,
+      "action": "left out of model training",
+      "example": ""
+    },
+    {
+      "file": "macro_indicators.csv",
+      "check": "all 2022-06",
+      "rows_affected": 1,
+      "action": "month appears twice; kept the later row, which lies between its neighbours",
+      "example": ""
+    },
+    {
+      "file": "macro_indicators.csv",
+      "check": "ISM_Manufacturing_PMI 2023-05",
+      "rows_affected": 1,
+      "action": "4.79 -> 47.9 (decimal shift)",
+      "example": ""
+    },
+    {
+      "file": "macro_indicators.csv",
+      "check": "Auto_Production_YoY_Pct 2019",
+      "rows_affected": 12,
+      "action": "12 months recorded as fractions; multiplied by 100",
+      "example": ""
+    },
+    {
+      "file": "macro_indicators.csv",
+      "check": "Vehicle_Inventory_Days 2019-07",
+      "rows_affected": 1,
+      "action": "missing; linear interpolation",
+      "example": ""
+    },
+    {
+      "file": "macro_indicators.csv",
+      "check": "New_Vehicle_Orders_Index 2023-08",
+      "rows_affected": 1,
+      "action": "missing; linear interpolation",
+      "example": ""
+    },
+    {
+      "file": "macro_indicators.csv",
+      "check": "Industrial_Util_Rate_Pct 2021-02",
+      "rows_affected": 1,
+      "action": "missing; linear interpolation",
+      "example": ""
+    },
+    {
+      "file": "macro_indicators.csv",
+      "check": "Fuel_Price_Index 2020-09",
+      "rows_affected": 1,
+      "action": "missing; linear interpolation",
+      "example": ""
+    },
+    {
+      "file": "macro_indicators.csv",
+      "check": "EV_Adoption_Index 2024-11",
+      "rows_affected": 1,
+      "action": "missing; linear interpolation",
+      "example": ""
+    },
+    {
+      "file": "events_calendar.csv",
+      "check": "Start_Date given as a day (YYYY-MM-DD)",
+      "rows_affected": 20,
+      "action": "used as days in the month",
+      "example": ""
+    },
+    {
+      "file": "events_calendar.csv",
+      "check": "open-ended events (blank End_Date)",
+      "rows_affected": 1,
+      "action": "treated as continuing",
+      "example": "EV-052"
+    }
+  ]
+}
