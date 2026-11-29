@@ -134,6 +134,21 @@ def test_backtest_metadata_frozen_at_origin(panel, master):
     assert names.customer[~later].notna().all()
 
 
+def test_backtest_panel_keeps_versions_loaded_by_the_cutoff(panel, data_dir):
+    origin = pd.Period("2022-10", "M")
+    cutoff = (origin + 1).to_timestamp() + pd.Timedelta(days=3)
+    raw = pd.read_csv(data_dir / "train.csv", dtype=str, keep_default_na=False)
+    loads = pd.to_datetime(raw.Load_Timestamp).groupby(raw.Record_ID).agg(["min", "max"])
+    corrected_later = set(loads.index[(loads["min"] < cutoff) & (loads["max"] >= cutoff)])
+    asof = data.build_panel(data_dir, as_of=cutoff)
+    seen = asof[(asof.month <= origin) & (asof.available < cutoff)]
+    assert (pd.to_datetime(seen.available) < cutoff).all()
+    kept = corrected_later & set(seen.Record_ID.dropna())
+    assert len(kept) == 11
+    latest_only = panel[(panel.month <= origin) & (panel.available < cutoff)]
+    assert not kept & set(latest_only.Record_ID.dropna())
+
+
 def test_anomaly_register(panel, master, data_dir):
     events = pd.read_csv(data_dir / "events_calendar.csv", dtype=str, keep_default_na=False)
     reg = anomalies.build(panel, master, events)

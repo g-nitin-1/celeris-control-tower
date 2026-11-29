@@ -85,11 +85,20 @@ def _customer_lookup(names):
     return lookup
 
 
-def build_panel(data_dir):
+def build_panel(data_dir, as_of=None):
+    """The cleaned panel. With as_of (a timestamp), only what had arrived before then: ERP rows
+    loaded earlier, so each record keeps its latest version loaded by then, and ledger rows for
+    months closed by then. Backtests use this, so a later correction cannot hide a record that
+    was available at their cutoff."""
     data_dir = Path(data_dir)
     raw = pd.read_csv(data_dir / "train.csv", dtype=str, keep_default_na=False)
     master = pd.read_csv(data_dir / "sku_master.csv", dtype=str, keep_default_na=False).set_index("SKU_ID")
     ledger = pd.read_csv(data_dir / "inventory_stockouts.csv")
+    if as_of is not None:
+        as_of = pd.Timestamp(as_of)
+        raw = raw[pd.to_datetime(raw.Load_Timestamp) < as_of].reset_index(drop=True)
+        closed = (pd.PeriodIndex(ledger.Date, freq="M") + 1).to_timestamp() + pd.Timedelta(days=2)
+        ledger = ledger[closed < as_of].reset_index(drop=True)
 
     # Rule 2: a repeated Record_ID is a repeated load; keep the latest.
     df = (raw.assign(_row=np.arange(len(raw)))

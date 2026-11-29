@@ -58,7 +58,7 @@ The forecast file to submit is `outputs/forecast/submission.csv`: 58,219 rows of
   2. That average is blended with the order-cycle method according to each customer's ordering rhythm.
   3. One factor anchors the overall level to the order-cycle total, because LightGBM alone carries the trend of its training period forward.
   4. Business rules: lost accounts and months after end of life go to zero, new SKUs ramp up from their predecessors, and the planned Orion shutdown is applied.
-- **Backtest, pooled over the three official windows, with the business rules applied at each origin.** WAPE is 30.0% against 35.2% for the best classical method. Bias is −3.7%. P10–P90 ranges contain 80.1% of actual values. The oldest window shares no months with the splits used to choose settings; there WAPE is 33.8% against 38.8%. See "Checks after review" in analysis.txt.
+- **Backtest, pooled over the three official windows, with the business rules applied at each origin.** WAPE is 29.9% against 35.2% for the best classical method. Bias is −5.2%. P10–P90 ranges contain 79.7% of actual values. The oldest window shares no months with the splits used to choose settings; there WAPE is 33.6% against 38.8%. See "Checks after review" in analysis.txt.
 
 ## AI assistance
 

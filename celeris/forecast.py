@@ -37,6 +37,15 @@ def shutdown_factor(panel):
     return _matched_yoy(panel, mask, list(ANALOG["months"])) / _matched_yoy(panel, mask, around)
 
 
+def predecessor_base(actual, forecast, launch, origin):
+    """A predecessor's mean monthly demand over the 12 months before its successor launches:
+    recorded demand up to the origin, its forecast after that. The forecast and the backtest
+    both use this, so the backtest scores the rule as the forecast applies it."""
+    span = pd.period_range(launch - 12, launch - 1, freq="M")
+    values = list(actual.reindex([t for t in span if t <= origin])) + [forecast.get(str(t), np.nan) for t in span if t > origin]
+    return pd.Series(values, dtype=float).mean()
+
+
 def succession_profile(panel, master, max_k=18, plateau_from=5, until=LAST):
     """From successions completed by 'until': successor demand and predecessor fade by month
     since launch, both relative to the predecessor's level in the 12 months before launch.
@@ -144,10 +153,8 @@ def build(panel, data_dir, threads=0):
         pred, launch = rec.Replaces_SKU, pd.Period(rec.Launch_Date, "M")
         eol = pd.Period(master.at[pred, "EOL_Date"], "M") if master.at[pred, "EOL_Date"] else None
         for region in sorted(set(out.Region[out.SKU_ID == succ])):
-            span = pd.period_range(launch - 12, launch - 1, freq="M")
-            actual = history[(pred, region)].reindex([t for t in span if t <= LAST])
             fc = out[(out.SKU_ID == pred) & (out.Region == region)].set_index("Date").P50
-            base = pd.concat([actual, pd.Series([fc.get(str(t), np.nan) for t in span if t > LAST])]).mean()
+            base = predecessor_base(history[(pred, region)], fc, launch, LAST)
             rows = out.index[(out.SKU_ID == succ) & (out.Region == region)]
             k = np.array([(m - launch).n for m in month[rows]])
             ramp = np.array([profile["ramp"][i] if i < len(profile["ramp"]) else profile["plateau"] for i in k])

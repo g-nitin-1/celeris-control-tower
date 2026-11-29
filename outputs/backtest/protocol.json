@@ -18,7 +18,7 @@
     }
   ],
   "truth": "estimated unconstrained demand from the cleaned panel: the stockout ledger's requested units where the ledger covers the month, otherwise the cleaned shipment minus any backorder carried in",
-  "training_data": "rows loaded by the third day after the origin month (ledger rows assumed known at the monthly close)",
+  "training_data": "rows loaded by the third day after the origin month, each record in its latest version loaded by then; the cleaned history is rebuilt from those rows (ledger rows assumed known at the monthly close)",
   "scored_rows": "every SKU-region-month in the window with known demand; all methods on identical rows",
   "WAPE": "100 x sum|forecast - actual| / sum actual",
   "bias": "100 x sum(forecast - actual) / sum actual",
@@ -57,5 +57,6 @@
     "Red Sea delays and catch-up, Export to Europe and MEA (EV-039): 2024-01, 2024-02, 2024-03, 2024-04, 2024-05"
   ],
   "P10_P90": "LightGBM quantile models (alpha 0.1 and 0.9), scaled by the level anchor, adjusted by the business rules and widened where needed to contain the submitted forecast; coverage is after the rules",
+  "level_anchor": "one factor per window: the order-cycle total over the blend total, counting only series with a record by the origin and cells the rules do not zero, as in the forecast",
   "business_rules": "submitted model = level-anchored blend + the production rules, applied at each origin in the production order with only data up to it: lost accounts (10+ trailing months without orders) set to zero, successor ramp-up and predecessor phase-out for successions launching in the window (profile from successions completed by the origin), zero after end of life. The customer-shutdown rule is not scored: its only historical case, the Nexon strike in Europe (Oct-Nov 2023), is the event its factor was measured on"
 }

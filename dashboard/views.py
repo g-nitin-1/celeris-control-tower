@@ -299,12 +299,13 @@ def forecast_accuracy():
                "seasonal_naive": "Seasonal naïve", "seasonal_blend": "Seasonal blend", "order_cycle": "Seasonal blend + order cycle",
                "lgbm": "LightGBM (two-loss average)", "blend_unanchored": "Blend before level anchor",
                "blend": "Blend, level-anchored (before rules)", "blend_rules": "Submitted model"}
-    t = pd.DataFrame([{"method": name, "WAPE %": round(wape_bias(b, m)[0], 2), "bias %": round(wape_bias(b, m)[1], 2)}
+    t = pd.DataFrame([{"method": name, "WAPE %": wape_bias(b, m)[0], "bias %": wape_bias(b, m)[1]}
                       for m, name in methods.items() if m in b])
-    t = t.sort_values("WAPE %", ascending=False)
+    labels = [f"{v:.1f}%" for v in t["WAPE %"]]  # from unrounded values, so labels match the reports
+    t = t.assign(label=labels).round({"WAPE %": 2, "bias %": 2}).sort_values("WAPE %", ascending=False)
     fig = go.Figure(go.Bar(x=t["WAPE %"], y=t.method, orientation="h",
                            marker=dict(color=[c["s1"] if m == "Submitted model" else c["deemph"] for m in t.method], cornerradius=4),
-                           text=[f"{v:.1f}%" for v in t["WAPE %"]], textposition="outside", cliponaxis=False,
+                           text=t.label, textposition="outside", cliponaxis=False,
                            textfont=dict(color=c["ink2"]), hovertemplate="%{y}: <b>%{x:.2f}%</b><extra></extra>"))
     style(fig, height=34 * len(t) + 40, legend=False, hover="closest")
     fig.update_yaxes(showgrid=False, tickfont=dict(color=c["ink2"]))
@@ -312,14 +313,17 @@ def forecast_accuracy():
     st.markdown("**WAPE by method** (lower is better; the submitted model highlighted)")
     ruled = b[b["rule"].fillna("").astype(str) != ""] if "rule" in b else b.iloc[:0]
     if len(ruled):
+        before, after = round(wape_bias(ruled, "blend")[0], 1), round(wape_bias(ruled, "blend_rules")[0], 1)
+        change = (f"falls from {before:.1f}% to {after:.1f}%" if after < before else
+                  f"rises from {before:.1f}% to {after:.1f}%" if after > before else f"stays at {after:.1f}%")
         rule_note = (f" In this selection the rules changed {len(ruled):,} scored rows ({' and '.join(sorted(ruled['rule'].unique()))}); "
-                     f"on those rows WAPE falls from {wape_bias(ruled, 'blend')[0]:.1f}% to {wape_bias(ruled, 'blend_rules')[0]:.1f}%.")
+                     f"on those rows WAPE {change}.")
     else:
         rule_note = " No scored row in this selection was changed by a rule."
-    show(fig, table=t, key="fa_methods",
+    show(fig, table=t.drop(columns="label"), key="fa_methods",
          caption="The submitted model is the level-anchored blend plus the business rules, applied at each backtest origin "
-                 "with only the data known then." + rule_note + " The anchor costs a few tenths of row-level WAPE but halves "
-                 "the bias and makes family, region and total forecasts the most accurate of any method.")
+                 "with only the data known then." + rule_note + " The anchor trims the bias at no cost in row-level WAPE and makes family, "
+                 "region and total forecasts the most accurate of any method.")
     b = b.assign(horizon=pd.cut(b.h, [0, 3, 6, 12, 19], labels=["1–3 months", "4–6 months", "7–12 months", "13–19 months"]).astype(str))
     for dim, name in (("family", "Product family"), ("region", "Region"), ("horizon", "Months ahead")):
         g = pd.DataFrame([{name: k, "WAPE %": round(wape_bias(x, "blend_rules")[0], 1), "bias %": round(wape_bias(x, "blend_rules")[1], 1),

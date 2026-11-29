@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from . import classical, gbm, macro
-from .data import CHANNELS, CUSTOMERS, FIRST, LAST, REGIONS
+from .data import CHANNELS, CUSTOMERS, FIRST, LAST, REGIONS, build_panel
 
 
 @dataclass(frozen=True)
@@ -188,7 +188,7 @@ def apply_rules(p50, q, A, pairs, master, panel, origin, horizon, lost_after=10)
     predecessor fades while both sell, both from successions completed by the origin).
     Rules run in the production order (lost accounts, succession, end of life). Returns adjusted
     P50, adjusted quantiles and the name of the last rule that changed each cell ("" for none)."""
-    from .forecast import succession_profile
+    from .forecast import predecessor_base, succession_profile
     F = p50.copy()
     Q = {k: v.copy() for k, v in q.items()}
     rule = np.full(F.shape, "", dtype=object)
@@ -206,6 +206,7 @@ def apply_rules(p50, q, A, pairs, master, panel, origin, horizon, lost_after=10)
     prof = succession_profile(panel, master, until=origin)
     if prof:
         col = {k: j for j, k in enumerate(zip(sku, regions))}
+        hist = panel[panel.month <= origin].pivot(index="month", columns=["sku", "region"], values="demand")
         recent = A[-36:]
         level = classical.column_means(recent)
         norm = recent / np.where(level > 0, level, np.nan)
@@ -229,11 +230,8 @@ def apply_rules(p50, q, A, pairs, master, panel, origin, horizon, lost_after=10)
                 js, jp = col.get((succ, r)), col.get((pred, r))
                 if js is None or jp is None:
                     continue
-                base = []
-                for t in pd.period_range(launch - 12, launch - 1, freq="M"):
-                    i = len(A) - 1 - (origin - t).n
-                    base.append((A[i, jp] if i >= 0 else np.nan) if t <= origin else F[(t - origin).n - 1, jp])
-                base = np.nanmean(base)
+                actual = hist[(pred, r)] if (pred, r) in hist.columns else pd.Series(dtype=float)
+                base = predecessor_base(actual, {str(t): F[i, jp] for i, t in enumerate(months)}, launch, origin)
                 if not np.isfinite(base):
                     continue
                 for i, t in enumerate(months):
@@ -268,13 +266,15 @@ def run_window(panel, window, data_dir, use_gbm=True, threads=0):
     pairs = truth.columns
     origin = pd.Period(window.origin, "M")
     cut = months.get_loc(origin)
-    # Train only on what the warehouse had loaded by the third day after the origin month.
+    # Train only on what the warehouse had loaded by the third day after the origin month: each
+    # record's latest version loaded by then, cleaned afresh, so a later correction cannot hide it.
     freeze = (origin + 1).to_timestamp() + pd.Timedelta(days=3)
-    seen = panel[(panel.month <= origin) & (panel.available < freeze)]
+    known = build_panel(data_dir, as_of=freeze)
+    seen = known[(known.month <= origin) & (known.available < freeze)]
     training = training_matrix(seen, months[: cut + 1], pairs)
     raw = classical.forecast(training, pairs, master.Product_Family, window.horizon)
     raw.update(classical.intermittent(training, pairs, master.Product_Family, window.horizon))
-    names, codes = _series_codes(panel, pairs, master, origin)
+    names, codes = _series_codes(seen, pairs, master, origin)
     quantiles = {}
     if use_gbm:
         holidays = _holiday_matrix(events, len(months) + 24)
@@ -283,23 +283,31 @@ def run_window(panel, window, data_dir, use_gbm=True, threads=0):
                                    exclude=training_exclusions(names, months[: cut + 1]))
         raw["lgbm"] = preds["p50"]
         raw["blend_unanchored"] = blend(preds["p50"], raw["order_cycle"], training)
+        # As in the forecast, only series with a record by the origin count toward the level anchor.
+        recorded = set(zip(seen.sku, seen.region))
+        has_record = np.array([k in recorded for k in pairs])
         factor = level_anchor(raw["blend_unanchored"], raw["order_cycle"],
-                              anchor_cells(training, pairs, master, origin, window.horizon))
+                              anchor_cells(training, pairs, master, origin, window.horizon) & has_record[None, :])
+        print(f"{window.name}: level anchor {factor:.4f} over {int(has_record.sum())} series with a record by the origin", flush=True)
         raw["blend"] = raw["blend_unanchored"] * factor
         quantiles = {"p10": preds["p10"] * factor, "p90": preds["p90"] * factor}
-        raw["blend_rules"], quantiles, rules = apply_rules(raw["blend"], quantiles, training, pairs, master, panel,
+        raw["blend_rules"], quantiles, rules = apply_rules(raw["blend"], quantiles, training, pairs, master, seen,
                                                            origin, window.horizon)
     targets = cut + np.arange(1, window.horizon + 1)
     actual = truth.to_numpy(dtype=float)[targets]
     hh, jj = np.nonzero(np.isfinite(actual))
-    # Report labels only (grouping the scores); the model saw the attributes frozen at the origin.
-    labels = panel.sort_values("month").groupby(["sku", "region"])[["customer", "channel"]].last().reindex(pairs)
+    # Report labels (grouping the scores): the customer and channel recorded in the scored month.
+    # The model saw only the attributes known at the origin.
+    def recorded_in_month(col):
+        return (panel.pivot(index="month", columns=["sku", "region"], values=col)
+                .reindex(index=months, columns=pairs).to_numpy(dtype=object)[targets])
+    customer, channel = recorded_in_month("customer"), recorded_in_month("channel")
     out = pd.DataFrame({
         "window": window.name, "origin": window.origin, "h": hh + 1,
         "month": months[targets[hh]].astype(str),
         "sku": pairs.get_level_values("sku")[jj], "region": pairs.get_level_values("region")[jj],
-        "family": names.family.to_numpy()[jj], "channel": labels.channel.to_numpy()[jj],
-        "customer": labels.customer.to_numpy()[jj], "cadence": cadence(training)[jj], "actual": actual[hh, jj],
+        "family": names.family.to_numpy()[jj], "channel": channel[hh, jj],
+        "customer": customer[hh, jj], "cadence": cadence(training)[jj], "actual": actual[hh, jj],
     })
     for key, values in raw.items():
         out[key] = np.rint(np.maximum(values[hh, jj], 0))
@@ -372,7 +380,8 @@ def _protocol(kind, windows, use_gbm):
         "windows": [w.describe() for w in windows],
         "truth": ("estimated unconstrained demand from the cleaned panel: the stockout ledger's requested units "
                   "where the ledger covers the month, otherwise the cleaned shipment minus any backorder carried in"),
-        "training_data": "rows loaded by the third day after the origin month (ledger rows assumed known at the monthly close)",
+        "training_data": ("rows loaded by the third day after the origin month, each record in its latest version loaded by "
+                          "then; the cleaned history is rebuilt from those rows (ledger rows assumed known at the monthly close)"),
         "scored_rows": "every SKU-region-month in the window with known demand; all methods on identical rows",
         "WAPE": "100 x sum|forecast - actual| / sum actual",
         "bias": "100 x sum(forecast - actual) / sum actual",
@@ -401,6 +410,8 @@ def _protocol(kind, windows, use_gbm):
                                          f"{1 - gbm.TWEEDIE_SHARE:.1f} x L1 model + {gbm.TWEEDIE_SHARE:.1f} x Tweedie model")
         p["P10_P90"] = ("LightGBM quantile models (alpha 0.1 and 0.9), scaled by the level anchor, adjusted by the business "
                         "rules and widened where needed to contain the submitted forecast; coverage is after the rules")
+        p["level_anchor"] = ("one factor per window: the order-cycle total over the blend total, counting only series with "
+                             "a record by the origin and cells the rules do not zero, as in the forecast")
         p["business_rules"] = ("submitted model = level-anchored blend + the production rules, applied at each origin in "
                                "the production order with only data up to it: lost accounts (10+ trailing months without "
                                "orders) set to zero, successor ramp-up and predecessor phase-out for successions launching "
