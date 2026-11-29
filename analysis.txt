@@ -4,9 +4,10 @@ Demand forecasting analysis
 ===========================
 Second edition · 22 November 2026 · backtest checks updated 29 November 2026
 
-This edition replaces the first analysis, written earlier on 22 November. The first edition is kept
-in archive/analysis_first_edition_2026-11-22.txt, and analysis.html still shows it. Every count
-carried over was re-derived from the raw CSVs. This edition resolves the issues the first edition
+This edition replaces the first analysis, written earlier on 22 November. The first edition and
+demand_benchmark.py were written with OpenAI Codex; this edition, the pipeline and the dashboard
+with Anthropic's Claude. The first edition is kept outside the repository. Every count carried
+over was re-derived from the raw CSVs. This edition resolves the issues the first edition
 left open, adds the demand patterns and real events found since, and reports backtest results. All
 figures come from the code in celeris/ unless a section says otherwise.
 
@@ -592,6 +593,12 @@ The forecast and the dashboard
    series for Solaris Automotive instead of its 276; it now matches SKU-region pairs. Monthly
    history charts showed months whose demand is unknown as zero; they now show a gap (BSS-001 in
    Latin America, March–May 2023).
+13. More dashboard fixes. In Lifecycle, filtering to one SKU hid the other side of its hand-over;
+   the chart now keeps both SKUs of each pair. Monthly history totals that cover only some series
+   now say so: the tooltip and table give the number of series with known demand (Chassis &
+   Structural in Latin America, March 2023: 43 of 65). The explorer's series table labels the
+   customer and channel as current and the forecast as the series' 19-month total. The sidebar,
+   README and form text now say that Data health and Macro lead/lag ignore the filters.
 
 What the rules do (fix 3). Of the 729 rule rows in the forecast file:
 - Successor ramp-up (117 rows) and predecessor phase-out (30 rows): in the first two windows these

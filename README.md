@@ -45,7 +45,7 @@ The forecast file to submit is `outputs/forecast/submission.csv`: 58,219 rows of
 | `celeris/backtest.py` | Rolling-origin backtests: three 19-month windows that start in November, like the real forecast. Also the blend and level anchor. |
 | `celeris/forecast.py` | The final forecast plus business rules: end of life, lost accounts, launches from predecessors, the Orion shutdown. |
 | `celeris/anomalies.py`, `quality.py`, `profiles.py`, `export.py` | Anomaly register, data-quality report, series profiles and dashboard tables. |
-| `dashboard/` | Streamlit app. Five required views and six optional ones, with one set of filters (family, SKU, region, channel, customer) shared by every view. |
+| `dashboard/` | Streamlit app. Five required views and six optional ones, with one set of filters (family, SKU, region, channel, customer) shared by every view except Data health and Macro lead/lag, which are global. |
 | `outputs/` | Everything the pipeline writes. The dashboard reads only these files. |
 | `analysis.txt` | Findings, method and backtest results. |
 | `tests/` | pytest checks. |
@@ -62,4 +62,4 @@ The forecast file to submit is `outputs/forecast/submission.csv`: 58,219 rows of
 
 ## AI assistance
 
-This project was developed with the help of an AI coding assistant (Anthropic's Claude) for analysis, code and documentation. Every result was checked against the data.
+This project was developed with the help of AI coding assistants. OpenAI Codex wrote the first-edition benchmark script (`demand_benchmark.py`) and the first-edition analysis. Anthropic's Claude helped with the later analysis, the pipeline, the dashboard and the documentation. Every result was checked against the data.

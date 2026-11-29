@@ -128,9 +128,13 @@ def timeline(hist, fc, value="units", shipments=False, height=360):
     hx, fx = month_dt(hist.month), month_dt(fc.month)
     unit = "$" if value == "revenue" else ""
     num = ",.0f"
+    counted = "known" in hist and "series" in hist
     fig.add_trace(go.Scatter(x=hx, y=hist.demand, mode="lines", name="History: estimated demand",
                              line=dict(color=c["s1"], width=2, shape="linear"),
-                             hovertemplate=f"<b>{unit}%{{y:{num}}}</b> demand<extra></extra>"))
+                             customdata=np.c_[hist.known, hist.series] if counted else None,
+                             hovertemplate=f"<b>{unit}%{{y:{num}}}</b> demand"
+                                           + (" · known for %{customdata[0]} of %{customdata[1]} series" if counted else "")
+                                           + "<extra></extra>"))
     fig.add_trace(go.Scatter(x=fx, y=fc.p90, mode="lines", line=dict(width=0), showlegend=False, hoverinfo="skip"))
     fig.add_trace(go.Scatter(x=fx, y=fc.p10, mode="lines", line=dict(width=0), fill="tonexty",
                              fillcolor=rgba(c["s2"], 0.14), name="Forecast: sum of item-level P10–P90",
@@ -206,11 +210,11 @@ def data():
     return d
 
 
-# ---------------------------------------------------------------- filters (one set, shared by every view)
+# ---------------------------------------------------------------- filters (one set; Data health and Macro are global)
 def sidebar_filters():
     d = data()
     prof = d["profiles"]
-    st.sidebar.markdown("**Filters** · apply to every view")
+    st.sidebar.markdown("**Filters** · apply to every view except Data health and Macro lead/lag, which are global")
     f = {}
     f["family"] = st.sidebar.multiselect(FILTERS["family"], sorted(prof.family.dropna().unique()), key="f_family")
     opts = prof[prof.family.isin(f["family"])] if f["family"] else prof
@@ -246,7 +250,9 @@ def monthly_history(h, value="units"):
     ship = "units_shipped" if value == "units" else "revenue_usd"
     g = h.groupby("month")
     # min_count=1: a month whose values are all unknown stays unknown (a gap in the chart), not zero.
-    return pd.DataFrame({"demand": g[col].sum(min_count=1), "shipped": g[ship].sum(min_count=1)}).reset_index()
+    # known / series: how many series in scope have a known value that month, so a partial total shows.
+    return pd.DataFrame({"demand": g[col].sum(min_count=1), "shipped": g[ship].sum(min_count=1),
+                         "known": g[col].count(), "series": g.size()}).reset_index()
 
 
 def monthly_forecast(fc, value="units"):

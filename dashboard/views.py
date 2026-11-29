@@ -162,13 +162,16 @@ def demand_explorer():
         nxt = nxt.sort_values("units, last 12 months", ascending=False).head(15)
         st.markdown(f"**Next level down: {level}** (top 15 by demand, last 12 months)")
         show(hbars(nxt, level, "units, last 12 months"), table=nxt, key="de_next")
-    m = sel.groupby("month").agg(demand=("demand", lambda s: s.sum(min_count=1)), zero=("record_status", lambda s: (s == "zero order").sum()),
+    m = sel.groupby("month").agg(demand=("demand", lambda s: s.sum(min_count=1)), known=("demand", "count"),
+                                 series=("demand", "size"), zero=("record_status", lambda s: (s == "zero order").sum()),
                                  norec=("record_status", lambda s: (s == "no record").sum())).reset_index()
     single = sel[["sku", "region"]].drop_duplicates().shape[0] == 1
     fig = go.Figure()
     x = month_dt(m.month)
     fig.add_trace(go.Scatter(x=x, y=m.demand, mode="lines", name="Estimated demand", line=dict(color=c["s1"], width=2),
-                             hovertemplate="<b>%{y:,.0f}</b> units<extra></extra>"))
+                             customdata=np.c_[m.known, m.series],
+                             hovertemplate="<b>%{y:,.0f}</b> units · known for %{customdata[0]} of %{customdata[1]} series"
+                                           "<extra></extra>"))
     if single:
         z = m[m.zero > 0]
         fig.add_trace(go.Scatter(x=month_dt(z.month), y=[0] * len(z), mode="markers", name="Zero-order month",
@@ -188,8 +191,10 @@ def demand_explorer():
                                        xanchor="left", yanchor="top", xshift=4, font=dict(color=c["ink2"], size=12))
     style(fig, height=340, legend=single, ytitle="units")
     compact_ticks(fig, float(m.demand.max()) if len(m) else 0)
-    st.markdown("**Demand over time**")
-    show(fig, table=m.rename(columns={"zero": "zero-order series", "norec": "no-record series"}), key="de_ts")
+    st.markdown("**Demand over time** (a month's total covers the series whose demand is known; the tooltip and "
+                "table give the count)")
+    show(fig, table=m.rename(columns={"known": "series with known demand", "series": "series in scope",
+                                      "zero": "zero-order series", "norec": "no-record series"}), key="de_ts")
     left, right = st.columns(2)
     with left:
         s = sel[sel.month.between("2023-01", "2025-12")].copy()
@@ -218,7 +223,9 @@ def demand_explorer():
     pr = in_sel
     st.dataframe(pr[["sku", "region", "customer", "channel", "lifecycle_status", "launch", "end_of_life", "cadence",
                      "intermittency_class", "zero_share_pct", "mean_last12", "account_switch_month", "lost_account",
-                     "forecast_p50_19m"]], width="stretch", hide_index=True)
+                     "forecast_p50_19m"]].rename(columns={"customer": "current customer", "channel": "current channel",
+                                                         "forecast_p50_19m": "series forecast, 19 months (P50)"}),
+                 width="stretch", hide_index=True)
 
 
 # ======================================================================= 4. Anomaly monitor
@@ -416,7 +423,10 @@ def lifecycle():
         ev = ev[ev.SKU_ID.isin(f["sku"]) | ev.Replaces_SKU.isin(f["sku"])]
     st.dataframe(ev[["SKU_ID", "Product_Family", "Powertrain_Application", "Lifecycle_Status", "Launch_Date", "EOL_Date",
                      "Replaces_SKU", "Successor", "First_Sale", "Last_Sale"]], width="stretch", hide_index=True)
-    fc, h = filtered(d["forecast"]), filtered(d["history"])
+    # The SKU and family filters pick the hand-overs (above) but must not cut either side of one, so the
+    # chart keeps both SKUs of each pair; region, channel and customer filters still apply.
+    keep = {"region": "region", "channel": "channel", "customer": "customer"}
+    fc, h = filtered(d["forecast"], keep), filtered(d["history"], keep)
     planned = ev[ev.Lifecycle_Status == "Planned Launch"]
     if planned.empty:
         return
@@ -436,7 +446,7 @@ def lifecycle():
         style(fig, height=300, ytitle="units")
         fig.update_layout(legend=dict(y=1.15))
         with col:
-            show(fig, table=pd.DataFrame({"old": a, "new": b}).fillna(0).reset_index().rename(columns={"index": "month"}),
+            show(fig, table=pd.DataFrame({f"{old} (predecessor)": a, f"{new} (successor)": b}).rename_axis("month").reset_index(),
                  key=f"lc_{new}")
 
 
