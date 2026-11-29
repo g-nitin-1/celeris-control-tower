@@ -475,9 +475,10 @@ SKU × region × month (rows)    35.2         29.7      29.9           30.0     
 Family × region × month        10.9         10.9      10.4           10.1      10.1
 Total × month                   6.1          7.3       6.9            6.0       6.0
 
-LightGBM alone is 0.2 points better row by row, but its −6.7% bias makes it the least accurate
-of these five once rows are added up to monthly totals. With the anchor, the submitted model is the most
-accurate at family × region and total level.
+LightGBM alone is 0.2 points better row by row, but its −6.7% bias makes it the least accurate of
+these five once rows are added up to monthly totals. With the anchor, the submitted model is the
+most accurate of all eleven methods by region, by family × region and in total. For family totals
+alone the order-cycle method is slightly better (8.1% against 8.5%).
 
 Pooled WAPE % by months ahead  1–3    4–6    7–12   13–19
 ─────────────────────────────  ─────  ─────  ─────  ─────
@@ -524,10 +525,10 @@ What the results say
 Checks after review (29 November)
 ---------------------------------
 
-Two outside reviews of the code on 29 November found seven ways in which this backtest differed
-from the forecast it measures. All seven are fixed; every number in this section and above comes
-from the corrected backtest. None of the fixes changed the forecast file: rebuilt, it is
-byte-identical.
+Outside reviews of the code on 29 November found the nine issues below: seven ways in which this
+backtest differed from the forecast it measures, a gap in the forecast code and misleading
+dashboard wording. All are fixed; every number in this section and above comes from the corrected
+backtest. None of the fixes changed the forecast file: rebuilt, it is byte-identical.
 
 What each window may know
 1. Customer and channel came from later records for series with no record by the origin (267, 157
@@ -550,16 +551,31 @@ Scoring the forecast as delivered
 
 Reporting
 6. Scores by customer used each series' latest customer. They now use the customer recorded in
-   the scored month, which changes 325 scored rows.
+   the scored month, which changes 466 scored rows.
 7. Model choice and scoring shared months. The internal splits used to choose the model cover
    April 2025 – October 2026: 2 of the 19 target months of the second window and 14 of the third.
    The first window (November 2022 – May 2024) shares none. There the submitted model scores
    33.6% against 38.8% for the order-cycle method, a 5.2-point gain, the same as pooled.
    Blend weights chosen on the first window alone (LightGBM share 100% for irregular, 90% for
-   monthly and 90% for periodic orderers, instead of 100%, 80% and 30%) score 27.35% on the third
-   window, against 27.40% for the submitted weights, so the overlap did not flatter the reported
+   monthly and 90% for periodic orderers, instead of 100%, 80% and 30%) score 27.30% on the third
+   window through the full backtest, against 27.34% for the submitted weights, so the overlap did not flatter the reported
    score. The model's design was still checked on these windows during development, so none of
    them is untouched.
+
+The forecast and the dashboard
+8. The backtest forecast launches without a predecessor with the model, but the forecast built
+   its model grid from series with history only, so a test series without history or predecessor
+   would have stopped it with a blank forecast. The forecast now puts every test series in the
+   model grid, as the backtest does, and counts only series with history toward the anchor. The
+   delivered file is unaffected, because its three launches all have predecessors. A replay with an
+   added series without history (BSS-012 in Middle East & Africa) gets a model forecast, flagged
+   for planners, and leaves every other row unchanged.
+9. Dashboard wording. The procurement page added up item-level P90s and described the sum as
+   covering demand nine months in ten; in the backtest the summed P90 was above total demand in
+   all 57 months, by a median 41%. The page now says its totals are sums of item-level P90 plans.
+   The best-baseline tile now considers all seven classical methods and names the best one, and
+   the method caption no longer claims a win for family totals, where the order-cycle method is
+   slightly better (8.1% against 8.5%).
 
 What the rules do (fix 3). Of the 729 rule rows in the forecast file:
 - Successor ramp-up (117 rows) and predecessor phase-out (30 rows): in the first two windows these

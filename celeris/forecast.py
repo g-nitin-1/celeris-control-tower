@@ -101,10 +101,18 @@ def build(panel, data_dir, threads=0):
     test = pd.read_csv(data_dir / "test.csv", dtype=str, keep_default_na=False)
     months = pd.period_range(FIRST, LAST, freq="M")
     history = panel.pivot(index="month", columns=["sku", "region"], values="demand").reindex(months)
-    pairs = history.columns
+    # The model grid: every series with history, plus any test series without one (a new SKU, or a SKU
+    # new to a region). The model forecasts those as the backtest does for series that had not started
+    # by its origin; the succession rule then replaces launches that have a predecessor. In both, only
+    # series with history count toward the level anchor.
+    known = history.columns
+    keys = pd.MultiIndex.from_arrays([test.SKU_ID, test.Region], names=["sku", "region"]).unique()
+    new_series = keys.difference(known)
+    pairs = known.append(new_series)
+    history = history.reindex(columns=pairs)
     A = backtest.training_matrix(panel, months, pairs)
 
-    # Model forecasts for every series with history.
+    # Model forecasts for every series in the grid.
     raw = classical.forecast(A, pairs, master.Product_Family, HORIZON)
     holidays = backtest._holiday_matrix(events, len(months) + 24)
     indicators = gbm.macro_inputs(macro.clean_macro(data_dir)[0])
@@ -114,8 +122,9 @@ def build(panel, data_dir, threads=0):
     q = {k: q[k] for k in ("p50", "p10", "p90")}
     cycle = np.maximum(raw["order_cycle"], 0)
     p50 = backtest.blend(q["p50"], cycle, A)
-    # Level anchor: only cells the rules will not zero count (lost accounts, months after end of life).
-    include = backtest.anchor_cells(A, pairs, master, LAST, HORIZON, LOST_ACCOUNT_ZERO_MONTHS)
+    # Level anchor: only series with history, and only cells the rules will not zero (lost accounts,
+    # months after end of life).
+    include = backtest.anchor_cells(A, pairs, master, LAST, HORIZON, LOST_ACCOUNT_ZERO_MONTHS) & pairs.isin(known)[None, :]
     anchor = backtest.level_anchor(p50, cycle, include)
     p50 = p50 * anchor
     q = {k: v * anchor for k, v in q.items()}
@@ -169,6 +178,11 @@ def build(panel, data_dir, threads=0):
                 f = np.array([profile["fade"][min(i, len(profile["fade"]) - 1)] for i in kk])
                 out.loc[over, ["P10", "P50", "P90"]] = out.loc[over, ["P10", "P50", "P90"]].mul(f, axis=0)
                 _tag(out, out.index.isin(over), f"phase-out: {succ} launched")
+
+    # A series without history that no rule replaced keeps the model's forecast; flag it for planners.
+    fresh = set(new_series)
+    is_new = pd.Series([k in fresh for k in zip(out.SKU_ID, out.Region)], index=out.index)
+    _tag(out, is_new & out.rule.isin(["model", ""]), "new series without history: model forecast")
 
     # Rule 5: nothing after end of life.
     eol_month = out.SKU_ID.map(master.EOL_Date)

@@ -289,11 +289,15 @@ def forecast_accuracy():
     b = bt if win == windows[0] else bt[bt.window == win]
     w, bias = wape_bias(b, "blend_rules")
     inside = ((b.actual >= b.p10) & (b.actual <= b.p90)).mean() * 100
-    best_base = min(wape_bias(b, m)[0] for m in ("trailing12", "seasonal_naive", "seasonal_blend", "order_cycle"))
+    classical_names = {"croston": "Croston", "sba": "SBA", "tsb": "TSB", "trailing12": "trailing 12 months",
+                       "seasonal_naive": "seasonal naïve", "seasonal_blend": "seasonal blend", "order_cycle": "order cycle"}
+    base = {name: wape_bias(b, m)[0] for m, name in classical_names.items() if m in b}
+    best_name = min(base, key=base.get)
     k = st.columns(4)
     k[0].metric("WAPE, submitted model", f"{w:.1f}%")
     k[1].metric("Bias", f"{bias:+.1f}%", help="Negative = under-forecast")
-    k[2].metric("Best classical baseline", f"{best_base:.1f}%")
+    k[2].metric(f"Best classical baseline ({best_name})", f"{base[best_name]:.1f}%",
+                help="Lowest WAPE of the seven classical methods for this selection")
     k[3].metric("Actuals inside P10–P90", f"{inside:.1f}%", help="Target about 80%")
     methods = {"croston": "Croston", "sba": "SBA", "tsb": "TSB", "trailing12": "Trailing 12 months",
                "seasonal_naive": "Seasonal naïve", "seasonal_blend": "Seasonal blend", "order_cycle": "Seasonal blend + order cycle",
@@ -322,8 +326,10 @@ def forecast_accuracy():
         rule_note = " No scored row in this selection was changed by a rule."
     show(fig, table=t.drop(columns="label"), key="fa_methods",
          caption="The submitted model is the level-anchored blend plus the business rules, applied at each backtest origin "
-                 "with only the data known then." + rule_note + " The anchor trims the bias at no cost in row-level WAPE and makes family, "
-                 "region and total forecasts the most accurate of any method.")
+                 "with only the data known then." + rule_note + " The anchor trims the bias at no cost in row-level WAPE. Pooled over all "
+                 "series, the anchored model is the most accurate method once forecasts are added up by region, by "
+                 "family × region and in total; for family totals alone the order-cycle method is slightly better "
+                 "(8.1% against 8.5%).")
     b = b.assign(horizon=pd.cut(b.h, [0, 3, 6, 12, 19], labels=["1–3 months", "4–6 months", "7–12 months", "13–19 months"]).astype(str))
     for dim, name in (("family", "Product family"), ("region", "Region"), ("horizon", "Months ahead")):
         g = pd.DataFrame([{name: k, "WAPE %": round(wape_bias(x, "blend_rules")[0], 1), "bias %": round(wape_bias(x, "blend_rules")[1], 1),
@@ -427,7 +433,10 @@ def procurement():
     d = data()
     c = colors()
     st.title("Procurement plan from P90")
-    st.caption(scope_note() + " Plan to the P90 forecast: in about nine months out of ten demand should not exceed it.")
+    st.caption(scope_note() + " Plan to each SKU-region's P90 forecast, which should cover its own demand about nine months "
+               "in ten. The totals here are sums of those item-level P90 plans, which is not the P90 of the total: in the "
+               "backtest the summed P90 was above total demand in all 57 months, by a median 41%, so group totals "
+               "overstate the safety stock a pooled plan needs.")
     fc = filtered(d["forecast"])
     months = sorted(fc.month.unique())
     n = st.select_slider("Months ahead", options=[3, 6, 12, 19], value=6)
@@ -438,12 +447,12 @@ def procurement():
     t = t.sort_values("P90", ascending=False)
     k = st.columns(3)
     k[0].metric(f"P50 demand, next {n} months", fmt_compact(t.P50.sum()))
-    k[1].metric("Plan to P90", fmt_compact(t.P90.sum()))
-    k[2].metric("Safety stock implied", fmt_compact(t.P90.sum() - t.P50.sum()))
+    k[1].metric("Sum of item-level P90 plans", fmt_compact(t.P90.sum()))
+    k[2].metric("Safety stock (sum of P90 − P50)", fmt_compact(t.P90.sum() - t.P50.sum()))
     mm = w.groupby("month")[["P50", "P90"]].sum().reset_index()
     fig = go.Figure()
     fig.add_trace(go.Bar(x=month_dt(mm.month), y=mm.P50, name="P50 (expected)", marker=dict(color=c["s1"], cornerradius=4)))
-    fig.add_trace(go.Bar(x=month_dt(mm.month), y=mm.P90, name="P90 (plan to)", marker=dict(color=c["s2"], cornerradius=4)))
+    fig.add_trace(go.Bar(x=month_dt(mm.month), y=mm.P90, name="Sum of item-level P90s", marker=dict(color=c["s2"], cornerradius=4)))
     style(fig, height=300, ytitle="units")
     fig.update_layout(barmode="group")
     compact_ticks(fig, float(mm.P90.max()) if len(mm) else 0)
