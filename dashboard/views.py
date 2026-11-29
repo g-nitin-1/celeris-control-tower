@@ -73,7 +73,7 @@ def executive():
     col1, col2 = st.columns([1.3, 2])
     with col1:
         hero(f"{total:,.0f}", "Forecast demand, Nov 2026 – May 2028 (units)",
-             f"P10–P90 range {fmt_compact(p10)} – {fmt_compact(p90)} units")
+             f"Sum of item-level P10 – P90: {fmt_compact(p10)} – {fmt_compact(p90)} units")
     with col2:
         k = st.columns(3)
         k[0].metric("Next 12 months vs last 12", fmt_compact(nxt),
@@ -279,7 +279,7 @@ def forecast_accuracy():
                "November like the real forecast, recomputed for the current filters.")
     h, fc = filtered(d["history"]), filtered(d["forecast"])
     show(timeline(monthly_history(h), monthly_forecast(fc)), key="fa_tl",
-         table=monthly_forecast(fc).rename(columns={"p10": "P10", "p50": "P50", "p90": "P90"}))
+         table=monthly_forecast(fc).rename(columns={"p10": "sum of item P10", "p50": "P50", "p90": "sum of item P90"}))
     bt = filtered(d["backtest"])
     if bt.empty:
         st.info("No backtest rows for this selection.")
@@ -291,14 +291,21 @@ def forecast_accuracy():
     inside = ((b.actual >= b.p10) & (b.actual <= b.p90)).mean() * 100
     classical_names = {"croston": "Croston", "sba": "SBA", "tsb": "TSB", "trailing12": "trailing 12 months",
                        "seasonal_naive": "seasonal naïve", "seasonal_blend": "seasonal blend", "order_cycle": "order cycle"}
-    base = {name: wape_bias(b, m)[0] for m, name in classical_names.items() if m in b}
-    best_name = min(base, key=base.get)
+    base = {name: v for m, name in classical_names.items() if m in b and np.isfinite(v := wape_bias(b, m)[0])}
     k = st.columns(4)
-    k[0].metric("WAPE, submitted model", f"{w:.1f}%")
-    k[1].metric("Bias", f"{bias:+.1f}%", help="Negative = under-forecast")
-    k[2].metric(f"Best classical baseline ({best_name})", f"{base[best_name]:.1f}%",
-                help="Lowest WAPE of the seven classical methods for this selection")
-    k[3].metric("Actuals inside P10–P90", f"{inside:.1f}%", help="Target about 80%")
+    k[0].metric("WAPE, submitted model", f"{w:.1f}%" if np.isfinite(w) else "–")
+    k[1].metric("Bias", f"{bias:+.1f}%" if np.isfinite(bias) else "–", help="Negative = under-forecast")
+    if base:
+        best_name = min(base, key=base.get)
+        k[2].metric(f"Best classical baseline ({best_name})", f"{base[best_name]:.1f}%",
+                    help="Lowest WAPE of the seven classical methods for this selection")
+    else:
+        k[2].metric("Best classical baseline", "–", help="WAPE is undefined when actual demand is zero")
+    k[3].metric("Actuals inside P10–P90", f"{inside:.1f}%",
+                help="Share of SKU-region-months whose actual fell inside their own P10–P90 range; target about 80%")
+    if not np.isfinite(w):
+        st.info("WAPE and bias are undefined for this selection: its actual demand in the backtest windows is zero.")
+        return
     methods = {"croston": "Croston", "sba": "SBA", "tsb": "TSB", "trailing12": "Trailing 12 months",
                "seasonal_naive": "Seasonal naïve", "seasonal_blend": "Seasonal blend", "order_cycle": "Seasonal blend + order cycle",
                "lgbm": "LightGBM (two-loss average)", "blend_unanchored": "Blend before level anchor",
@@ -438,7 +445,7 @@ def procurement():
                "backtest the summed P90 was above total demand in all 57 months, by a median 41%, so group totals "
                "overstate the safety stock a pooled plan needs.")
     fc = filtered(d["forecast"])
-    months = sorted(fc.month.unique())
+    months = sorted(d["forecast"].month.unique())  # the common horizon, so a later launch keeps its calendar dates
     n = st.select_slider("Months ahead", options=[3, 6, 12, 19], value=6)
     level = st.radio("Group by", ["family", "sku", "region"], horizontal=True, format_func=str.title)
     w = fc[fc.month.isin(months[:n])]

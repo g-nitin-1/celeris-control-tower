@@ -71,9 +71,11 @@ def build(panel, master, test, forecast_detail=None):
                             "cadence": "no history", "in_test": True, "lost_account": False})
         prof = pd.concat([prof, add], ignore_index=True)
     if forecast_detail is not None:
-        f = forecast_detail.groupby(["SKU_ID", "Region"]).agg(forecast_p50_19m=("P50", "sum"), forecast_p10_19m=("P10", "sum"),
-                                                              forecast_p90_19m=("P90", "sum"),
-                                                              forecast_next12=("P50", lambda s: s.iloc[:12].sum()))
+        # Next 12 months on the calendar (Nov 2026 - Oct 2027), so a later launch is not shifted forward.
+        next12 = {str(LAST + h) for h in range(1, 13)}
+        fd = forecast_detail.assign(next12=forecast_detail.P50.where(forecast_detail.Date.astype(str).isin(next12), 0))
+        f = fd.groupby(["SKU_ID", "Region"]).agg(forecast_p50_19m=("P50", "sum"), forecast_p10_19m=("P10", "sum"),
+                                                 forecast_p90_19m=("P90", "sum"), forecast_next12=("next12", "sum"))
         prof = prof.merge(f, left_on=["sku", "region"], right_index=True, how="left")
         prof["forecast_vs_last12_pct"] = np.round(100 * (prof.forecast_next12 / prof.demand_last12.replace(0, np.nan) - 1), 1)
     return prof

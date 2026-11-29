@@ -230,8 +230,9 @@ def apply_rules(p50, q, A, pairs, master, panel, origin, horizon, lost_after=10)
                 js, jp = col.get((succ, r)), col.get((pred, r))
                 if js is None or jp is None:
                     continue
-                actual = hist[(pred, r)] if (pred, r) in hist.columns else pd.Series(dtype=float)
-                base = predecessor_base(actual, {str(t): F[i, jp] for i, t in enumerate(months)}, launch, origin)
+                if (pred, r) not in hist.columns:
+                    continue  # no regional history for the predecessor by the origin: keep the model forecast
+                base = predecessor_base(hist[(pred, r)], {str(t): F[i, jp] for i, t in enumerate(months)}, launch, origin)
                 if not np.isfinite(base):
                     continue
                 for i, t in enumerate(months):

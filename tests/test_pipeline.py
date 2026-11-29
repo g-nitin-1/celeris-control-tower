@@ -121,6 +121,17 @@ def test_forecast_rules_and_ranges():
     assert (d.P10 <= d.P50).all() and (d.P50 <= d.P90).all()
 
 
+def test_profile_next12_uses_the_calendar_window():
+    prof = pd.read_csv(ROOT / "outputs" / "pipeline" / "series_profile.csv")
+    d = latest_detail()
+    window = {str(data.LAST + h) for h in range(1, 13)}
+    want = d[d.Date.astype(str).isin(window)].groupby(["SKU_ID", "Region"]).P50.sum()
+    got = prof.set_index(["sku", "region"]).forecast_next12.dropna()
+    assert (got.reindex(want.index).fillna(0) == want).all()
+    launch = prof[prof.sku == "THM-012"]
+    assert launch.forecast_next12.sum() == want[want.index.get_level_values(0) == "THM-012"].sum()
+
+
 def test_backtest_metadata_frozen_at_origin(panel, master):
     from celeris import backtest
     months = pd.period_range(data.FIRST, data.LAST, freq="M")

@@ -525,9 +525,9 @@ What the results say
 Checks after review (29 November)
 ---------------------------------
 
-Outside reviews of the code on 29 November found the nine issues below: seven ways in which this
-backtest differed from the forecast it measures, a gap in the forecast code and misleading
-dashboard wording. All are fixed; every number in this section and above comes from the corrected
+Outside reviews of the code on 29 November found the issues below: seven ways in which this
+backtest differed from the forecast it measures, two gaps in the forecast code, and dashboard
+figures that could mislead. All are fixed; every number in this section and above comes from the corrected
 backtest. None of the fixes changed the forecast file: rebuilt, it is byte-identical.
 
 What each window may know
@@ -570,12 +570,21 @@ The forecast and the dashboard
    delivered file is unaffected, because its three launches all have predecessors. A replay with an
    added series without history (BSS-012 in Middle East & Africa) gets a model forecast, flagged
    for planners, and leaves every other row unchanged.
-9. Dashboard wording. The procurement page added up item-level P90s and described the sum as
+9. A successor in a region where its predecessor has no history stopped the forecast with a
+   missing-key error, while the backtest kept the model forecast there. The forecast now does the
+   same. A replay with PMP-003's India history removed keeps a model forecast for PMP-020 in India.
+10. Dashboard figures. The procurement page added up item-level P90s and described the sum as
    covering demand nine months in ten; in the backtest the summed P90 was above total demand in
-   all 57 months, by a median 41%. The page now says its totals are sums of item-level P90 plans.
-   The best-baseline tile now considers all seven classical methods and names the best one, and
-   the method caption no longer claims a win for family totals, where the order-cycle method is
-   slightly better (8.1% against 8.5%).
+   all 57 months, by a median 41%. The procurement page, the overview and the forecast timeline
+   now call such totals sums of item-level P10 and P90. The procurement page and the series
+   profile count the next months on the calendar, so a later launch is not shifted forward
+   (THM-012, next 12 months: 27 units, not 1,097). The best-baseline tile considers all seven
+   classical methods, names the best one and shows a dash when actual demand is zero. The method
+   caption no longer claims a win for family totals, where the order-cycle method is slightly
+   better (8.1% against 8.5%).
+11. The forecast detail file is regenerated with the current code: its 117 launch rows now carry
+   the model's LightGBM and order-cycle values, as a fresh build gives. The submitted P50, P10 and
+   P90 did not change.
 
 What the rules do (fix 3). Of the 729 rule rows in the forecast file:
 - Successor ramp-up (117 rows) and predecessor phase-out (30 rows): in the first two windows these

@@ -162,8 +162,12 @@ def build(panel, data_dir, threads=0):
         pred, launch = rec.Replaces_SKU, pd.Period(rec.Launch_Date, "M")
         eol = pd.Period(master.at[pred, "EOL_Date"], "M") if master.at[pred, "EOL_Date"] else None
         for region in sorted(set(out.Region[out.SKU_ID == succ])):
+            if (pred, region) not in known:
+                continue  # no regional history for the predecessor: keep the model forecast, as the backtest does
             fc = out[(out.SKU_ID == pred) & (out.Region == region)].set_index("Date").P50
             base = predecessor_base(history[(pred, region)], fc, launch, LAST)
+            if not np.isfinite(base):
+                continue
             rows = out.index[(out.SKU_ID == succ) & (out.Region == region)]
             k = np.array([(m - launch).n for m in month[rows]])
             ramp = np.array([profile["ramp"][i] if i < len(profile["ramp"]) else profile["plateau"] for i in k])

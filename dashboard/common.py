@@ -133,9 +133,9 @@ def timeline(hist, fc, value="units", shipments=False, height=360):
                              hovertemplate=f"<b>{unit}%{{y:{num}}}</b> demand<extra></extra>"))
     fig.add_trace(go.Scatter(x=fx, y=fc.p90, mode="lines", line=dict(width=0), showlegend=False, hoverinfo="skip"))
     fig.add_trace(go.Scatter(x=fx, y=fc.p10, mode="lines", line=dict(width=0), fill="tonexty",
-                             fillcolor=rgba(c["s2"], 0.14), name="Forecast P10–P90",
+                             fillcolor=rgba(c["s2"], 0.14), name="Forecast: sum of item-level P10–P90",
                              customdata=np.c_[fc.p10, fc.p90],
-                             hovertemplate=f"P10–P90 <b>{unit}%{{customdata[0]:{num}}} – {unit}%{{customdata[1]:{num}}}</b><extra></extra>"))
+                             hovertemplate=f"Sum of item P10–P90 <b>{unit}%{{customdata[0]:{num}}} – {unit}%{{customdata[1]:{num}}}</b><extra></extra>"))
     if shipments and "shipped" in hist:
         fig.add_trace(go.Scatter(x=hx, y=hist.shipped, mode="lines", name="History: shipped",
                                  line=dict(color=c["s3"], width=2), hovertemplate=f"<b>{unit}%{{y:{num}}}</b> shipped<extra></extra>"))
