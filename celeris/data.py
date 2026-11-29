@@ -40,11 +40,15 @@ CUSTOMERS = (
 
 
 def find_data_dir(root=None):
-    """Return the folder holding the extracted CSVs (*/student_data)."""
+    """Return the folder holding the extracted CSVs: student_data/ in the project folder (what a plain
+    unzip of the official ZIP creates) or */student_data/ one level down (what "Extract all" creates)."""
     root = Path(root) if root else Path(__file__).resolve().parents[1]
+    if (root / "student_data" / "train.csv").is_file():
+        return root / "student_data"
     hits = sorted(root.glob("*/student_data/train.csv"))
     if len(hits) != 1:
-        raise FileNotFoundError(f"Expected one */student_data/train.csv under {root}, found {len(hits)}")
+        raise FileNotFoundError(f"Expected student_data/train.csv or one */student_data/train.csv under {root}, "
+                                f"found {len(hits)} of the latter; unzip the official data ZIP there (see README)")
     return hits[0].parent
 
 

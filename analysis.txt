@@ -584,7 +584,14 @@ The forecast and the dashboard
    better (8.1% against 8.5%).
 11. The forecast detail file is regenerated with the current code: its 117 launch rows now carry
    the model's LightGBM and order-cycle values, as a fresh build gives. The submitted P50, P10 and
-   P90 did not change.
+   P90 did not change. Between rebuilds, the LightGBM value of a few launch rows can differ by under
+   one unit; the succession rule replaces it, so the forecast is identical.
+12. Setup and display. A plain unzip of the official data creates student_data/ in the project
+   folder, which the loader did not search; it now accepts that layout as well as one folder
+   deeper. The demand explorer matched a customer's SKUs and regions separately, listing 996
+   series for Solaris Automotive instead of its 276; it now matches SKU-region pairs. Monthly
+   history charts showed months whose demand is unknown as zero; they now show a gap (BSS-001 in
+   Latin America, March–May 2023).
 
 What the rules do (fix 3). Of the 729 rule rows in the forecast file:
 - Successor ramp-up (117 rows) and predecessor phase-out (30 rows): in the first two windows these

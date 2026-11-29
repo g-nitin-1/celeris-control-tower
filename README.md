@@ -12,14 +12,14 @@ Python 3.10 or later.
 pip install -r requirements.txt
 ```
 
-Put the official data where the code expects it: extract `student_data (6)ee1afb6.zip` into this folder, so that `student_data (6)ee1afb6/student_data/train.csv` exists. The code finds any `*/student_data/` folder.
+Put the official data where the code expects it: run `unzip "student_data (6)ee1afb6.zip"` in this folder, which creates `student_data/train.csv`. The code also finds the data one folder deeper (`*/student_data/`), which is what Windows "Extract all" creates.
 
 ## Run
 
 ```bash
 python3 run_pipeline.py --label v1      # everything, about 10 minutes
 streamlit run dashboard/app.py          # the dashboard, at http://localhost:8501
-python3 -m pytest -q                    # 16 checks on cleaning, forecast and tables
+python3 -m pytest -q                    # 20 checks on cleaning, forecast, backtest and tables
 ```
 
 `run_pipeline.py` runs these steps:

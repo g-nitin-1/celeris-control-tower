@@ -244,7 +244,9 @@ def scope_note():
 def monthly_history(h, value="units"):
     col = {"units": "demand", "revenue": "demand_value_usd"}[value]
     ship = "units_shipped" if value == "units" else "revenue_usd"
-    return h.groupby("month").agg(demand=(col, "sum"), shipped=(ship, "sum")).reset_index()
+    g = h.groupby("month")
+    # min_count=1: a month whose values are all unknown stays unknown (a gap in the chart), not zero.
+    return pd.DataFrame({"demand": g[col].sum(min_count=1), "shipped": g[ship].sum(min_count=1)}).reset_index()
 
 
 def monthly_forecast(fc, value="units"):

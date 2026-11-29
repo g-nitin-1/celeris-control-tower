@@ -162,7 +162,7 @@ def demand_explorer():
         nxt = nxt.sort_values("units, last 12 months", ascending=False).head(15)
         st.markdown(f"**Next level down: {level}** (top 15 by demand, last 12 months)")
         show(hbars(nxt, level, "units, last 12 months"), table=nxt, key="de_next")
-    m = sel.groupby("month").agg(demand=("demand", "sum"), zero=("record_status", lambda s: (s == "zero order").sum()),
+    m = sel.groupby("month").agg(demand=("demand", lambda s: s.sum(min_count=1)), zero=("record_status", lambda s: (s == "zero order").sum()),
                                  norec=("record_status", lambda s: (s == "no record").sum())).reset_index()
     single = sel[["sku", "region"]].drop_duplicates().shape[0] == 1
     fig = go.Figure()
@@ -204,13 +204,16 @@ def demand_explorer():
         fig.add_hline(y=1, line_width=1, line_color=c["axis"])
         st.markdown("**Seasonality** (2023–2025, demand ÷ the series' yearly mean)")
         show(fig, table=t, key="de_season")
+    # The series in this selection, matched as SKU-region pairs (not every SKU in every region).
+    pairs = set(zip(sel.sku, sel.region))
+    in_sel = prof[[k in pairs for k in zip(prof.sku, prof.region)]]
     with right:
-        pr = prof[prof.sku.isin(sel.sku.unique()) & prof.region.isin(sel.region.unique())]
+        pr = in_sel
         ic = pr.intermittency_class.value_counts().rename_axis("class").reset_index(name="series")
         st.markdown("**Intermittency class** (Syntetos–Boylan, last 24 months)")
         show(hbars(ic, "class", "series", height=max(200, 34 * len(ic) + 40)), table=ic, key="de_ic")
     st.markdown("**Series in this selection**")
-    pr = prof[prof.sku.isin(sel.sku.unique()) & prof.region.isin(sel.region.unique())]
+    pr = in_sel
     st.dataframe(pr[["sku", "region", "customer", "channel", "lifecycle_status", "launch", "end_of_life", "cadence",
                      "intermittency_class", "zero_share_pct", "mean_last12", "account_switch_month", "lost_account",
                      "forecast_p50_19m"]], width="stretch", hide_index=True)
@@ -419,7 +422,7 @@ def lifecycle():
     cols = st.columns(len(planned))
     for col, row in zip(cols, planned.itertuples()):
         old, new = row.Replaces_SKU, row.SKU_ID
-        a = pd.concat([h[h.sku == old].groupby("month").demand.sum(), fc[fc.sku == old].groupby("month").P50.sum()])
+        a = pd.concat([h[h.sku == old].groupby("month").demand.sum(min_count=1), fc[fc.sku == old].groupby("month").P50.sum()])
         b = fc[fc.sku == new].groupby("month").P50.sum()
         a = a[a.index >= "2026-01"]
         fig = go.Figure()

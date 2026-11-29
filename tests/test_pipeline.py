@@ -38,6 +38,18 @@ def latest_detail():
     return pd.read_csv(files[-1])
 
 
+def test_data_folder_from_a_plain_unzip_or_one_level_down(tmp_path):
+    flat, nested = tmp_path / "flat", tmp_path / "nested"
+    (flat / "student_data").mkdir(parents=True)
+    (flat / "student_data" / "train.csv").write_text("x")
+    (nested / "student_data (6)ee1afb6" / "student_data").mkdir(parents=True)
+    (nested / "student_data (6)ee1afb6" / "student_data" / "train.csv").write_text("x")
+    assert data.find_data_dir(flat) == flat / "student_data"
+    assert data.find_data_dir(nested) == nested / "student_data (6)ee1afb6" / "student_data"
+    with pytest.raises(FileNotFoundError):
+        data.find_data_dir(tmp_path / "missing")
+
+
 def test_one_row_per_month_sku_region(panel):
     assert not panel.duplicated(["month", "sku", "region"]).any()
 
