@@ -146,7 +146,7 @@ def demand_explorer():
     c = colors()
     st.title("Demand explorer")
     st.caption(scope_note() + " Drill down family → SKU → region → customer.")
-    h, prof = filtered(d["history"]), filtered(d["profiles"])
+    h = filtered(d["history"])
     cols = st.columns(4)
     fam = cols[0].selectbox("Family", ["All"] + sorted(h.family.dropna().unique()))
     h1 = h if fam == "All" else h[h.family == fam]
@@ -205,8 +205,10 @@ def demand_explorer():
         st.markdown("**Seasonality** (2023–2025, demand ÷ the series' yearly mean)")
         show(fig, table=t, key="de_season")
     # The series in this selection, matched as SKU-region pairs (not every SKU in every region).
+    # Every series with history in the selection, even one that has since switched customer.
     pairs = set(zip(sel.sku, sel.region))
-    in_sel = prof[[k in pairs for k in zip(prof.sku, prof.region)]]
+    allp = d["profiles"]
+    in_sel = allp[[k in pairs for k in zip(allp.sku, allp.region)]]
     with right:
         pr = in_sel
         ic = pr.intermittency_class.value_counts().rename_axis("class").reset_index(name="series")
