@@ -80,9 +80,10 @@ def executive():
                     f"{100 * (nxt / last - 1):+.1f}%" if last else None, delta_color="off")
         k[1].metric("Forecast revenue, 19 months", fmt_compact(fc.revenue_p50_usd.sum(), money=True),
                     help="List prices with the announced rises: +4.5% Jan 2027, +4.0% Jan 2028")
-        k[2].metric("Backtest WAPE · bias", f"{w:.1f}%" if not np.isnan(w) else "–",
-                    f"bias {b:+.1f}%" if not np.isnan(b) else None, delta_color="off",
-                    help="Submitted model on the three official 19-month windows, for the current filters")
+        k[2].metric(f"Backtest WAPE (bias {b:+.1f}%)" if not np.isnan(b) else "Backtest WAPE",
+                    f"{w:.1f}%" if not np.isnan(w) else "–",
+                    help="Submitted model on the three official 19-month windows, for the current filters. "
+                         "Negative bias means under-forecasting.")
     ship = st.toggle("Also show shipped units (before stockout correction)", value=False)
     hm, fm = monthly_history(h, "units"), monthly_forecast(fc, "units")
     show(timeline(hm, fm, "units", shipments=ship), table=pd.concat([hm.assign(kind="history"), fm.assign(kind="forecast")]),

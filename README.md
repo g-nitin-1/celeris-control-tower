@@ -1,5 +1,7 @@
 # Celeris demand forecasting & planning control tower
 
+**Live dashboard:** https://celeris-control-tower1.streamlit.app/
+
 MKS AI/ML Hackathon, Phase 2. The pipeline cleans the raw ERP extract, separates data errors from real events, forecasts unconstrained demand for November 2026 – May 2028 with P10/P50/P90 ranges, and feeds a planner dashboard.
 
 ## Setup
