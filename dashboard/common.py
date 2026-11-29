@@ -170,8 +170,9 @@ def fmt_compact(v, money=False):
 
 
 # ---------------------------------------------------------------- data
-@st.cache_data(show_spinner="Loading pipeline outputs…")
+@st.cache_resource(show_spinner="Loading pipeline outputs…")
 def load():
+    """Loaded once per server and shared by every session (views never modify these tables)."""
     need = [PIPE / "history_clean.csv.gz", PIPE / "forecast_dashboard.csv", PIPE / "anomaly_register.csv",
             PIPE / "series_profile.csv", PIPE / "data_quality_issues.csv", OUT / "backtest" / "predictions.csv.gz"]
     missing = [str(p.relative_to(ROOT)) for p in need if not p.exists()]
