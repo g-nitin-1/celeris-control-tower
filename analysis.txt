@@ -2,7 +2,7 @@ MKS AI/ML Hackathon · Phase 2
 Celeris Automobili Industrial
 Demand forecasting analysis
 ===========================
-Second edition · 22 November 2026
+Second edition · 22 November 2026 · backtest checks updated 29 November 2026
 
 This edition replaces the first analysis, written earlier on 22 November. The first edition is kept
 in archive/analysis_first_edition_2026-11-22.txt, and analysis.html still shows it. Every count
@@ -31,10 +31,12 @@ Summary
   late January 2028.
 - We backtested on three 19-month windows that start in November, like the real forecast. The
   submitted model blends two global LightGBM models, which also read the provided macro
-  indicators, with the order-cycle method, then anchors its overall level to the order-cycle total.
-  It scores 30.0% pooled WAPE against 35.2% for the best classical method, with −3.7% bias, and
-  27.4% on the most recent window. Added up to family × region level it is also the most accurate
-  method (9.8% WAPE). The P10–P90 range contains 80.1% of actual values.
+  indicators, with the order-cycle method, anchors its overall level to the order-cycle total and
+  applies the business rules. Scored with those rules, it gets 30.0% pooled WAPE against 35.2% for
+  the best classical method, with −3.7% bias, and 27.4% on the most recent window. On the oldest
+  window, which shares no months with the splits used to choose settings, it gets 33.8% against
+  38.8%. Added up to family × region level it is also the most accurate method (9.8% WAPE). The
+  P10–P90 range contains 80.1% of actual values.
 
 
 The data
@@ -395,11 +397,16 @@ Protocol
   Nov 2024–May 2026. Each forecast month lines up with the same calendar month in the real test.
 - Each window trains only on rows loaded by the third day after its last training month, using the
   load timestamps. Ledger rows are assumed known at the monthly close.
+- Customer and channel, which LightGBM reads, are also taken as known at each origin. A series with
+  no record by then has neither.
 - The truth is estimated unconstrained demand from the cleaned panel. All methods are scored on the
   same 168,160 SKU-region-months.
 - WAPE = 100 × Σ|forecast − actual| ÷ Σ actual. Bias = 100 × Σ(forecast − actual) ÷ Σ actual;
   negative means under-forecasting. Forecasts are rounded to non-negative whole units first.
-- Model settings were chosen on separate, more recent validation splits, never on these windows.
+- Model choices were made on two internal validation splits whose target months are April 2025 –
+  October 2026, then checked on these windows. Those months make up 2 of the 19 months of the
+  second window and 14 of the third. The first window shares none, so it is the cleanest estimate
+  (see "Checks after review" below).
 - Macro features use each window's recorded indicator values, as if the macro path were known in
   advance. The real forecast is in the same position: the macro file covers the forecast window.
 
@@ -427,11 +434,17 @@ Methods
 - Blend: LightGBM and the order-cycle method mixed by ordering pattern. LightGBM's share is 100% for
   irregular orderers, 80% for monthly orderers and 30% for customers who order every 2–3 months,
   where the order-cycle method is stronger.
-- Level anchor (the submitted model): LightGBM carries the trend of its training period forward,
+- Level anchor: LightGBM carries the trend of its training period forward,
   which biased the blend by −7.8% pooled. One factor per window rescales the blend so that its total
   over the horizon equals the order-cycle total, which does not extrapolate trends. LightGBM still
   decides how that total splits across series and months. Months before a launch, after end of life
   or in lost accounts are left out of both totals. P10 and P90 are scaled by the same factor.
+- Business rules (the submitted model): the forecast's rules run at each origin in the same order,
+  using only data up to the origin. Series with 10 or more trailing months without orders go to
+  zero. A SKU launching inside the window ramps up from its predecessor's level while the
+  predecessor phases out; the ramp profile comes only from successions completed by the origin.
+  Nothing is forecast after a SKU's end of life. The customer-shutdown rule is not scored: its only
+  historical case, the Nexon strike, is the event its factor was measured on.
 
 Results
 -------
@@ -445,19 +458,21 @@ Trailing 12 months             54.4 (−4.6)        50.9 (−6.7)        50.0 (+
 Seasonal naïve                 43.1 (−5.0)        39.0 (−6.8)        36.4 (−0.7)        39.4 (−4.2)
 Seasonal blend                 40.8 (−4.8)        38.0 (−4.4)        35.3 (−2.8)        37.9 (−4.0)
 Seasonal blend + order cycle   38.8 (−3.4)        35.1 (−5.0)        31.9 (−2.6)        35.2 (−3.7)
-LightGBM (two-loss average)    33.5 (−11.8)       28.6 (−6.4)        27.4 (−3.4)        29.7 (−7.0)
-Blend before level anchor      33.6 (−9.5)        29.1 (−6.5)        27.3 (−3.3)        29.9 (−6.3)
-Blend, level-anchored          33.8 (−3.4)        29.2 (−5.0)        27.4 (−2.6)        30.0 (−3.7)
+LightGBM (two-loss average)    33.5 (−11.8)       28.6 (−6.4)        27.4 (−3.4)        29.7 (−7.1)
+Blend before level anchor      33.6 (−9.6)        29.1 (−6.5)        27.4 (−3.3)        29.9 (−6.4)
+Blend, level-anchored          33.9 (−3.4)        29.2 (−5.1)        27.4 (−2.6)        30.0 (−3.7)
+Submitted model (+ rules)      33.8 (−3.4)        29.2 (−5.0)        27.4 (−2.6)        30.0 (−3.7)
 
 The first model version (no macro features, an equal 50/50 blend, no anchor) scored 34.5%, 30.9%
 and 28.6% on the three windows: 31.2% pooled with −5.7% bias. The submitted version is more accurate
-on all three windows and less biased overall, although no setting was chosen on them.
+on all three windows and less biased overall. Its settings were chosen on the internal splits and
+then checked on these windows.
 
-WAPE % added up, pooled        Order cycle  Blend before anchor  Blend, level-anchored
-─────────────────────────────  ───────────  ───────────────────  ─────────────────────
-SKU × region × month (rows)    35.2         29.9                 30.0
-Family × region × month        10.9         10.5                  9.8
-Total × month                   6.1          7.0                  5.2
+WAPE % added up, pooled        Order cycle  Blend before anchor  Level-anchored  Submitted model
+─────────────────────────────  ───────────  ───────────────────  ──────────────  ───────────────
+SKU × region × month (rows)    35.2         29.9                 30.0            30.0
+Family × region × month        10.9         10.6                  9.8             9.8
+Total × month                   6.1          7.1                  5.2             5.2
 
 Without the anchor, the blend's bias made it less accurate than the order-cycle method once rows are
 added up. With the anchor, it is the most accurate method at every level.
@@ -466,23 +481,23 @@ Pooled WAPE % by months ahead  1–3    4–6    7–12   13–19
 ─────────────────────────────  ─────  ─────  ─────  ─────
 Seasonal blend + order cycle   35.7   33.6   34.2   36.5
 LightGBM (two-loss average)    28.7   28.3   29.5   31.0
-Blend, level-anchored          29.3   28.5   29.6   31.3
+Submitted model (+ rules)      29.3   28.5   29.6   31.3
 
-Pooled WAPE % by region        Order cycle  LightGBM  Anchored blend  Its bias
-─────────────────────────────  ───────────  ────────  ──────────────  ────────
-North America                  31.8         26.6      27.0            −1.2
-Europe                         32.0         27.0      27.3            −4.0
-Asia Pacific                   33.0         27.9      28.1            −2.9
-India                          36.0         30.5      30.8            −3.6
-Latin America                  37.9         32.4      33.1            −1.6
-Middle East & Africa           47.1         39.4      39.4            −14.0
+Pooled WAPE % by region        Order cycle  LightGBM  Submitted model  Its bias
+─────────────────────────────  ───────────  ────────  ───────────────  ────────
+North America                  31.8         26.7      27.0             −1.2
+Europe                         32.0         27.1      27.3             −4.0
+Asia Pacific                   33.0         27.9      28.1             −2.9
+India                          36.0         30.5      30.7             −3.7
+Latin America                  37.9         32.4      33.1             −1.6
+Middle East & Africa           47.1         39.4      39.4             −14.0
 
-By family, pooled WAPE for the anchored blend runs from 28.5% (Brake & Safety Systems) to 33.1%
+By family, pooled WAPE for the submitted model runs from 28.5% (Brake & Safety Systems) to 33.1%
 (Electrical Assemblies). By channel it runs from 28.1% (Aftermarket) to 33.1% (Export).
 
-P10–P90 range: 80.1% of actual values fall inside, against an 80% target; 10.0% fall below P10 and
-9.9% above P90. Coverage holds at 80–81% at every horizon. The range is on average 84% as wide as
-the actual units.
+P10–P90 range, measured after the business rules: 80.1% of actual values fall inside, against an
+80% target; 10.0% fall below P10 and 9.9% above P90. Coverage holds at 80–81% at every horizon.
+The range is on average 84% as wide as the actual units.
 
 What the results say
 --------------------
@@ -495,12 +510,49 @@ What the results say
   last year. Most sparse demand here is a regular ordering rhythm, which they spread evenly across
   months; the order-cycle method models the rhythm directly (35.2%).
 - LightGBM carries the trend of its training period forward, so on its own it under-forecast by up
-  to 12% in these growth windows. The level anchor cuts the pooled bias from −6.3% to −3.7% for 0.1
+  to 12% in these growth windows. The level anchor cuts the pooled bias from −6.4% to −3.7% for 0.1
   points of row-level WAPE, and makes the totals the most accurate of any method.
-- Middle East & Africa is the hardest region (40% WAPE, −13% bias). It was a young, fast-growing
+- Middle East & Africa is the hardest region (39% WAPE, −14% bias). It was a young, fast-growing
   market in the early windows; in more recent validation its bias is close to zero.
 - Forecasts add up across the hierarchy by construction: family, region and total forecasts are sums
   of the SKU-region forecasts.
+
+Checks after review (29 November)
+---------------------------------
+
+An outside review of the code raised three points about this backtest. Each was checked and the
+backtest changed where needed. The forecast file did not change: rebuilt, it is byte-identical.
+
+1. Customer and channel came from the future for new series. A series with no record by the origin
+   took its customer and channel from its first later record: 267, 157 and 71 series in the three
+   windows. They now stay unknown until the series has a record. The effect was small: pooled WAPE
+   moved from 30.02% to 30.05% for the level-anchored blend and from 29.72% to 29.74% for LightGBM.
+   The real forecast is unaffected, because every series it models has history.
+
+2. Model choice and scoring shared months. The internal splits used to choose the model cover April
+   2025 – October 2026, which is 2 of the 19 target months of the second window and 14 of the third.
+   The first window (November 2022 – May 2024) shares none. There the submitted model scores 33.8%
+   against 38.8% for the order-cycle method, a 5.0-point gain, close to the 5.2 points pooled. As a
+   check on the blend weights, we chose them again on the first window alone: LightGBM shares of
+   100% (irregular), 90% (monthly) and 80% (periodic), instead of 100%, 80% and 30%. Recomputed
+   from the saved forecasts, they score 27.3% on the third window, which the first window does not
+   touch, against 27.4% for the submitted weights. So the overlap did not flatter the reported
+   score. The model's design was still checked on these windows during development, so none of
+   them is fully untouched.
+
+3. The business rules were not scored. The backtest now applies them at each origin (see Methods),
+   and the submitted model is scored after them. Of the 729 rule rows in the forecast file:
+   - Successor ramp-up (117 rows) and predecessor phase-out (30 rows): in the first two windows
+     these rules change 236 scored rows (0.14% of all rows). On those rows WAPE falls from 72.1% to
+     46.2%. Without them, launch months are under-forecast by about half and the predecessor's
+     last months are over-forecast.
+   - End of life (156 rows): the history has no record after any SKU's end of life, so there is
+     nothing to score.
+   - Lost accounts (304 rows): no series met the 10-month test at the three origins.
+   - Customer shutdown (124 rows): not scored; its only historical case is the event its factor was
+     measured on.
+   Two rows carry two rules (phase-out and shutdown). Pooled, the rules move WAPE from 30.05% to
+   30.03%, and P10–P90 coverage, now measured after them, stays at 80.1%.
 
 
 How to reproduce

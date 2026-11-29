@@ -6,9 +6,10 @@ Nov 2022–May 2024,Brake & Safety Systems,Trailing 12 months,7725,473560,49.83,
 Nov 2022–May 2024,Brake & Safety Systems,Seasonal naïve,7725,473560,38.36,-15.65
 Nov 2022–May 2024,Brake & Safety Systems,Seasonal blend,7725,473560,36.38,-12.02
 Nov 2022–May 2024,Brake & Safety Systems,Seasonal blend + order cycle,7725,473560,33.91,-10.93
-Nov 2022–May 2024,Brake & Safety Systems,"LightGBM (global, L1 + Tweedie average)",7725,473560,33.37,-19.98
-Nov 2022–May 2024,Brake & Safety Systems,Blend before level anchor,7725,473560,32.21,-17.38
-Nov 2022–May 2024,Brake & Safety Systems,"Blend, level-anchored (submitted model)",7725,473560,31.21,-11.79
+Nov 2022–May 2024,Brake & Safety Systems,"LightGBM (global, L1 + Tweedie average)",7725,473560,33.41,-20.04
+Nov 2022–May 2024,Brake & Safety Systems,Blend before level anchor,7725,473560,32.24,-17.43
+Nov 2022–May 2024,Brake & Safety Systems,"Blend, level-anchored (before business rules)",7725,473560,31.25,-11.79
+Nov 2022–May 2024,Brake & Safety Systems,Submitted model (with business rules),7725,473560,31.25,-11.79
 Nov 2022–May 2024,Chassis & Structural,Croston,7693,359854,50.87,-13.52
 Nov 2022–May 2024,Chassis & Structural,SBA (Syntetos-Boylan),7693,359854,51.28,-17.76
 Nov 2022–May 2024,Chassis & Structural,TSB (Teunter-Syntetos-Babai),7693,359854,49.84,-12.79
@@ -16,9 +17,10 @@ Nov 2022–May 2024,Chassis & Structural,Trailing 12 months,7693,359854,50.82,-1
 Nov 2022–May 2024,Chassis & Structural,Seasonal naïve,7693,359854,40.65,-19.79
 Nov 2022–May 2024,Chassis & Structural,Seasonal blend,7693,359854,39.55,-13.46
 Nov 2022–May 2024,Chassis & Structural,Seasonal blend + order cycle,7693,359854,37.44,-12.72
-Nov 2022–May 2024,Chassis & Structural,"LightGBM (global, L1 + Tweedie average)",7693,359854,34.2,-23.24
-Nov 2022–May 2024,Chassis & Structural,Blend before level anchor,7693,359854,33.69,-20.59
-Nov 2022–May 2024,Chassis & Structural,"Blend, level-anchored (submitted model)",7693,359854,32.45,-15.22
+Nov 2022–May 2024,Chassis & Structural,"LightGBM (global, L1 + Tweedie average)",7693,359854,34.2,-23.26
+Nov 2022–May 2024,Chassis & Structural,Blend before level anchor,7693,359854,33.69,-20.61
+Nov 2022–May 2024,Chassis & Structural,"Blend, level-anchored (before business rules)",7693,359854,32.44,-15.19
+Nov 2022–May 2024,Chassis & Structural,Submitted model (with business rules),7693,359854,32.44,-15.19
 Nov 2022–May 2024,Electrical Assemblies,Croston,7672,226807,59.39,1.62
 Nov 2022–May 2024,Electrical Assemblies,SBA (Syntetos-Boylan),7672,226807,58.51,-3.02
 Nov 2022–May 2024,Electrical Assemblies,TSB (Teunter-Syntetos-Babai),7672,226807,58.77,4.61
@@ -26,9 +28,10 @@ Nov 2022–May 2024,Electrical Assemblies,Trailing 12 months,7672,226807,59.64,8
 Nov 2022–May 2024,Electrical Assemblies,Seasonal naïve,7672,226807,52.72,8.59
 Nov 2022–May 2024,Electrical Assemblies,Seasonal blend,7672,226807,47.22,0.16
 Nov 2022–May 2024,Electrical Assemblies,Seasonal blend + order cycle,7672,226807,46.05,1.39
-Nov 2022–May 2024,Electrical Assemblies,"LightGBM (global, L1 + Tweedie average)",7672,226807,36.53,-5.16
-Nov 2022–May 2024,Electrical Assemblies,Blend before level anchor,7672,226807,37.12,-4.35
-Nov 2022–May 2024,Electrical Assemblies,"Blend, level-anchored (submitted model)",7672,226807,38.44,2.11
+Nov 2022–May 2024,Electrical Assemblies,"LightGBM (global, L1 + Tweedie average)",7672,226807,36.58,-5.32
+Nov 2022–May 2024,Electrical Assemblies,Blend before level anchor,7672,226807,37.17,-4.51
+Nov 2022–May 2024,Electrical Assemblies,"Blend, level-anchored (before business rules)",7672,226807,38.51,2.0
+Nov 2022–May 2024,Electrical Assemblies,Submitted model (with business rules),7672,226807,38.35,2.1
 Nov 2022–May 2024,Hydraulic Systems,Croston,8056,277638,59.24,11.91
 Nov 2022–May 2024,Hydraulic Systems,SBA (Syntetos-Boylan),8056,277638,57.86,6.39
 Nov 2022–May 2024,Hydraulic Systems,TSB (Teunter-Syntetos-Babai),8056,277638,58.88,12.57
@@ -36,9 +39,10 @@ Nov 2022–May 2024,Hydraulic Systems,Trailing 12 months,8056,277638,60.27,16.11
 Nov 2022–May 2024,Hydraulic Systems,Seasonal naïve,8056,277638,47.39,17.74
 Nov 2022–May 2024,Hydraulic Systems,Seasonal blend,8056,277638,41.09,8.01
 Nov 2022–May 2024,Hydraulic Systems,Seasonal blend + order cycle,8056,277638,39.48,9.95
-Nov 2022–May 2024,Hydraulic Systems,"LightGBM (global, L1 + Tweedie average)",8056,277638,33.42,3.64
-Nov 2022–May 2024,Hydraulic Systems,Blend before level anchor,8056,277638,34.16,5.38
-Nov 2022–May 2024,Hydraulic Systems,"Blend, level-anchored (submitted model)",8056,277638,36.53,12.49
+Nov 2022–May 2024,Hydraulic Systems,"LightGBM (global, L1 + Tweedie average)",8056,277638,33.43,3.58
+Nov 2022–May 2024,Hydraulic Systems,Blend before level anchor,8056,277638,34.17,5.32
+Nov 2022–May 2024,Hydraulic Systems,"Blend, level-anchored (before business rules)",8056,277638,36.56,12.5
+Nov 2022–May 2024,Hydraulic Systems,Submitted model (with business rules),8056,277638,36.56,12.5
 Nov 2022–May 2024,Powertrain Components,Croston,7840,351190,54.08,-1.02
 Nov 2022–May 2024,Powertrain Components,SBA (Syntetos-Boylan),7840,351190,53.77,-5.85
 Nov 2022–May 2024,Powertrain Components,TSB (Teunter-Syntetos-Babai),7840,351190,52.8,-1.59
@@ -46,9 +50,10 @@ Nov 2022–May 2024,Powertrain Components,Trailing 12 months,7840,351190,53.8,-3
 Nov 2022–May 2024,Powertrain Components,Seasonal naïve,7840,351190,41.65,-4.79
 Nov 2022–May 2024,Powertrain Components,Seasonal blend,7840,351190,39.66,-6.03
 Nov 2022–May 2024,Powertrain Components,Seasonal blend + order cycle,7840,351190,37.26,-4.76
-Nov 2022–May 2024,Powertrain Components,"LightGBM (global, L1 + Tweedie average)",7840,351190,30.28,-7.5
-Nov 2022–May 2024,Powertrain Components,Blend before level anchor,7840,351190,30.91,-7.12
-Nov 2022–May 2024,Powertrain Components,"Blend, level-anchored (submitted model)",7840,351190,31.24,-0.86
+Nov 2022–May 2024,Powertrain Components,"LightGBM (global, L1 + Tweedie average)",7840,351190,30.29,-7.58
+Nov 2022–May 2024,Powertrain Components,Blend before level anchor,7840,351190,30.92,-7.2
+Nov 2022–May 2024,Powertrain Components,"Blend, level-anchored (before business rules)",7840,351190,31.26,-0.87
+Nov 2022–May 2024,Powertrain Components,Submitted model (with business rules),7840,351190,31.22,-0.91
 Nov 2022–May 2024,Precision Machined Parts,Croston,8101,407366,56.2,-2.45
 Nov 2022–May 2024,Precision Machined Parts,SBA (Syntetos-Boylan),8101,407366,55.41,-7.22
 Nov 2022–May 2024,Precision Machined Parts,TSB (Teunter-Syntetos-Babai),8101,407366,55.36,-1.58
@@ -56,9 +61,10 @@ Nov 2022–May 2024,Precision Machined Parts,Trailing 12 months,8101,407366,55.5
 Nov 2022–May 2024,Precision Machined Parts,Seasonal naïve,8101,407366,43.98,-2.49
 Nov 2022–May 2024,Precision Machined Parts,Seasonal blend,8101,407366,42.6,-4.5
 Nov 2022–May 2024,Precision Machined Parts,Seasonal blend + order cycle,8101,407366,40.5,-3.07
-Nov 2022–May 2024,Precision Machined Parts,"LightGBM (global, L1 + Tweedie average)",8101,407366,33.22,-5.85
-Nov 2022–May 2024,Precision Machined Parts,Blend before level anchor,8101,407366,33.85,-4.67
-Nov 2022–May 2024,Precision Machined Parts,"Blend, level-anchored (submitted model)",8101,407366,34.86,1.77
+Nov 2022–May 2024,Precision Machined Parts,"LightGBM (global, L1 + Tweedie average)",8101,407366,33.23,-5.88
+Nov 2022–May 2024,Precision Machined Parts,Blend before level anchor,8101,407366,33.86,-4.7
+Nov 2022–May 2024,Precision Machined Parts,"Blend, level-anchored (before business rules)",8101,407366,34.88,1.8
+Nov 2022–May 2024,Precision Machined Parts,Submitted model (with business rules),8101,407366,34.88,1.8
 Nov 2022–May 2024,Thermal Management,Croston,7222,369403,56.98,2.04
 Nov 2022–May 2024,Thermal Management,SBA (Syntetos-Boylan),7222,369403,56.18,-2.97
 Nov 2022–May 2024,Thermal Management,TSB (Teunter-Syntetos-Babai),7222,369403,56.21,2.39
@@ -66,9 +72,10 @@ Nov 2022–May 2024,Thermal Management,Trailing 12 months,7222,369403,55.27,-5.0
 Nov 2022–May 2024,Thermal Management,Seasonal naïve,7222,369403,42.85,-5.63
 Nov 2022–May 2024,Thermal Management,Seasonal blend,7222,369403,42.58,1.12
 Nov 2022–May 2024,Thermal Management,Seasonal blend + order cycle,7222,369403,41.24,3.19
-Nov 2022–May 2024,Thermal Management,"LightGBM (global, L1 + Tweedie average)",7222,369403,34.2,-16.32
-Nov 2022–May 2024,Thermal Management,Blend before level anchor,7222,369403,34.77,-10.65
-Nov 2022–May 2024,Thermal Management,"Blend, level-anchored (submitted model)",7222,369403,35.05,-4.61
+Nov 2022–May 2024,Thermal Management,"LightGBM (global, L1 + Tweedie average)",7222,369403,34.21,-16.37
+Nov 2022–May 2024,Thermal Management,Blend before level anchor,7222,369403,34.79,-10.7
+Nov 2022–May 2024,Thermal Management,"Blend, level-anchored (before business rules)",7222,369403,35.07,-4.6
+Nov 2022–May 2024,Thermal Management,Submitted model (with business rules),7222,369403,35.07,-4.6
 Nov 2023–May 2025,Brake & Safety Systems,Croston,7902,482157,48.72,-0.33
 Nov 2023–May 2025,Brake & Safety Systems,SBA (Syntetos-Boylan),7902,482157,48.44,-5.3
 Nov 2023–May 2025,Brake & Safety Systems,TSB (Teunter-Syntetos-Babai),7902,482157,48.11,-1.27
@@ -76,9 +83,10 @@ Nov 2023–May 2025,Brake & Safety Systems,Trailing 12 months,7902,482157,48.56,
 Nov 2023–May 2025,Brake & Safety Systems,Seasonal naïve,7902,482157,38.81,1.25
 Nov 2023–May 2025,Brake & Safety Systems,Seasonal blend,7902,482157,35.27,-0.58
 Nov 2023–May 2025,Brake & Safety Systems,Seasonal blend + order cycle,7902,482157,32.64,-1.44
-Nov 2023–May 2025,Brake & Safety Systems,"LightGBM (global, L1 + Tweedie average)",7902,482157,28.25,2.55
-Nov 2023–May 2025,Brake & Safety Systems,Blend before level anchor,7902,482157,28.42,1.37
-Nov 2023–May 2025,Brake & Safety Systems,"Blend, level-anchored (submitted model)",7902,482157,28.68,2.87
+Nov 2023–May 2025,Brake & Safety Systems,"LightGBM (global, L1 + Tweedie average)",7902,482157,28.24,2.54
+Nov 2023–May 2025,Brake & Safety Systems,Blend before level anchor,7902,482157,28.42,1.36
+Nov 2023–May 2025,Brake & Safety Systems,"Blend, level-anchored (before business rules)",7902,482157,28.7,2.93
+Nov 2023–May 2025,Brake & Safety Systems,Submitted model (with business rules),7902,482157,28.7,2.93
 Nov 2023–May 2025,Chassis & Structural,Croston,8105,395401,49.23,-7.92
 Nov 2023–May 2025,Chassis & Structural,SBA (Syntetos-Boylan),8105,395401,49.59,-12.35
 Nov 2023–May 2025,Chassis & Structural,TSB (Teunter-Syntetos-Babai),8105,395401,49.01,-7.66
@@ -86,9 +94,10 @@ Nov 2023–May 2025,Chassis & Structural,Trailing 12 months,8105,395401,49.0,-5.
 Nov 2023–May 2025,Chassis & Structural,Seasonal naïve,8105,395401,38.95,-6.19
 Nov 2023–May 2025,Chassis & Structural,Seasonal blend,8105,395401,37.92,-7.22
 Nov 2023–May 2025,Chassis & Structural,Seasonal blend + order cycle,8105,395401,35.11,-8.04
-Nov 2023–May 2025,Chassis & Structural,"LightGBM (global, L1 + Tweedie average)",8105,395401,28.32,-8.46
-Nov 2023–May 2025,Chassis & Structural,Blend before level anchor,8105,395401,29.05,-9.49
-Nov 2023–May 2025,Chassis & Structural,"Blend, level-anchored (submitted model)",8105,395401,28.96,-8.14
+Nov 2023–May 2025,Chassis & Structural,"LightGBM (global, L1 + Tweedie average)",8105,395401,28.34,-8.59
+Nov 2023–May 2025,Chassis & Structural,Blend before level anchor,8105,395401,29.06,-9.63
+Nov 2023–May 2025,Chassis & Structural,"Blend, level-anchored (before business rules)",8105,395401,28.98,-8.21
+Nov 2023–May 2025,Chassis & Structural,Submitted model (with business rules),8105,395401,28.98,-8.21
 Nov 2023–May 2025,Electrical Assemblies,Croston,8080,272627,55.2,-14.49
 Nov 2023–May 2025,Electrical Assemblies,SBA (Syntetos-Boylan),8080,272627,55.48,-18.66
 Nov 2023–May 2025,Electrical Assemblies,TSB (Teunter-Syntetos-Babai),8080,272627,54.26,-12.99
@@ -96,9 +105,10 @@ Nov 2023–May 2025,Electrical Assemblies,Trailing 12 months,8080,272627,53.77,-
 Nov 2023–May 2025,Electrical Assemblies,Seasonal naïve,8080,272627,42.08,-16.36
 Nov 2023–May 2025,Electrical Assemblies,Seasonal blend,8080,272627,43.04,-12.34
 Nov 2023–May 2025,Electrical Assemblies,Seasonal blend + order cycle,8080,272627,40.68,-12.49
-Nov 2023–May 2025,Electrical Assemblies,"LightGBM (global, L1 + Tweedie average)",8080,272627,31.22,-9.54
-Nov 2023–May 2025,Electrical Assemblies,Blend before level anchor,8080,272627,32.33,-10.3
-Nov 2023–May 2025,Electrical Assemblies,"Blend, level-anchored (submitted model)",8080,272627,32.32,-8.96
+Nov 2023–May 2025,Electrical Assemblies,"LightGBM (global, L1 + Tweedie average)",8080,272627,31.24,-9.63
+Nov 2023–May 2025,Electrical Assemblies,Blend before level anchor,8080,272627,32.36,-10.38
+Nov 2023–May 2025,Electrical Assemblies,"Blend, level-anchored (before business rules)",8080,272627,32.34,-8.98
+Nov 2023–May 2025,Electrical Assemblies,Submitted model (with business rules),8080,272627,32.34,-8.98
 Nov 2023–May 2025,Hydraulic Systems,Croston,8531,331589,54.43,-9.79
 Nov 2023–May 2025,Hydraulic Systems,SBA (Syntetos-Boylan),8531,331589,54.95,-14.19
 Nov 2023–May 2025,Hydraulic Systems,TSB (Teunter-Syntetos-Babai),8531,331589,53.99,-10.24
@@ -106,9 +116,10 @@ Nov 2023–May 2025,Hydraulic Systems,Trailing 12 months,8531,331589,54.56,-14.5
 Nov 2023–May 2025,Hydraulic Systems,Seasonal naïve,8531,331589,39.46,-13.66
 Nov 2023–May 2025,Hydraulic Systems,Seasonal blend,8531,331589,36.94,-5.84
 Nov 2023–May 2025,Hydraulic Systems,Seasonal blend + order cycle,8531,331589,33.5,-6.11
-Nov 2023–May 2025,Hydraulic Systems,"LightGBM (global, L1 + Tweedie average)",8531,331589,29.97,-13.56
-Nov 2023–May 2025,Hydraulic Systems,Blend before level anchor,8531,331589,29.9,-12.34
-Nov 2023–May 2025,Hydraulic Systems,"Blend, level-anchored (submitted model)",8531,331589,29.73,-11.04
+Nov 2023–May 2025,Hydraulic Systems,"LightGBM (global, L1 + Tweedie average)",8531,331589,30.01,-13.65
+Nov 2023–May 2025,Hydraulic Systems,Blend before level anchor,8531,331589,29.93,-12.42
+Nov 2023–May 2025,Hydraulic Systems,"Blend, level-anchored (before business rules)",8531,331589,29.75,-11.07
+Nov 2023–May 2025,Hydraulic Systems,Submitted model (with business rules),8531,331589,29.64,-11.05
 Nov 2023–May 2025,Powertrain Components,Croston,8165,369167,51.08,-1.19
 Nov 2023–May 2025,Powertrain Components,SBA (Syntetos-Boylan),8165,369167,50.83,-6.03
 Nov 2023–May 2025,Powertrain Components,TSB (Teunter-Syntetos-Babai),8165,369167,50.65,-0.69
@@ -116,9 +127,10 @@ Nov 2023–May 2025,Powertrain Components,Trailing 12 months,8165,369167,50.49,-
 Nov 2023–May 2025,Powertrain Components,Seasonal naïve,8165,369167,37.57,-0.69
 Nov 2023–May 2025,Powertrain Components,Seasonal blend,8165,369167,36.87,-0.48
 Nov 2023–May 2025,Powertrain Components,Seasonal blend + order cycle,8165,369167,33.97,-0.49
-Nov 2023–May 2025,Powertrain Components,"LightGBM (global, L1 + Tweedie average)",8165,369167,27.22,-2.59
-Nov 2023–May 2025,Powertrain Components,Blend before level anchor,8165,369167,27.82,-2.76
-Nov 2023–May 2025,Powertrain Components,"Blend, level-anchored (submitted model)",8165,369167,27.99,-1.3
+Nov 2023–May 2025,Powertrain Components,"LightGBM (global, L1 + Tweedie average)",8165,369167,27.3,-2.72
+Nov 2023–May 2025,Powertrain Components,Blend before level anchor,8165,369167,27.89,-2.89
+Nov 2023–May 2025,Powertrain Components,"Blend, level-anchored (before business rules)",8165,369167,28.07,-1.37
+Nov 2023–May 2025,Powertrain Components,Submitted model (with business rules),8165,369167,27.98,-1.2
 Nov 2023–May 2025,Precision Machined Parts,Croston,8230,444336,51.14,-7.37
 Nov 2023–May 2025,Precision Machined Parts,SBA (Syntetos-Boylan),8230,444336,51.17,-12.02
 Nov 2023–May 2025,Precision Machined Parts,TSB (Teunter-Syntetos-Babai),8230,444336,50.62,-7.05
@@ -126,9 +138,10 @@ Nov 2023–May 2025,Precision Machined Parts,Trailing 12 months,8230,444336,50.4
 Nov 2023–May 2025,Precision Machined Parts,Seasonal naïve,8230,444336,38.84,-7.12
 Nov 2023–May 2025,Precision Machined Parts,Seasonal blend,8230,444336,38.41,-4.21
 Nov 2023–May 2025,Precision Machined Parts,Seasonal blend + order cycle,8230,444336,35.43,-4.78
-Nov 2023–May 2025,Precision Machined Parts,"LightGBM (global, L1 + Tweedie average)",8230,444336,28.49,-9.68
-Nov 2023–May 2025,Precision Machined Parts,Blend before level anchor,8230,444336,28.98,-8.8
-Nov 2023–May 2025,Precision Machined Parts,"Blend, level-anchored (submitted model)",8230,444336,28.97,-7.43
+Nov 2023–May 2025,Precision Machined Parts,"LightGBM (global, L1 + Tweedie average)",8230,444336,28.5,-9.69
+Nov 2023–May 2025,Precision Machined Parts,Blend before level anchor,8230,444336,28.98,-8.81
+Nov 2023–May 2025,Precision Machined Parts,"Blend, level-anchored (before business rules)",8230,444336,28.97,-7.38
+Nov 2023–May 2025,Precision Machined Parts,Submitted model (with business rules),8230,444336,28.97,-7.38
 Nov 2023–May 2025,Thermal Management,Croston,7449,410343,52.86,-5.43
 Nov 2023–May 2025,Thermal Management,SBA (Syntetos-Boylan),7449,410343,52.73,-10.13
 Nov 2023–May 2025,Thermal Management,TSB (Teunter-Syntetos-Babai),7449,410343,52.08,-6.44
@@ -136,9 +149,10 @@ Nov 2023–May 2025,Thermal Management,Trailing 12 months,7449,410343,51.29,-9.3
 Nov 2023–May 2025,Thermal Management,Seasonal naïve,7449,410343,38.26,-10.29
 Nov 2023–May 2025,Thermal Management,Seasonal blend,7449,410343,39.03,-3.37
 Nov 2023–May 2025,Thermal Management,Seasonal blend + order cycle,7449,410343,36.04,-4.71
-Nov 2023–May 2025,Thermal Management,"LightGBM (global, L1 + Tweedie average)",7449,410343,27.82,-6.69
-Nov 2023–May 2025,Thermal Management,Blend before level anchor,7449,410343,28.59,-6.16
-Nov 2023–May 2025,Thermal Management,"Blend, level-anchored (submitted model)",7449,410343,28.63,-4.76
+Nov 2023–May 2025,Thermal Management,"LightGBM (global, L1 + Tweedie average)",7449,410343,27.86,-6.75
+Nov 2023–May 2025,Thermal Management,Blend before level anchor,7449,410343,28.63,-6.22
+Nov 2023–May 2025,Thermal Management,"Blend, level-anchored (before business rules)",7449,410343,28.68,-4.75
+Nov 2023–May 2025,Thermal Management,Submitted model (with business rules),7449,410343,28.68,-4.75
 Nov 2024–May 2026,Brake & Safety Systems,Croston,8001,493223,46.74,-3.58
 Nov 2024–May 2026,Brake & Safety Systems,SBA (Syntetos-Boylan),8001,493223,46.98,-8.34
 Nov 2024–May 2026,Brake & Safety Systems,TSB (Teunter-Syntetos-Babai),8001,493223,46.57,-4.02
@@ -146,9 +160,10 @@ Nov 2024–May 2026,Brake & Safety Systems,Trailing 12 months,8001,493223,46.72,
 Nov 2024–May 2026,Brake & Safety Systems,Seasonal naïve,8001,493223,33.55,-4.88
 Nov 2024–May 2026,Brake & Safety Systems,Seasonal blend,8001,493223,32.65,-6.1
 Nov 2024–May 2026,Brake & Safety Systems,Seasonal blend + order cycle,8001,493223,29.65,-5.56
-Nov 2024–May 2026,Brake & Safety Systems,"LightGBM (global, L1 + Tweedie average)",8001,493223,25.65,-10.89
-Nov 2024–May 2026,Brake & Safety Systems,Blend before level anchor,8001,493223,25.75,-9.53
-Nov 2024–May 2026,Brake & Safety Systems,"Blend, level-anchored (submitted model)",8001,493223,25.67,-8.91
+Nov 2024–May 2026,Brake & Safety Systems,"LightGBM (global, L1 + Tweedie average)",8001,493223,25.69,-10.94
+Nov 2024–May 2026,Brake & Safety Systems,Blend before level anchor,8001,493223,25.79,-9.58
+Nov 2024–May 2026,Brake & Safety Systems,"Blend, level-anchored (before business rules)",8001,493223,25.71,-8.94
+Nov 2024–May 2026,Brake & Safety Systems,Submitted model (with business rules),8001,493223,25.71,-8.94
 Nov 2024–May 2026,Chassis & Structural,Croston,8429,407305,48.47,-3.79
 Nov 2024–May 2026,Chassis & Structural,SBA (Syntetos-Boylan),8429,407305,48.46,-8.43
 Nov 2024–May 2026,Chassis & Structural,TSB (Teunter-Syntetos-Babai),8429,407305,48.2,-2.94
@@ -156,9 +171,10 @@ Nov 2024–May 2026,Chassis & Structural,Trailing 12 months,8429,407305,48.55,-1
 Nov 2024–May 2026,Chassis & Structural,Seasonal naïve,8429,407305,36.35,-1.99
 Nov 2024–May 2026,Chassis & Structural,Seasonal blend,8429,407305,35.74,-7.79
 Nov 2024–May 2026,Chassis & Structural,Seasonal blend + order cycle,8429,407305,32.81,-6.96
-Nov 2024–May 2026,Chassis & Structural,"LightGBM (global, L1 + Tweedie average)",8429,407305,27.76,-5.79
-Nov 2024–May 2026,Chassis & Structural,Blend before level anchor,8429,407305,27.77,-6.62
-Nov 2024–May 2026,Chassis & Structural,"Blend, level-anchored (submitted model)",8429,407305,27.76,-5.99
+Nov 2024–May 2026,Chassis & Structural,"LightGBM (global, L1 + Tweedie average)",8429,407305,27.81,-5.87
+Nov 2024–May 2026,Chassis & Structural,Blend before level anchor,8429,407305,27.82,-6.71
+Nov 2024–May 2026,Chassis & Structural,"Blend, level-anchored (before business rules)",8429,407305,27.81,-6.05
+Nov 2024–May 2026,Chassis & Structural,Submitted model (with business rules),8429,407305,27.81,-6.05
 Nov 2024–May 2026,Electrical Assemblies,Croston,8175,263283,51.73,1.81
 Nov 2024–May 2026,Electrical Assemblies,SBA (Syntetos-Boylan),8175,263283,51.2,-3.22
 Nov 2024–May 2026,Electrical Assemblies,TSB (Teunter-Syntetos-Babai),8175,263283,51.0,1.61
@@ -166,9 +182,10 @@ Nov 2024–May 2026,Electrical Assemblies,Trailing 12 months,8175,263283,50.93,2
 Nov 2024–May 2026,Electrical Assemblies,Seasonal naïve,8175,263283,39.18,-0.74
 Nov 2024–May 2026,Electrical Assemblies,Seasonal blend,8175,263283,38.13,-2.98
 Nov 2024–May 2026,Electrical Assemblies,Seasonal blend + order cycle,8175,263283,34.46,-3.5
-Nov 2024–May 2026,Electrical Assemblies,"LightGBM (global, L1 + Tweedie average)",8175,263283,30.01,5.59
-Nov 2024–May 2026,Electrical Assemblies,Blend before level anchor,8175,263283,29.29,3.35
-Nov 2024–May 2026,Electrical Assemblies,"Blend, level-anchored (submitted model)",8175,263283,29.43,4.05
+Nov 2024–May 2026,Electrical Assemblies,"LightGBM (global, L1 + Tweedie average)",8175,263283,30.0,5.57
+Nov 2024–May 2026,Electrical Assemblies,Blend before level anchor,8175,263283,29.28,3.33
+Nov 2024–May 2026,Electrical Assemblies,"Blend, level-anchored (before business rules)",8175,263283,29.43,4.07
+Nov 2024–May 2026,Electrical Assemblies,Submitted model (with business rules),8175,263283,29.43,4.07
 Nov 2024–May 2026,Hydraulic Systems,Croston,8804,320190,55.25,4.63
 Nov 2024–May 2026,Hydraulic Systems,SBA (Syntetos-Boylan),8804,320190,54.66,-0.41
 Nov 2024–May 2026,Hydraulic Systems,TSB (Teunter-Syntetos-Babai),8804,320190,54.53,3.48
@@ -176,9 +193,10 @@ Nov 2024–May 2026,Hydraulic Systems,Trailing 12 months,8804,320190,54.97,4.51
 Nov 2024–May 2026,Hydraulic Systems,Seasonal naïve,8804,320190,40.58,1.57
 Nov 2024–May 2026,Hydraulic Systems,Seasonal blend,8804,320190,36.93,1.88
 Nov 2024–May 2026,Hydraulic Systems,Seasonal blend + order cycle,8804,320190,33.24,1.28
-Nov 2024–May 2026,Hydraulic Systems,"LightGBM (global, L1 + Tweedie average)",8804,320190,29.36,-2.18
-Nov 2024–May 2026,Hydraulic Systems,Blend before level anchor,8804,320190,29.47,-1.94
-Nov 2024–May 2026,Hydraulic Systems,"Blend, level-anchored (submitted model)",8804,320190,29.53,-1.29
+Nov 2024–May 2026,Hydraulic Systems,"LightGBM (global, L1 + Tweedie average)",8804,320190,29.4,-2.24
+Nov 2024–May 2026,Hydraulic Systems,Blend before level anchor,8804,320190,29.52,-2.01
+Nov 2024–May 2026,Hydraulic Systems,"Blend, level-anchored (before business rules)",8804,320190,29.58,-1.32
+Nov 2024–May 2026,Hydraulic Systems,Submitted model (with business rules),8804,320190,29.58,-1.32
 Nov 2024–May 2026,Powertrain Components,Croston,8177,351205,50.34,5.89
 Nov 2024–May 2026,Powertrain Components,SBA (Syntetos-Boylan),8177,351205,49.55,0.62
 Nov 2024–May 2026,Powertrain Components,TSB (Teunter-Syntetos-Babai),8177,351205,49.61,5.45
@@ -188,7 +206,8 @@ Nov 2024–May 2026,Powertrain Components,Seasonal blend,8177,351205,34.11,2.35
 Nov 2024–May 2026,Powertrain Components,Seasonal blend + order cycle,8177,351205,31.08,2.53
 Nov 2024–May 2026,Powertrain Components,"LightGBM (global, L1 + Tweedie average)",8177,351205,26.81,1.74
 Nov 2024–May 2026,Powertrain Components,Blend before level anchor,8177,351205,26.79,2.12
-Nov 2024–May 2026,Powertrain Components,"Blend, level-anchored (submitted model)",8177,351205,26.88,2.81
+Nov 2024–May 2026,Powertrain Components,"Blend, level-anchored (before business rules)",8177,351205,26.89,2.84
+Nov 2024–May 2026,Powertrain Components,Submitted model (with business rules),8177,351205,26.89,2.84
 Nov 2024–May 2026,Precision Machined Parts,Croston,8223,421590,50.57,2.27
 Nov 2024–May 2026,Precision Machined Parts,SBA (Syntetos-Boylan),8223,421590,49.94,-2.82
 Nov 2024–May 2026,Precision Machined Parts,TSB (Teunter-Syntetos-Babai),8223,421590,50.43,2.29
@@ -198,7 +217,8 @@ Nov 2024–May 2026,Precision Machined Parts,Seasonal blend,8223,421590,35.75,0.
 Nov 2024–May 2026,Precision Machined Parts,Seasonal blend + order cycle,8223,421590,32.05,0.56
 Nov 2024–May 2026,Precision Machined Parts,"LightGBM (global, L1 + Tweedie average)",8223,421590,26.54,-1.77
 Nov 2024–May 2026,Precision Machined Parts,Blend before level anchor,8223,421590,26.79,-1.16
-Nov 2024–May 2026,Precision Machined Parts,"Blend, level-anchored (submitted model)",8223,421590,26.86,-0.5
+Nov 2024–May 2026,Precision Machined Parts,"Blend, level-anchored (before business rules)",8223,421590,26.87,-0.46
+Nov 2024–May 2026,Precision Machined Parts,Submitted model (with business rules),8223,421590,26.87,-0.46
 Nov 2024–May 2026,Thermal Management,Croston,7580,406298,51.39,-0.97
 Nov 2024–May 2026,Thermal Management,SBA (Syntetos-Boylan),7580,406298,50.97,-5.94
 Nov 2024–May 2026,Thermal Management,TSB (Teunter-Syntetos-Babai),7580,406298,50.87,-1.32
@@ -208,7 +228,8 @@ Nov 2024–May 2026,Thermal Management,Seasonal blend,7580,406298,35.16,-4.78
 Nov 2024–May 2026,Thermal Management,Seasonal blend + order cycle,7580,406298,31.6,-4.93
 Nov 2024–May 2026,Thermal Management,"LightGBM (global, L1 + Tweedie average)",7580,406298,27.32,-4.58
 Nov 2024–May 2026,Thermal Management,Blend before level anchor,7580,406298,26.92,-4.66
-Nov 2024–May 2026,Thermal Management,"Blend, level-anchored (submitted model)",7580,406298,26.93,-4.02
+Nov 2024–May 2026,Thermal Management,"Blend, level-anchored (before business rules)",7580,406298,26.93,-3.99
+Nov 2024–May 2026,Thermal Management,Submitted model (with business rules),7580,406298,26.93,-3.99
 All windows (pooled),Brake & Safety Systems,Croston,23628,1448940,48.39,-5.11
 All windows (pooled),Brake & Safety Systems,SBA (Syntetos-Boylan),23628,1448940,48.56,-9.8
 All windows (pooled),Brake & Safety Systems,TSB (Teunter-Syntetos-Babai),23628,1448940,47.8,-5.12
@@ -216,9 +237,10 @@ All windows (pooled),Brake & Safety Systems,Trailing 12 months,23628,1448940,48.
 All windows (pooled),Brake & Safety Systems,Seasonal naïve,23628,1448940,36.87,-6.36
 All windows (pooled),Brake & Safety Systems,Seasonal blend,23628,1448940,34.74,-6.2
 All windows (pooled),Brake & Safety Systems,Seasonal blend + order cycle,23628,1448940,32.04,-5.94
-All windows (pooled),Brake & Safety Systems,"LightGBM (global, L1 + Tweedie average)",23628,1448940,29.04,-9.39
-All windows (pooled),Brake & Safety Systems,Blend before level anchor,23628,1448940,28.75,-8.47
-All windows (pooled),Brake & Safety Systems,"Blend, level-anchored (submitted model)",23628,1448940,28.48,-5.93
+All windows (pooled),Brake & Safety Systems,"LightGBM (global, L1 + Tweedie average)",23628,1448940,29.06,-9.43
+All windows (pooled),Brake & Safety Systems,Blend before level anchor,23628,1448940,28.77,-8.51
+All windows (pooled),Brake & Safety Systems,"Blend, level-anchored (before business rules)",23628,1448940,28.51,-5.92
+All windows (pooled),Brake & Safety Systems,Submitted model (with business rules),23628,1448940,28.51,-5.92
 All windows (pooled),Chassis & Structural,Croston,24227,1162560,49.47,-8.21
 All windows (pooled),Chassis & Structural,SBA (Syntetos-Boylan),24227,1162560,49.72,-12.65
 All windows (pooled),Chassis & Structural,TSB (Teunter-Syntetos-Babai),24227,1162560,48.98,-7.6
@@ -226,9 +248,10 @@ All windows (pooled),Chassis & Structural,Trailing 12 months,24227,1162560,49.41
 All windows (pooled),Chassis & Structural,Seasonal naïve,24227,1162560,38.57,-8.93
 All windows (pooled),Chassis & Structural,Seasonal blend,24227,1162560,37.66,-9.35
 All windows (pooled),Chassis & Structural,Seasonal blend + order cycle,24227,1162560,35.03,-9.11
-All windows (pooled),Chassis & Structural,"LightGBM (global, L1 + Tweedie average)",24227,1162560,29.95,-12.1
-All windows (pooled),Chassis & Structural,Blend before level anchor,24227,1162560,30.04,-11.92
-All windows (pooled),Chassis & Structural,"Blend, level-anchored (submitted model)",24227,1162560,29.62,-9.58
+All windows (pooled),Chassis & Structural,"LightGBM (global, L1 + Tweedie average)",24227,1162560,29.97,-12.18
+All windows (pooled),Chassis & Structural,Blend before level anchor,24227,1162560,30.06,-12.01
+All windows (pooled),Chassis & Structural,"Blend, level-anchored (before business rules)",24227,1162560,29.64,-9.61
+All windows (pooled),Chassis & Structural,Submitted model (with business rules),24227,1162560,29.64,-9.61
 All windows (pooled),Electrical Assemblies,Croston,23927,762717,55.25,-4.07
 All windows (pooled),Electrical Assemblies,SBA (Syntetos-Boylan),23927,762717,54.9,-8.68
 All windows (pooled),Electrical Assemblies,TSB (Teunter-Syntetos-Babai),23927,762717,54.48,-2.72
@@ -236,9 +259,10 @@ All windows (pooled),Electrical Assemblies,Trailing 12 months,23927,762717,54.53
 All windows (pooled),Electrical Assemblies,Seasonal naïve,23927,762717,44.24,-3.55
 All windows (pooled),Electrical Assemblies,Seasonal blend,23927,762717,42.58,-5.39
 All windows (pooled),Electrical Assemblies,Seasonal blend + order cycle,23927,762717,40.13,-5.26
-All windows (pooled),Electrical Assemblies,"LightGBM (global, L1 + Tweedie average)",23927,762717,32.38,-3.02
-All windows (pooled),Electrical Assemblies,Blend before level anchor,23927,762717,32.71,-3.82
-All windows (pooled),Electrical Assemblies,"Blend, level-anchored (submitted model)",23927,762717,33.14,-1.18
+All windows (pooled),Electrical Assemblies,"LightGBM (global, L1 + Tweedie average)",23927,762717,32.4,-3.1
+All windows (pooled),Electrical Assemblies,Blend before level anchor,23927,762717,32.73,-3.9
+All windows (pooled),Electrical Assemblies,"Blend, level-anchored (before business rules)",23927,762717,33.17,-1.21
+All windows (pooled),Electrical Assemblies,Submitted model (with business rules),23927,762717,33.12,-1.18
 All windows (pooled),Hydraulic Systems,Croston,25391,929417,56.15,1.66
 All windows (pooled),Hydraulic Systems,SBA (Syntetos-Boylan),25391,929417,55.72,-3.3
 All windows (pooled),Hydraulic Systems,TSB (Teunter-Syntetos-Babai),25391,929417,55.64,1.3
@@ -246,9 +270,10 @@ All windows (pooled),Hydraulic Systems,Trailing 12 months,25391,929417,56.4,1.19
 All windows (pooled),Hydraulic Systems,Seasonal naïve,25391,929417,42.21,0.96
 All windows (pooled),Hydraulic Systems,Seasonal blend,25391,929417,38.18,0.95
 All windows (pooled),Hydraulic Systems,Seasonal blend + order cycle,25391,929417,35.2,1.23
-All windows (pooled),Hydraulic Systems,"LightGBM (global, L1 + Tweedie average)",25391,929417,30.79,-4.5
-All windows (pooled),Hydraulic Systems,Blend before level anchor,25391,929417,31.02,-3.46
-All windows (pooled),Hydraulic Systems,"Blend, level-anchored (submitted model)",25391,929417,31.69,-0.65
+All windows (pooled),Hydraulic Systems,"LightGBM (global, L1 + Tweedie average)",25391,929417,30.82,-4.57
+All windows (pooled),Hydraulic Systems,Blend before level anchor,25391,929417,31.06,-3.53
+All windows (pooled),Hydraulic Systems,"Blend, level-anchored (before business rules)",25391,929417,31.73,-0.67
+All windows (pooled),Hydraulic Systems,Submitted model (with business rules),25391,929417,31.69,-0.66
 All windows (pooled),Powertrain Components,Croston,24182,1071562,51.82,1.19
 All windows (pooled),Powertrain Components,SBA (Syntetos-Boylan),24182,1071562,51.38,-3.79
 All windows (pooled),Powertrain Components,TSB (Teunter-Syntetos-Babai),24182,1071562,51.01,1.02
@@ -256,9 +281,10 @@ All windows (pooled),Powertrain Components,Trailing 12 months,24182,1071562,51.2
 All windows (pooled),Powertrain Components,Seasonal naïve,24182,1071562,38.47,-0.81
 All windows (pooled),Powertrain Components,Seasonal blend,24182,1071562,36.88,-1.37
 All windows (pooled),Powertrain Components,Seasonal blend + order cycle,24182,1071562,34.1,-0.9
-All windows (pooled),Powertrain Components,"LightGBM (global, L1 + Tweedie average)",24182,1071562,28.09,-2.78
-All windows (pooled),Powertrain Components,Blend before level anchor,24182,1071562,28.5,-2.59
-All windows (pooled),Powertrain Components,"Blend, level-anchored (submitted model)",24182,1071562,28.69,0.19
+All windows (pooled),Powertrain Components,"LightGBM (global, L1 + Tweedie average)",24182,1071562,28.12,-2.85
+All windows (pooled),Powertrain Components,Blend before level anchor,24182,1071562,28.52,-2.66
+All windows (pooled),Powertrain Components,"Blend, level-anchored (before business rules)",24182,1071562,28.73,0.17
+All windows (pooled),Powertrain Components,Submitted model (with business rules),24182,1071562,28.69,0.22
 All windows (pooled),Precision Machined Parts,Croston,24554,1273292,52.57,-2.6
 All windows (pooled),Precision Machined Parts,SBA (Syntetos-Boylan),24554,1273292,52.12,-7.44
 All windows (pooled),Precision Machined Parts,TSB (Teunter-Syntetos-Babai),24554,1273292,52.07,-2.21
@@ -266,9 +292,10 @@ All windows (pooled),Precision Machined Parts,Trailing 12 months,24554,1273292,5
 All windows (pooled),Precision Machined Parts,Seasonal naïve,24554,1273292,39.45,-2.74
 All windows (pooled),Precision Machined Parts,Seasonal blend,24554,1273292,38.87,-2.82
 All windows (pooled),Precision Machined Parts,Seasonal blend + order cycle,24554,1273292,35.93,-2.47
-All windows (pooled),Precision Machined Parts,"LightGBM (global, L1 + Tweedie average)",24554,1273292,29.36,-5.84
-All windows (pooled),Precision Machined Parts,Blend before level anchor,24554,1273292,29.81,-4.95
-All windows (pooled),Precision Machined Parts,"Blend, level-anchored (submitted model)",24554,1273292,30.16,-2.19
+All windows (pooled),Precision Machined Parts,"LightGBM (global, L1 + Tweedie average)",24554,1273292,29.37,-5.85
+All windows (pooled),Precision Machined Parts,Blend before level anchor,24554,1273292,29.82,-4.96
+All windows (pooled),Precision Machined Parts,"Blend, level-anchored (before business rules)",24554,1273292,30.17,-2.15
+All windows (pooled),Precision Machined Parts,Submitted model (with business rules),24554,1273292,30.17,-2.15
 All windows (pooled),Thermal Management,Croston,22251,1186044,53.64,-1.58
 All windows (pooled),Thermal Management,SBA (Syntetos-Boylan),22251,1186044,53.2,-6.47
 All windows (pooled),Thermal Management,TSB (Teunter-Syntetos-Babai),22251,1186044,52.95,-1.93
@@ -276,6 +303,7 @@ All windows (pooled),Thermal Management,Trailing 12 months,22251,1186044,52.39,-
 All windows (pooled),Thermal Management,Seasonal naïve,22251,1186044,38.83,-5.84
 All windows (pooled),Thermal Management,Seasonal blend,22251,1186044,38.81,-2.45
 All windows (pooled),Thermal Management,Seasonal blend + order cycle,22251,1186044,36.14,-2.33
-All windows (pooled),Thermal Management,"LightGBM (global, L1 + Tweedie average)",22251,1186044,29.63,-8.97
-All windows (pooled),Thermal Management,Blend before level anchor,22251,1186044,29.94,-7.04
-All windows (pooled),Thermal Management,"Blend, level-anchored (submitted model)",22251,1186044,30.05,-4.46
+All windows (pooled),Thermal Management,"LightGBM (global, L1 + Tweedie average)",22251,1186044,29.65,-9.0
+All windows (pooled),Thermal Management,Blend before level anchor,22251,1186044,29.96,-7.08
+All windows (pooled),Thermal Management,"Blend, level-anchored (before business rules)",22251,1186044,30.07,-4.44
+All windows (pooled),Thermal Management,Submitted model (with business rules),22251,1186044,30.07,-4.44

@@ -121,6 +121,19 @@ def test_forecast_rules_and_ranges():
     assert (d.P10 <= d.P50).all() and (d.P50 <= d.P90).all()
 
 
+def test_backtest_metadata_frozen_at_origin(panel, master):
+    from celeris import backtest
+    months = pd.period_range(data.FIRST, data.LAST, freq="M")
+    pairs = panel.pivot(index="month", columns=["sku", "region"], values="demand").reindex(months).columns
+    origin = pd.Period("2022-10", "M")
+    names, codes = backtest._series_codes(panel, pairs, master, origin)
+    first = panel.groupby(["sku", "region"]).month.min().reindex(pairs)
+    later = (first > origin).to_numpy()
+    assert later.sum() > 0
+    assert names.customer[later].isna().all() and (codes.customer[later] == -1).all()
+    assert names.customer[~later].notna().all()
+
+
 def test_anomaly_register(panel, master, data_dir):
     events = pd.read_csv(data_dir / "events_calendar.csv", dtype=str, keep_default_na=False)
     reg = anomalies.build(panel, master, events)

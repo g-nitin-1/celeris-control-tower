@@ -6,9 +6,10 @@ Nov 2022–May 2024,Asia Pacific,Trailing 12 months,9133,458514,54.51,-2.26
 Nov 2022–May 2024,Asia Pacific,Seasonal naïve,9133,458514,39.75,-2.95
 Nov 2022–May 2024,Asia Pacific,Seasonal blend,9133,458514,38.08,-0.66
 Nov 2022–May 2024,Asia Pacific,Seasonal blend + order cycle,9133,458514,35.54,0.83
-Nov 2022–May 2024,Asia Pacific,"LightGBM (global, L1 + Tweedie average)",9133,458514,31.43,-12.93
-Nov 2022–May 2024,Asia Pacific,Blend before level anchor,9133,458514,31.24,-9.41
-Nov 2022–May 2024,Asia Pacific,"Blend, level-anchored (submitted model)",9133,458514,31.32,-3.3
+Nov 2022–May 2024,Asia Pacific,"LightGBM (global, L1 + Tweedie average)",9133,458514,31.46,-13.01
+Nov 2022–May 2024,Asia Pacific,Blend before level anchor,9133,458514,31.26,-9.49
+Nov 2022–May 2024,Asia Pacific,"Blend, level-anchored (before business rules)",9133,458514,31.35,-3.32
+Nov 2022–May 2024,Asia Pacific,Submitted model (with business rules),9133,458514,31.33,-3.31
 Nov 2022–May 2024,Europe,Croston,9141,473719,53.1,0.29
 Nov 2022–May 2024,Europe,SBA (Syntetos-Boylan),9141,473719,52.78,-4.6
 Nov 2022–May 2024,Europe,TSB (Teunter-Syntetos-Babai),9141,473719,52.72,-0.27
@@ -16,9 +17,10 @@ Nov 2022–May 2024,Europe,Trailing 12 months,9141,473719,53.3,-1.46
 Nov 2022–May 2024,Europe,Seasonal naïve,9141,473719,39.12,-0.12
 Nov 2022–May 2024,Europe,Seasonal blend,9141,473719,37.67,-1.56
 Nov 2022–May 2024,Europe,Seasonal blend + order cycle,9141,473719,35.33,-0.1
-Nov 2022–May 2024,Europe,"LightGBM (global, L1 + Tweedie average)",9141,473719,31.04,-11.68
-Nov 2022–May 2024,Europe,Blend before level anchor,9141,473719,31.15,-8.78
-Nov 2022–May 2024,Europe,"Blend, level-anchored (submitted model)",9141,473719,31.32,-2.62
+Nov 2022–May 2024,Europe,"LightGBM (global, L1 + Tweedie average)",9141,473719,31.08,-11.75
+Nov 2022–May 2024,Europe,Blend before level anchor,9141,473719,31.19,-8.86
+Nov 2022–May 2024,Europe,"Blend, level-anchored (before business rules)",9141,473719,31.37,-2.64
+Nov 2022–May 2024,Europe,Submitted model (with business rules),9141,473719,31.37,-2.64
 Nov 2022–May 2024,India,Croston,9188,450399,54.54,2.11
 Nov 2022–May 2024,India,SBA (Syntetos-Boylan),9188,450399,53.97,-2.83
 Nov 2022–May 2024,India,TSB (Teunter-Syntetos-Babai),9188,450399,54.15,1.72
@@ -26,9 +28,10 @@ Nov 2022–May 2024,India,Trailing 12 months,9188,450399,54.81,-1.1
 Nov 2022–May 2024,India,Seasonal naïve,9188,450399,42.78,-1.19
 Nov 2022–May 2024,India,Seasonal blend,9188,450399,40.45,-1.58
 Nov 2022–May 2024,India,Seasonal blend + order cycle,9188,450399,38.21,-0.01
-Nov 2022–May 2024,India,"LightGBM (global, L1 + Tweedie average)",9188,450399,33.22,-11.91
-Nov 2022–May 2024,India,Blend before level anchor,9188,450399,33.25,-9.1
-Nov 2022–May 2024,India,"Blend, level-anchored (submitted model)",9188,450399,33.48,-2.96
+Nov 2022–May 2024,India,"LightGBM (global, L1 + Tweedie average)",9188,450399,33.22,-11.97
+Nov 2022–May 2024,India,Blend before level anchor,9188,450399,33.26,-9.16
+Nov 2022–May 2024,India,"Blend, level-anchored (before business rules)",9188,450399,33.5,-2.96
+Nov 2022–May 2024,India,Submitted model (with business rules),9188,450399,33.46,-2.95
 Nov 2022–May 2024,Latin America,Croston,8773,382331,56.72,5.46
 Nov 2022–May 2024,Latin America,SBA (Syntetos-Boylan),8773,382331,55.81,0.34
 Nov 2022–May 2024,Latin America,TSB (Teunter-Syntetos-Babai),8773,382331,56.35,5.46
@@ -36,9 +39,10 @@ Nov 2022–May 2024,Latin America,Trailing 12 months,8773,382331,56.46,1.75
 Nov 2022–May 2024,Latin America,Seasonal naïve,8773,382331,47.13,0.11
 Nov 2022–May 2024,Latin America,Seasonal blend,8773,382331,42.57,0.35
 Nov 2022–May 2024,Latin America,Seasonal blend + order cycle,8773,382331,40.85,1.99
-Nov 2022–May 2024,Latin America,"LightGBM (global, L1 + Tweedie average)",8773,382331,35.9,-8.29
-Nov 2022–May 2024,Latin America,Blend before level anchor,8773,382331,36.24,-5.51
-Nov 2022–May 2024,Latin America,"Blend, level-anchored (submitted model)",8773,382331,37.19,0.88
+Nov 2022–May 2024,Latin America,"LightGBM (global, L1 + Tweedie average)",8773,382331,35.91,-8.36
+Nov 2022–May 2024,Latin America,Blend before level anchor,8773,382331,36.25,-5.59
+Nov 2022–May 2024,Latin America,"Blend, level-anchored (before business rules)",8773,382331,37.21,0.86
+Nov 2022–May 2024,Latin America,Submitted model (with business rules),8773,382331,37.17,0.9
 Nov 2022–May 2024,Middle East & Africa,Croston,9266,217869,67.83,-54.26
 Nov 2022–May 2024,Middle East & Africa,SBA (Syntetos-Boylan),9266,217869,69.24,-56.59
 Nov 2022–May 2024,Middle East & Africa,TSB (Teunter-Syntetos-Babai),9266,217869,61.72,-41.74
@@ -46,9 +50,10 @@ Nov 2022–May 2024,Middle East & Africa,Trailing 12 months,9266,217869,62.28,-4
 Nov 2022–May 2024,Middle East & Africa,Seasonal naïve,9266,217869,60.89,-47.88
 Nov 2022–May 2024,Middle East & Africa,Seasonal blend,9266,217869,60.13,-45.52
 Nov 2022–May 2024,Middle East & Africa,Seasonal blend + order cycle,9266,217869,60.13,-45.52
-Nov 2022–May 2024,Middle East & Africa,"LightGBM (global, L1 + Tweedie average)",9266,217869,46.24,-24.7
-Nov 2022–May 2024,Middle East & Africa,Blend before level anchor,9266,217869,47.01,-28.04
-Nov 2022–May 2024,Middle East & Africa,"Blend, level-anchored (submitted model)",9266,217869,45.79,-23.17
+Nov 2022–May 2024,Middle East & Africa,"LightGBM (global, L1 + Tweedie average)",9266,217869,46.24,-24.65
+Nov 2022–May 2024,Middle East & Africa,Blend before level anchor,9266,217869,47.01,-27.99
+Nov 2022–May 2024,Middle East & Africa,"Blend, level-anchored (before business rules)",9266,217869,45.78,-23.06
+Nov 2022–May 2024,Middle East & Africa,Submitted model (with business rules),9266,217869,45.76,-23.1
 Nov 2022–May 2024,North America,Croston,8808,482986,48.9,1.53
 Nov 2022–May 2024,North America,SBA (Syntetos-Boylan),8808,482986,48.42,-3.4
 Nov 2022–May 2024,North America,TSB (Teunter-Syntetos-Babai),8808,482986,48.5,1.21
@@ -56,9 +61,10 @@ Nov 2022–May 2024,North America,Trailing 12 months,8808,482986,49.69,-0.71
 Nov 2022–May 2024,North America,Seasonal naïve,8808,482986,39.26,-0.21
 Nov 2022–May 2024,North America,Seasonal blend,8808,482986,36.62,-0.57
 Nov 2022–May 2024,North America,Seasonal blend + order cycle,8808,482986,34.78,0.84
-Nov 2022–May 2024,North America,"LightGBM (global, L1 + Tweedie average)",8808,482986,30.23,-7.56
-Nov 2022–May 2024,North America,Blend before level anchor,8808,482986,30.27,-5.53
-Nov 2022–May 2024,North America,"Blend, level-anchored (submitted model)",8808,482986,30.98,0.85
+Nov 2022–May 2024,North America,"LightGBM (global, L1 + Tweedie average)",8808,482986,30.24,-7.64
+Nov 2022–May 2024,North America,Blend before level anchor,8808,482986,30.28,-5.61
+Nov 2022–May 2024,North America,"Blend, level-anchored (before business rules)",8808,482986,31.01,0.84
+Nov 2022–May 2024,North America,Submitted model (with business rules),8808,482986,30.99,0.84
 Nov 2023–May 2025,Asia Pacific,Croston,9426,492785,51.75,-2.3
 Nov 2023–May 2025,Asia Pacific,SBA (Syntetos-Boylan),9426,492785,51.57,-7.11
 Nov 2023–May 2025,Asia Pacific,TSB (Teunter-Syntetos-Babai),9426,492785,51.16,-3.11
@@ -66,9 +72,10 @@ Nov 2023–May 2025,Asia Pacific,Trailing 12 months,9426,492785,51.25,-4.05
 Nov 2023–May 2025,Asia Pacific,Seasonal naïve,9426,492785,38.37,-4.65
 Nov 2023–May 2025,Asia Pacific,Seasonal blend,9426,492785,36.22,-1.56
 Nov 2023–May 2025,Asia Pacific,Seasonal blend + order cycle,9426,492785,33.19,-2.18
-Nov 2023–May 2025,Asia Pacific,"LightGBM (global, L1 + Tweedie average)",9426,492785,27.01,-5.12
-Nov 2023–May 2025,Asia Pacific,Blend before level anchor,9426,492785,27.49,-4.92
-Nov 2023–May 2025,Asia Pacific,"Blend, level-anchored (submitted model)",9426,492785,27.55,-3.51
+Nov 2023–May 2025,Asia Pacific,"LightGBM (global, L1 + Tweedie average)",9426,492785,27.03,-5.19
+Nov 2023–May 2025,Asia Pacific,Blend before level anchor,9426,492785,27.51,-4.99
+Nov 2023–May 2025,Asia Pacific,"Blend, level-anchored (before business rules)",9426,492785,27.58,-3.51
+Nov 2023–May 2025,Asia Pacific,Submitted model (with business rules),9426,492785,27.58,-3.51
 Nov 2023–May 2025,Europe,Croston,9454,520343,51.23,-6.88
 Nov 2023–May 2025,Europe,SBA (Syntetos-Boylan),9454,520343,51.51,-11.44
 Nov 2023–May 2025,Europe,TSB (Teunter-Syntetos-Babai),9454,520343,50.84,-7.38
@@ -76,9 +83,10 @@ Nov 2023–May 2025,Europe,Trailing 12 months,9454,520343,50.75,-8.17
 Nov 2023–May 2025,Europe,Seasonal naïve,9454,520343,35.44,-6.93
 Nov 2023–May 2025,Europe,Seasonal blend,9454,520343,35.44,-3.86
 Nov 2023–May 2025,Europe,Seasonal blend + order cycle,9454,520343,32.36,-4.44
-Nov 2023–May 2025,Europe,"LightGBM (global, L1 + Tweedie average)",9454,520343,25.91,-7.43
-Nov 2023–May 2025,Europe,Blend before level anchor,9454,520343,26.56,-6.83
-Nov 2023–May 2025,Europe,"Blend, level-anchored (submitted model)",9454,520343,26.54,-5.45
+Nov 2023–May 2025,Europe,"LightGBM (global, L1 + Tweedie average)",9454,520343,25.97,-7.51
+Nov 2023–May 2025,Europe,Blend before level anchor,9454,520343,26.62,-6.92
+Nov 2023–May 2025,Europe,"Blend, level-anchored (before business rules)",9454,520343,26.6,-5.47
+Nov 2023–May 2025,Europe,Submitted model (with business rules),9454,520343,26.57,-5.46
 Nov 2023–May 2025,India,Croston,9517,488234,51.96,-3.19
 Nov 2023–May 2025,India,SBA (Syntetos-Boylan),9517,488234,51.94,-7.97
 Nov 2023–May 2025,India,TSB (Teunter-Syntetos-Babai),9517,488234,51.32,-4.41
@@ -86,9 +94,10 @@ Nov 2023–May 2025,India,Trailing 12 months,9517,488234,51.46,-6.05
 Nov 2023–May 2025,India,Seasonal naïve,9517,488234,39.85,-6.52
 Nov 2023–May 2025,India,Seasonal blend,9517,488234,38.54,-2.16
 Nov 2023–May 2025,India,Seasonal blend + order cycle,9517,488234,36.12,-2.84
-Nov 2023–May 2025,India,"LightGBM (global, L1 + Tweedie average)",9517,488234,29.69,-7.01
-Nov 2023–May 2025,India,Blend before level anchor,9517,488234,30.12,-6.56
-Nov 2023–May 2025,India,"Blend, level-anchored (submitted model)",9517,488234,30.13,-5.15
+Nov 2023–May 2025,India,"LightGBM (global, L1 + Tweedie average)",9517,488234,29.71,-7.08
+Nov 2023–May 2025,India,Blend before level anchor,9517,488234,30.14,-6.64
+Nov 2023–May 2025,India,"Blend, level-anchored (before business rules)",9517,488234,30.15,-5.16
+Nov 2023–May 2025,India,Submitted model (with business rules),9517,488234,30.11,-5.15
 Nov 2023–May 2025,Latin America,Croston,9400,434619,53.55,-2.17
 Nov 2023–May 2025,Latin America,SBA (Syntetos-Boylan),9400,434619,53.23,-7.03
 Nov 2023–May 2025,Latin America,TSB (Teunter-Syntetos-Babai),9400,434619,52.86,-3.26
@@ -96,9 +105,10 @@ Nov 2023–May 2025,Latin America,Trailing 12 months,9400,434619,52.57,-6.08
 Nov 2023–May 2025,Latin America,Seasonal naïve,9400,434619,43.08,-7.41
 Nov 2023–May 2025,Latin America,Seasonal blend,9400,434619,41.07,-2.94
 Nov 2023–May 2025,Latin America,Seasonal blend + order cycle,9400,434619,38.5,-3.42
-Nov 2023–May 2025,Latin America,"LightGBM (global, L1 + Tweedie average)",9400,434619,31.74,-5.69
-Nov 2023–May 2025,Latin America,Blend before level anchor,9400,434619,32.3,-5.36
-Nov 2023–May 2025,Latin America,"Blend, level-anchored (submitted model)",9400,434619,32.44,-3.95
+Nov 2023–May 2025,Latin America,"LightGBM (global, L1 + Tweedie average)",9400,434619,31.78,-5.79
+Nov 2023–May 2025,Latin America,Blend before level anchor,9400,434619,32.34,-5.46
+Nov 2023–May 2025,Latin America,"Blend, level-anchored (before business rules)",9400,434619,32.47,-3.97
+Nov 2023–May 2025,Latin America,Submitted model (with business rules),9400,434619,32.44,-3.95
 Nov 2023–May 2025,Middle East & Africa,Croston,9538,250166,56.52,-28.79
 Nov 2023–May 2025,Middle East & Africa,SBA (Syntetos-Boylan),9538,250166,57.38,-32.34
 Nov 2023–May 2025,Middle East & Africa,TSB (Teunter-Syntetos-Babai),9538,250166,55.8,-21.67
@@ -106,9 +116,10 @@ Nov 2023–May 2025,Middle East & Africa,Trailing 12 months,9538,250166,55.61,-1
 Nov 2023–May 2025,Middle East & Africa,Seasonal naïve,9538,250166,46.35,-13.93
 Nov 2023–May 2025,Middle East & Africa,Seasonal blend,9538,250166,48.07,-23.76
 Nov 2023–May 2025,Middle East & Africa,Seasonal blend + order cycle,9538,250166,43.95,-24.76
-Nov 2023–May 2025,Middle East & Africa,"LightGBM (global, L1 + Tweedie average)",9538,250166,37.41,-9.49
-Nov 2023–May 2025,Middle East & Africa,Blend before level anchor,9538,250166,38.04,-14.19
-Nov 2023–May 2025,Middle East & Africa,"Blend, level-anchored (submitted model)",9538,250166,37.98,-12.93
+Nov 2023–May 2025,Middle East & Africa,"LightGBM (global, L1 + Tweedie average)",9538,250166,37.39,-9.43
+Nov 2023–May 2025,Middle East & Africa,Blend before level anchor,9538,250166,38.02,-14.13
+Nov 2023–May 2025,Middle East & Africa,"Blend, level-anchored (before business rules)",9538,250166,37.97,-12.81
+Nov 2023–May 2025,Middle East & Africa,Submitted model (with business rules),9538,250166,37.93,-12.82
 Nov 2023–May 2025,North America,Croston,9127,519473,46.93,-3.88
 Nov 2023–May 2025,North America,SBA (Syntetos-Boylan),9127,519473,46.95,-8.59
 Nov 2023–May 2025,North America,TSB (Teunter-Syntetos-Babai),9127,519473,46.54,-4.33
@@ -116,9 +127,10 @@ Nov 2023–May 2025,North America,Trailing 12 months,9127,519473,46.37,-5.79
 Nov 2023–May 2025,North America,Seasonal naïve,9127,519473,35.38,-5.18
 Nov 2023–May 2025,North America,Seasonal blend,9127,519473,34.07,-1.57
 Nov 2023–May 2025,North America,Seasonal blend + order cycle,9127,519473,31.45,-2.1
-Nov 2023–May 2025,North America,"LightGBM (global, L1 + Tweedie average)",9127,519473,24.92,-4.92
-Nov 2023–May 2025,North America,Blend before level anchor,9127,519473,25.35,-4.59
-Nov 2023–May 2025,North America,"Blend, level-anchored (submitted model)",9127,519473,25.42,-3.17
+Nov 2023–May 2025,North America,"LightGBM (global, L1 + Tweedie average)",9127,519473,24.94,-5.01
+Nov 2023–May 2025,North America,Blend before level anchor,9127,519473,25.37,-4.67
+Nov 2023–May 2025,North America,"Blend, level-anchored (before business rules)",9127,519473,25.45,-3.19
+Nov 2023–May 2025,North America,Submitted model (with business rules),9127,519473,25.41,-3.09
 Nov 2024–May 2026,Asia Pacific,Croston,9569,482872,50.65,2.46
 Nov 2024–May 2026,Asia Pacific,SBA (Syntetos-Boylan),9569,482872,50.2,-2.56
 Nov 2024–May 2026,Asia Pacific,TSB (Teunter-Syntetos-Babai),9569,482872,50.19,2.32
@@ -126,9 +138,10 @@ Nov 2024–May 2026,Asia Pacific,Trailing 12 months,9569,482872,50.32,2.26
 Nov 2024–May 2026,Asia Pacific,Seasonal naïve,9569,482872,33.98,0.16
 Nov 2024–May 2026,Asia Pacific,Seasonal blend,9569,482872,33.65,-0.96
 Nov 2024–May 2026,Asia Pacific,Seasonal blend + order cycle,9569,482872,30.29,-0.57
-Nov 2024–May 2026,Asia Pacific,"LightGBM (global, L1 + Tweedie average)",9569,482872,25.36,-3.19
-Nov 2024–May 2026,Asia Pacific,Blend before level anchor,9569,482872,25.49,-2.47
-Nov 2024–May 2026,Asia Pacific,"Blend, level-anchored (submitted model)",9569,482872,25.51,-1.82
+Nov 2024–May 2026,Asia Pacific,"LightGBM (global, L1 + Tweedie average)",9569,482872,25.37,-3.22
+Nov 2024–May 2026,Asia Pacific,Blend before level anchor,9569,482872,25.51,-2.51
+Nov 2024–May 2026,Asia Pacific,"Blend, level-anchored (before business rules)",9569,482872,25.54,-1.82
+Nov 2024–May 2026,Asia Pacific,Submitted model (with business rules),9569,482872,25.54,-1.82
 Nov 2024–May 2026,Europe,Croston,9611,515504,49.48,-1.25
 Nov 2024–May 2026,Europe,SBA (Syntetos-Boylan),9611,515504,49.47,-6.17
 Nov 2024–May 2026,Europe,TSB (Teunter-Syntetos-Babai),9611,515504,48.94,-2.18
@@ -136,9 +149,10 @@ Nov 2024–May 2026,Europe,Trailing 12 months,9611,515504,48.91,-1.21
 Nov 2024–May 2026,Europe,Seasonal naïve,9611,515504,33.06,-1.87
 Nov 2024–May 2026,Europe,Seasonal blend,9611,515504,32.25,-3.17
 Nov 2024–May 2026,Europe,Seasonal blend + order cycle,9611,515504,28.48,-3.4
-Nov 2024–May 2026,Europe,"LightGBM (global, L1 + Tweedie average)",9611,515504,24.44,-4.26
-Nov 2024–May 2026,Europe,Blend before level anchor,9611,515504,24.28,-4.3
-Nov 2024–May 2026,Europe,"Blend, level-anchored (submitted model)",9611,515504,24.29,-3.66
+Nov 2024–May 2026,Europe,"LightGBM (global, L1 + Tweedie average)",9611,515504,24.46,-4.29
+Nov 2024–May 2026,Europe,Blend before level anchor,9611,515504,24.3,-4.33
+Nov 2024–May 2026,Europe,"Blend, level-anchored (before business rules)",9611,515504,24.31,-3.66
+Nov 2024–May 2026,Europe,Submitted model (with business rules),9611,515504,24.31,-3.66
 Nov 2024–May 2026,India,Croston,9688,481938,52.48,1.88
 Nov 2024–May 2026,India,SBA (Syntetos-Boylan),9688,481938,51.96,-3.12
 Nov 2024–May 2026,India,TSB (Teunter-Syntetos-Babai),9688,481938,52.0,1.01
@@ -146,9 +160,10 @@ Nov 2024–May 2026,India,Trailing 12 months,9688,481938,52.09,1.49
 Nov 2024–May 2026,India,Seasonal naïve,9688,481938,37.37,-0.02
 Nov 2024–May 2026,India,Seasonal blend,9688,481938,36.85,-1.68
 Nov 2024–May 2026,India,Seasonal blend + order cycle,9688,481938,33.85,-1.73
-Nov 2024–May 2026,India,"LightGBM (global, L1 + Tweedie average)",9688,481938,28.76,-3.52
-Nov 2024–May 2026,India,Blend before level anchor,9688,481938,28.78,-3.43
-Nov 2024–May 2026,India,"Blend, level-anchored (submitted model)",9688,481938,28.82,-2.78
+Nov 2024–May 2026,India,"LightGBM (global, L1 + Tweedie average)",9688,481938,28.78,-3.57
+Nov 2024–May 2026,India,Blend before level anchor,9688,481938,28.8,-3.48
+Nov 2024–May 2026,India,"Blend, level-anchored (before business rules)",9688,481938,28.85,-2.79
+Nov 2024–May 2026,India,Submitted model (with business rules),9688,481938,28.85,-2.79
 Nov 2024–May 2026,Latin America,Croston,9537,429127,51.77,3.63
 Nov 2024–May 2026,Latin America,SBA (Syntetos-Boylan),9537,429127,51.11,-1.48
 Nov 2024–May 2026,Latin America,TSB (Teunter-Syntetos-Babai),9537,429127,51.32,2.79
@@ -156,9 +171,10 @@ Nov 2024–May 2026,Latin America,Trailing 12 months,9537,429127,51.13,1.48
 Nov 2024–May 2026,Latin America,Seasonal naïve,9537,429127,39.72,-1.37
 Nov 2024–May 2026,Latin America,Seasonal blend,9537,429127,37.5,-1.82
 Nov 2024–May 2026,Latin America,Seasonal blend + order cycle,9537,429127,34.57,-1.66
-Nov 2024–May 2026,Latin America,"LightGBM (global, L1 + Tweedie average)",9537,429127,29.91,-2.32
-Nov 2024–May 2026,Latin America,Blend before level anchor,9537,429127,29.97,-2.0
-Nov 2024–May 2026,Latin America,"Blend, level-anchored (submitted model)",9537,429127,30.03,-1.33
+Nov 2024–May 2026,Latin America,"LightGBM (global, L1 + Tweedie average)",9537,429127,29.95,-2.37
+Nov 2024–May 2026,Latin America,Blend before level anchor,9537,429127,30.01,-2.06
+Nov 2024–May 2026,Latin America,"Blend, level-anchored (before business rules)",9537,429127,30.08,-1.35
+Nov 2024–May 2026,Latin America,Submitted model (with business rules),9537,429127,30.08,-1.35
 Nov 2024–May 2026,Middle East & Africa,Croston,9695,246840,53.37,-9.28
 Nov 2024–May 2026,Middle East & Africa,SBA (Syntetos-Boylan),9695,246840,53.29,-13.82
 Nov 2024–May 2026,Middle East & Africa,TSB (Teunter-Syntetos-Babai),9695,246840,53.71,-5.44
@@ -166,9 +182,10 @@ Nov 2024–May 2026,Middle East & Africa,Trailing 12 months,9695,246840,54.49,-1
 Nov 2024–May 2026,Middle East & Africa,Seasonal naïve,9695,246840,47.38,-2.91
 Nov 2024–May 2026,Middle East & Africa,Seasonal blend,9695,246840,42.89,-13.91
 Nov 2024–May 2026,Middle East & Africa,Seasonal blend + order cycle,9695,246840,38.86,-12.45
-Nov 2024–May 2026,Middle East & Africa,"LightGBM (global, L1 + Tweedie average)",9695,246840,35.48,-6.35
-Nov 2024–May 2026,Middle East & Africa,Blend before level anchor,9695,246840,35.23,-7.74
-Nov 2024–May 2026,Middle East & Africa,"Blend, level-anchored (submitted model)",9695,246840,35.25,-7.12
+Nov 2024–May 2026,Middle East & Africa,"LightGBM (global, L1 + Tweedie average)",9695,246840,35.45,-6.3
+Nov 2024–May 2026,Middle East & Africa,Blend before level anchor,9695,246840,35.21,-7.69
+Nov 2024–May 2026,Middle East & Africa,"Blend, level-anchored (before business rules)",9695,246840,35.22,-7.03
+Nov 2024–May 2026,Middle East & Africa,Submitted model (with business rules),9695,246840,35.22,-7.03
 Nov 2024–May 2026,North America,Croston,9289,506813,46.05,1.11
 Nov 2024–May 2026,North America,SBA (Syntetos-Boylan),9289,506813,45.75,-3.85
 Nov 2024–May 2026,North America,TSB (Teunter-Syntetos-Babai),9289,506813,45.46,0.72
@@ -176,9 +193,10 @@ Nov 2024–May 2026,North America,Trailing 12 months,9289,506813,45.64,1.36
 Nov 2024–May 2026,North America,Seasonal naïve,9289,506813,33.1,0.86
 Nov 2024–May 2026,North America,Seasonal blend,9289,506813,32.66,-0.48
 Nov 2024–May 2026,North America,Seasonal blend + order cycle,9289,506813,29.45,-0.63
-Nov 2024–May 2026,North America,"LightGBM (global, L1 + Tweedie average)",9289,506813,25.0,-1.88
-Nov 2024–May 2026,North America,Blend before level anchor,9289,506813,24.75,-1.86
-Nov 2024–May 2026,North America,"Blend, level-anchored (submitted model)",9289,506813,24.78,-1.19
+Nov 2024–May 2026,North America,"LightGBM (global, L1 + Tweedie average)",9289,506813,25.03,-1.92
+Nov 2024–May 2026,North America,Blend before level anchor,9289,506813,24.78,-1.9
+Nov 2024–May 2026,North America,"Blend, level-anchored (before business rules)",9289,506813,24.81,-1.2
+Nov 2024–May 2026,North America,Submitted model (with business rules),9289,506813,24.81,-1.2
 All windows (pooled),Asia Pacific,Croston,28128,1434171,52.22,0.48
 All windows (pooled),Asia Pacific,SBA (Syntetos-Boylan),28128,1434171,51.85,-4.44
 All windows (pooled),Asia Pacific,TSB (Teunter-Syntetos-Babai),28128,1434171,51.76,0.11
@@ -186,9 +204,10 @@ All windows (pooled),Asia Pacific,Trailing 12 months,28128,1434171,51.98,-1.35
 All windows (pooled),Asia Pacific,Seasonal naïve,28128,1434171,37.33,-2.49
 All windows (pooled),Asia Pacific,Seasonal blend,28128,1434171,35.95,-1.07
 All windows (pooled),Asia Pacific,Seasonal blend + order cycle,28128,1434171,32.96,-0.68
-All windows (pooled),Asia Pacific,"LightGBM (global, L1 + Tweedie average)",28128,1434171,27.87,-6.97
-All windows (pooled),Asia Pacific,Blend before level anchor,28128,1434171,28.01,-5.53
-All windows (pooled),Asia Pacific,"Blend, level-anchored (submitted model)",28128,1434171,28.07,-2.87
+All windows (pooled),Asia Pacific,"LightGBM (global, L1 + Tweedie average)",28128,1434171,27.89,-7.03
+All windows (pooled),Asia Pacific,Blend before level anchor,28128,1434171,28.04,-5.59
+All windows (pooled),Asia Pacific,"Blend, level-anchored (before business rules)",28128,1434171,28.1,-2.88
+All windows (pooled),Asia Pacific,Submitted model (with business rules),28128,1434171,28.09,-2.88
 All windows (pooled),Europe,Croston,28206,1509566,51.22,-2.7
 All windows (pooled),Europe,SBA (Syntetos-Boylan),28206,1509566,51.21,-7.49
 All windows (pooled),Europe,TSB (Teunter-Syntetos-Babai),28206,1509566,50.78,-3.38
@@ -196,9 +215,10 @@ All windows (pooled),Europe,Trailing 12 months,28206,1509566,50.92,-3.69
 All windows (pooled),Europe,Seasonal naïve,28206,1509566,35.78,-3.07
 All windows (pooled),Europe,Seasonal blend,28206,1509566,35.05,-2.9
 All windows (pooled),Europe,Seasonal blend + order cycle,28206,1509566,31.97,-2.72
-All windows (pooled),Europe,"LightGBM (global, L1 + Tweedie average)",28206,1509566,27.02,-7.68
-All windows (pooled),Europe,Blend before level anchor,28206,1509566,27.22,-6.58
-All windows (pooled),Europe,"Blend, level-anchored (submitted model)",28206,1509566,27.27,-3.95
+All windows (pooled),Europe,"LightGBM (global, L1 + Tweedie average)",28206,1509566,27.06,-7.74
+All windows (pooled),Europe,Blend before level anchor,28206,1509566,27.26,-6.65
+All windows (pooled),Europe,"Blend, level-anchored (before business rules)",28206,1509566,27.31,-3.97
+All windows (pooled),Europe,Submitted model (with business rules),28206,1509566,27.31,-3.96
 All windows (pooled),India,Croston,28393,1420571,52.95,0.21
 All windows (pooled),India,SBA (Syntetos-Boylan),28393,1420571,52.59,-4.69
 All windows (pooled),India,TSB (Teunter-Syntetos-Babai),28393,1420571,52.45,-0.63
@@ -206,9 +226,10 @@ All windows (pooled),India,Trailing 12 months,28393,1420571,52.73,-1.92
 All windows (pooled),India,Seasonal naïve,28393,1420571,39.94,-2.63
 All windows (pooled),India,Seasonal blend,28393,1420571,38.57,-1.81
 All windows (pooled),India,Seasonal blend + order cycle,28393,1420571,36.01,-1.56
-All windows (pooled),India,"LightGBM (global, L1 + Tweedie average)",28393,1420571,30.49,-7.38
-All windows (pooled),India,Blend before level anchor,28393,1420571,30.66,-6.31
-All windows (pooled),India,"Blend, level-anchored (submitted model)",28393,1420571,30.75,-3.65
+All windows (pooled),India,"LightGBM (global, L1 + Tweedie average)",28393,1420571,30.51,-7.44
+All windows (pooled),India,Blend before level anchor,28393,1420571,30.68,-6.37
+All windows (pooled),India,"Blend, level-anchored (before business rules)",28393,1420571,30.77,-3.66
+All windows (pooled),India,Submitted model (with business rules),28393,1420571,30.75,-3.65
 All windows (pooled),Latin America,Croston,27710,1246077,53.91,2.17
 All windows (pooled),Latin America,SBA (Syntetos-Boylan),27710,1246077,53.29,-2.86
 All windows (pooled),Latin America,TSB (Teunter-Syntetos-Babai),27710,1246077,53.4,1.5
@@ -216,9 +237,10 @@ All windows (pooled),Latin America,Trailing 12 months,27710,1246077,53.27,-1.07
 All windows (pooled),Latin America,Seasonal naïve,27710,1246077,43.16,-3.02
 All windows (pooled),Latin America,Seasonal blend,27710,1246077,40.3,-1.54
 All windows (pooled),Latin America,Seasonal blend + order cycle,27710,1246077,37.87,-1.16
-All windows (pooled),Latin America,"LightGBM (global, L1 + Tweedie average)",27710,1246077,32.39,-5.33
-All windows (pooled),Latin America,Blend before level anchor,27710,1246077,32.71,-4.25
-All windows (pooled),Latin America,"Blend, level-anchored (submitted model)",27710,1246077,33.07,-1.57
+All windows (pooled),Latin America,"LightGBM (global, L1 + Tweedie average)",27710,1246077,32.42,-5.4
+All windows (pooled),Latin America,Blend before level anchor,27710,1246077,32.74,-4.33
+All windows (pooled),Latin America,"Blend, level-anchored (before business rules)",27710,1246077,33.1,-1.59
+All windows (pooled),Latin America,Submitted model (with business rules),27710,1246077,33.08,-1.57
 All windows (pooled),Middle East & Africa,Croston,28499,714875,58.88,-29.82
 All windows (pooled),Middle East & Africa,SBA (Syntetos-Boylan),28499,714875,59.58,-33.33
 All windows (pooled),Middle East & Africa,TSB (Teunter-Syntetos-Babai),28499,714875,56.89,-22.18
@@ -226,9 +248,10 @@ All windows (pooled),Middle East & Africa,Trailing 12 months,28499,714875,57.25,
 All windows (pooled),Middle East & Africa,Seasonal naïve,28499,714875,51.14,-20.47
 All windows (pooled),Middle East & Africa,Seasonal blend,28499,714875,49.95,-26.99
 All windows (pooled),Middle East & Africa,Seasonal blend + order cycle,28499,714875,47.12,-26.84
-All windows (pooled),Middle East & Africa,"LightGBM (global, L1 + Tweedie average)",28499,714875,39.44,-13.04
-All windows (pooled),Middle East & Africa,Blend before level anchor,28499,714875,39.8,-16.18
-All windows (pooled),Middle East & Africa,"Blend, level-anchored (submitted model)",28499,714875,39.42,-14.04
+All windows (pooled),Middle East & Africa,"LightGBM (global, L1 + Tweedie average)",28499,714875,39.42,-12.99
+All windows (pooled),Middle East & Africa,Blend before level anchor,28499,714875,39.79,-16.13
+All windows (pooled),Middle East & Africa,"Blend, level-anchored (before business rules)",28499,714875,39.4,-13.94
+All windows (pooled),Middle East & Africa,Submitted model (with business rules),28499,714875,39.38,-13.96
 All windows (pooled),North America,Croston,27224,1509272,47.27,-0.47
 All windows (pooled),North America,SBA (Syntetos-Boylan),27224,1509272,47.02,-5.34
 All windows (pooled),North America,TSB (Teunter-Syntetos-Babai),27224,1509272,46.8,-0.86
@@ -236,6 +259,7 @@ All windows (pooled),North America,Trailing 12 months,27224,1509272,47.19,-1.76
 All windows (pooled),North America,Seasonal naïve,27224,1509272,35.86,-1.56
 All windows (pooled),North America,Seasonal blend,27224,1509272,34.41,-0.88
 All windows (pooled),North America,Seasonal blend + order cycle,27224,1509272,31.84,-0.67
-All windows (pooled),North America,"LightGBM (global, L1 + Tweedie average)",27224,1509272,26.64,-4.75
-All windows (pooled),North America,Blend before level anchor,27224,1509272,26.72,-3.97
-All windows (pooled),North America,"Blend, level-anchored (submitted model)",27224,1509272,26.99,-1.22
+All windows (pooled),North America,"LightGBM (global, L1 + Tweedie average)",27224,1509272,26.67,-4.81
+All windows (pooled),North America,Blend before level anchor,27224,1509272,26.74,-4.04
+All windows (pooled),North America,"Blend, level-anchored (before business rules)",27224,1509272,27.01,-1.23
+All windows (pooled),North America,Submitted model (with business rules),27224,1509272,27.0,-1.2

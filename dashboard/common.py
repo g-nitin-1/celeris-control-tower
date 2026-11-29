@@ -189,7 +189,7 @@ def load():
     d["dq"] = json.loads((PIPE / "data_quality_report.json").read_text())
     d["stockouts"] = pd.read_csv(PIPE / "stockouts_clean.csv")
     d["master"] = pd.read_csv(PIPE / "sku_master_clean.csv", dtype=str, keep_default_na=False)
-    d["backtest"] = pd.read_csv(OUT / "backtest" / "predictions.csv.gz")
+    d["backtest"] = pd.read_csv(OUT / "backtest" / "predictions.csv.gz", low_memory=False)
     d["protocol"] = json.loads((OUT / "backtest" / "protocol.json").read_text())
     d["macro_grid"] = pd.read_csv(OUT / "analysis" / "macro_lead_lag.csv")
     d["macro_best"] = pd.read_csv(OUT / "analysis" / "macro_best_leads.csv")

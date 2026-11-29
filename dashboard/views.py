@@ -69,7 +69,7 @@ def executive():
     total, p10, p90 = fc.P50.sum(), fc.P10.sum(), fc.P90.sum()
     nxt = fc[fc.month.between(*NEXT12)].P50.sum()
     last = h[h.month.between(*LAST12)].demand.sum()
-    w, b = wape_bias(bt, "blend") if len(bt) else (np.nan, np.nan)
+    w, b = wape_bias(bt, "blend_rules") if len(bt) else (np.nan, np.nan)
     col1, col2 = st.columns([1.3, 2])
     with col1:
         hero(f"{total:,.0f}", "Forecast demand, Nov 2026 – May 2028 (units)",
@@ -287,7 +287,7 @@ def forecast_accuracy():
     windows = ["All windows (pooled)"] + sorted(bt.window.unique())
     win = st.radio("Backtest window", windows, horizontal=True)
     b = bt if win == windows[0] else bt[bt.window == win]
-    w, bias = wape_bias(b, "blend")
+    w, bias = wape_bias(b, "blend_rules")
     inside = ((b.actual >= b.p10) & (b.actual <= b.p90)).mean() * 100
     best_base = min(wape_bias(b, m)[0] for m in ("trailing12", "seasonal_naive", "seasonal_blend", "order_cycle"))
     k = st.columns(4)
@@ -297,7 +297,8 @@ def forecast_accuracy():
     k[3].metric("Actuals inside P10–P90", f"{inside:.1f}%", help="Target about 80%")
     methods = {"croston": "Croston", "sba": "SBA", "tsb": "TSB", "trailing12": "Trailing 12 months",
                "seasonal_naive": "Seasonal naïve", "seasonal_blend": "Seasonal blend", "order_cycle": "Seasonal blend + order cycle",
-               "lgbm": "LightGBM (two-loss average)", "blend_unanchored": "Blend before level anchor", "blend": "Submitted model"}
+               "lgbm": "LightGBM (two-loss average)", "blend_unanchored": "Blend before level anchor",
+               "blend": "Blend, level-anchored (before rules)", "blend_rules": "Submitted model"}
     t = pd.DataFrame([{"method": name, "WAPE %": round(wape_bias(b, m)[0], 2), "bias %": round(wape_bias(b, m)[1], 2)}
                       for m, name in methods.items() if m in b])
     t = t.sort_values("WAPE %", ascending=False)
@@ -309,12 +310,19 @@ def forecast_accuracy():
     fig.update_yaxes(showgrid=False, tickfont=dict(color=c["ink2"]))
     fig.update_xaxes(showgrid=True, gridcolor=c["grid"], ticksuffix="%")
     st.markdown("**WAPE by method** (lower is better; the submitted model highlighted)")
+    ruled = b[b["rule"].fillna("").astype(str) != ""] if "rule" in b else b.iloc[:0]
+    if len(ruled):
+        rule_note = (f" In this selection the rules changed {len(ruled):,} scored rows ({' and '.join(sorted(ruled['rule'].unique()))}); "
+                     f"on those rows WAPE falls from {wape_bias(ruled, 'blend')[0]:.1f}% to {wape_bias(ruled, 'blend_rules')[0]:.1f}%.")
+    else:
+        rule_note = " No scored row in this selection was changed by a rule."
     show(fig, table=t, key="fa_methods",
-         caption="The level anchor costs the blend a few tenths of row-level WAPE but halves its bias, and makes family, "
-                 "region and total forecasts the most accurate of any method (see bias below and analysis.txt).")
+         caption="The submitted model is the level-anchored blend plus the business rules, applied at each backtest origin "
+                 "with only the data known then." + rule_note + " The anchor costs a few tenths of row-level WAPE but halves "
+                 "the bias and makes family, region and total forecasts the most accurate of any method.")
     b = b.assign(horizon=pd.cut(b.h, [0, 3, 6, 12, 19], labels=["1–3 months", "4–6 months", "7–12 months", "13–19 months"]).astype(str))
     for dim, name in (("family", "Product family"), ("region", "Region"), ("horizon", "Months ahead")):
-        g = pd.DataFrame([{name: k, "WAPE %": round(wape_bias(x, "blend")[0], 1), "bias %": round(wape_bias(x, "blend")[1], 1),
+        g = pd.DataFrame([{name: k, "WAPE %": round(wape_bias(x, "blend_rules")[0], 1), "bias %": round(wape_bias(x, "blend_rules")[1], 1),
                            "rows": len(x)} for k, x in b.groupby(dim)])
         st.markdown(f"**By {name.lower()}**: WAPE and bias of the submitted model")
         l, r = st.columns(2)
@@ -328,6 +336,9 @@ def forecast_accuracy():
     with st.expander("How the backtest works"):
         p = d["protocol"]
         st.markdown("\n".join(f"- **{k.replace('_', ' ')}**: {v}" for k, v in p.items() if isinstance(v, str)))
+        ov = p.get("selection_overlap", {})
+        if ov:
+            st.markdown("- **target months shared with model selection**: " + "; ".join(f"{k}: {v}" for k, v in ov.items()))
 
 
 # ======================================================================= 6. Stockouts & lost sales

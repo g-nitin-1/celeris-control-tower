@@ -37,18 +37,19 @@ def shutdown_factor(panel):
     return _matched_yoy(panel, mask, list(ANALOG["months"])) / _matched_yoy(panel, mask, around)
 
 
-def succession_profile(panel, master, max_k=18, plateau_from=5):
-    """From completed successions: successor demand and predecessor fade by month since
-    launch, both relative to the predecessor's level in the 12 months before launch."""
-    months = pd.period_range(FIRST, LAST, freq="M")
-    piv = panel.pivot(index="month", columns=["sku", "region"], values="demand").reindex(months)
+def succession_profile(panel, master, max_k=18, plateau_from=5, until=LAST):
+    """From successions completed by 'until': successor demand and predecessor fade by month
+    since launch, both relative to the predecessor's level in the 12 months before launch.
+    Returns None when no succession had completed by then."""
+    months = pd.period_range(FIRST, until, freq="M")
+    piv = panel[panel.month <= until].pivot(index="month", columns=["sku", "region"], values="demand").reindex(months)
     ramp, fade = [], []
     for succ, rec in master[master.Replaces_SKU != ""].iterrows():
         pred = rec.Replaces_SKU
         if not master.at[pred, "EOL_Date"]:
             continue
         launch, eol = pd.Period(rec.Launch_Date, "M"), pd.Period(master.at[pred, "EOL_Date"], "M")
-        if eol > LAST:
+        if eol > until:
             continue
         for region in sorted(set(panel.region[panel.sku == succ])):
             if (pred, region) not in piv.columns:
@@ -58,13 +59,15 @@ def succession_profile(panel, master, max_k=18, plateau_from=5):
                 continue
             for k in range(max_k):
                 t = launch + k
-                if t > LAST:
+                if t > until:
                     break
                 ramp.append((k, piv[(succ, region)].get(t, np.nan) / base))
                 if t <= eol:
                     fade.append((k, piv[(pred, region)].get(t, np.nan) / base))
     ramp = pd.DataFrame(ramp, columns=["k", "ratio"]).dropna()
     fade = pd.DataFrame(fade, columns=["k", "ratio"]).dropna()
+    if ramp.empty:
+        return None
     plateau = float(ramp[ramp.k >= plateau_from].ratio.median())
     early = ramp[ramp.k < plateau_from].groupby("k").ratio.median().cummax().clip(upper=plateau)
     curve = [float(early.get(k, plateau)) for k in range(plateau_from)]

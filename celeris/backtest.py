@@ -53,8 +53,12 @@ METHODS = {
     "order_cycle": "Seasonal blend + order cycle",
     "lgbm": "LightGBM (global, L1 + Tweedie average)",
     "blend_unanchored": "Blend before level anchor",
-    "blend": "Blend, level-anchored (submitted model)",
+    "blend": "Blend, level-anchored (before business rules)",
+    "blend_rules": "Submitted model (with business rules)",
 }
+# Target months (Apr 2025 - Oct 2026) of the internal splits used to choose the model design and
+# blend weights; reported per window so the independent window can be read on its own.
+SELECTION_MONTHS = tuple(str(m) for m in pd.period_range("2025-04", "2026-10", freq="M"))
 # LightGBM share of the blend by ordering cadence, chosen on the personal splits (22 Nov).
 BLEND_WEIGHTS = {"irregular": 1.0, "monthly": 0.8, "periodic": 0.3}
 BUCKETS = pd.CategoricalDtype(["1–3", "4–6", "7–12", "13–19"], ordered=True)
@@ -145,11 +149,11 @@ def level_anchor(forecast, order_cycle, include=None):
 
 
 def _series_codes(panel, pairs, master, origin):
-    """Series attributes as known at the origin, as names and as integer codes."""
+    """Series attributes as known at the origin, as names and as integer codes. A series with
+    no record by the origin has no known customer or channel (code -1), so no later record
+    leaks into a backtest."""
     ordered = panel.sort_values("month")
-    last = ordered[ordered.month <= origin].groupby(["sku", "region"])[["customer", "channel"]].last()
-    first = ordered.groupby(["sku", "region"])[["customer", "channel"]].first()
-    attrs = last.reindex(pairs).fillna(first.reindex(pairs))
+    attrs = ordered[ordered.month <= origin].groupby(["sku", "region"])[["customer", "channel"]].last().reindex(pairs)
     sku = pairs.get_level_values("sku")
     vocab = {"region": REGION_NAMES, "family": sorted(master.Product_Family.unique()),
              "channel": CHANNEL_NAMES, "customer": list(CUSTOMERS), "powertrain": POWERTRAINS}
@@ -175,6 +179,83 @@ def _holiday_matrix(events, n_months):
                 if 0 <= t < n_months:
                     mat[REGION_NAMES.index(r.Scope_Value), t] += 1
     return mat
+
+
+def apply_rules(p50, q, A, pairs, master, panel, origin, horizon, lost_after=10):
+    """The production business rules at a past origin, using only information available then:
+    zero after a SKU's end-of-life month, zero for lost accounts (lost_after+ trailing months
+    without orders), and product succession (successor ramps up from its predecessor's level,
+    predecessor fades while both sell, both from successions completed by the origin).
+    Rules run in the production order (lost accounts, succession, end of life). Returns adjusted
+    P50, adjusted quantiles and the name of the last rule that changed each cell ("" for none)."""
+    from .forecast import succession_profile
+    F = p50.copy()
+    Q = {k: v.copy() for k, v in q.items()}
+    rule = np.full(F.shape, "", dtype=object)
+    months = [origin + h for h in range(1, horizon + 1)]
+    mstr = np.array([str(m) for m in months])
+    sku = pd.Series(pairs.get_level_values("sku"))
+    regions = np.asarray(pairs.get_level_values("region"))
+    pos = A > 0
+    last_pos = np.where(pos.any(0), len(A) - 1 - np.argmax(pos[::-1], axis=0), -1)
+    lost = ((A == 0) & (np.arange(len(A))[:, None] > last_pos)).sum(0) >= lost_after
+    F[:, lost] = 0
+    for k in Q:
+        Q[k][:, lost] = 0
+    rule[:, lost] = "lost account"
+    prof = succession_profile(panel, master, until=origin)
+    if prof:
+        col = {k: j for j, k in enumerate(zip(sku, regions))}
+        recent = A[-36:]
+        level = classical.column_means(recent)
+        norm = recent / np.where(level > 0, level, np.nan)
+        moy = np.array([(origin - (len(recent) - 1) + i).month for i in range(len(recent))])
+        season = {}
+        for r in set(regions):
+            with np.errstate(all="ignore"):
+                vals = np.array([np.nanmean(norm[moy == m][:, regions == r]) if np.isfinite(norm[moy == m][:, regions == r]).any()
+                                 else np.nan for m in range(1, 13)])
+                mean = np.nanmean(vals) if np.isfinite(vals).any() else np.nan
+            for m in range(1, 13):
+                s = vals[m - 1] / mean if np.isfinite(mean) and mean > 0 else np.nan
+                season[(r, m)] = s if np.isfinite(s) else 1.0
+        for succ, rec in master[master.Replaces_SKU != ""].iterrows():
+            launch = pd.Period(rec.Launch_Date, "M")
+            if not origin < launch <= origin + horizon:
+                continue
+            pred = rec.Replaces_SKU
+            end = pd.Period(master.at[pred, "EOL_Date"], "M") if master.at[pred, "EOL_Date"] else None
+            for r in sorted(set(regions)):
+                js, jp = col.get((succ, r)), col.get((pred, r))
+                if js is None or jp is None:
+                    continue
+                base = []
+                for t in pd.period_range(launch - 12, launch - 1, freq="M"):
+                    i = len(A) - 1 - (origin - t).n
+                    base.append((A[i, jp] if i >= 0 else np.nan) if t <= origin else F[(t - origin).n - 1, jp])
+                base = np.nanmean(base)
+                if not np.isfinite(base):
+                    continue
+                for i, t in enumerate(months):
+                    k = (t - launch).n
+                    if k < 0:
+                        continue
+                    v = (prof["ramp"][k] if k < len(prof["ramp"]) else prof["plateau"]) * base * season.get((r, t.month), 1.0)
+                    F[i, js], Q["p10"][i, js], Q["p90"][i, js] = v, v * prof["p10_multiplier"], v * prof["p90_multiplier"]
+                    rule[i, js] = "new SKU ramp"
+                    if end is not None and t <= end:
+                        f = prof["fade"][min(k, len(prof["fade"]) - 1)]
+                        F[i, jp] *= f
+                        Q["p10"][i, jp] *= f
+                        Q["p90"][i, jp] *= f
+                        rule[i, jp] = "phase-out"
+    eol = sku.map(master.EOL_Date).fillna("").to_numpy()
+    after = (eol[None, :] != "") & (mstr[:, None] > eol[None, :])
+    F[after] = 0
+    for k in Q:
+        Q[k][after] = 0
+    rule[after] = "after end of life"
+    return F, Q, rule
 
 
 def run_window(panel, window, data_dir, use_gbm=True, threads=0):
@@ -206,21 +287,26 @@ def run_window(panel, window, data_dir, use_gbm=True, threads=0):
                               anchor_cells(training, pairs, master, origin, window.horizon))
         raw["blend"] = raw["blend_unanchored"] * factor
         quantiles = {"p10": preds["p10"] * factor, "p90": preds["p90"] * factor}
+        raw["blend_rules"], quantiles, rules = apply_rules(raw["blend"], quantiles, training, pairs, master, panel,
+                                                           origin, window.horizon)
     targets = cut + np.arange(1, window.horizon + 1)
     actual = truth.to_numpy(dtype=float)[targets]
     hh, jj = np.nonzero(np.isfinite(actual))
+    # Report labels only (grouping the scores); the model saw the attributes frozen at the origin.
+    labels = panel.sort_values("month").groupby(["sku", "region"])[["customer", "channel"]].last().reindex(pairs)
     out = pd.DataFrame({
         "window": window.name, "origin": window.origin, "h": hh + 1,
         "month": months[targets[hh]].astype(str),
         "sku": pairs.get_level_values("sku")[jj], "region": pairs.get_level_values("region")[jj],
-        "family": names.family.to_numpy()[jj], "channel": names.channel.to_numpy()[jj],
-        "customer": names.customer.to_numpy()[jj], "actual": actual[hh, jj],
+        "family": names.family.to_numpy()[jj], "channel": labels.channel.to_numpy()[jj],
+        "customer": labels.customer.to_numpy()[jj], "cadence": cadence(training)[jj], "actual": actual[hh, jj],
     })
     for key, values in raw.items():
         out[key] = np.rint(np.maximum(values[hh, jj], 0))
     if quantiles:
-        out["p10"] = np.minimum(np.rint(quantiles["p10"][hh, jj]), out.blend)
-        out["p90"] = np.maximum(np.rint(quantiles["p90"][hh, jj]), out.blend)
+        out["rule"] = rules[hh, jj]
+        out["p10"] = np.minimum(np.rint(quantiles["p10"][hh, jj]), out.blend_rules)
+        out["p90"] = np.maximum(np.rint(quantiles["p90"][hh, jj]), out.blend_rules)
     return out
 
 
@@ -291,7 +377,12 @@ def _protocol(kind, windows, use_gbm):
         "WAPE": "100 x sum|forecast - actual| / sum actual",
         "bias": "100 x sum(forecast - actual) / sum actual",
         "rounding": "forecasts rounded to non-negative whole units before scoring",
-        "settings": "fixed in advance; nothing was tuned on these windows",
+        "metadata": "customer and channel as known at the origin; a series with no record by the origin has neither",
+        "settings": ("model choices (features, settings, blend weights) were made on two internal splits whose target "
+                     "months are Apr 2025 - Oct 2026 and then checked on these windows, so these windows are not "
+                     "untouched; selection_overlap gives the target months each window shares with those splits"),
+        "selection_overlap": {w.name: f"{sum(str(pd.Period(w.origin, 'M') + h) in SELECTION_MONTHS for h in range(1, w.horizon + 1))} of {w.horizon} target months"
+                              for w in windows},
     }
     if use_gbm:
         p["lightgbm"] = {"training_origins": f"every {gbm.STEP} months within the {gbm.LOOKBACK} months before the origin",
@@ -308,7 +399,14 @@ def _protocol(kind, windows, use_gbm):
         p["training_exclusions"] = [e["why"] + ": " + ", ".join(e["months"]) for e in TRAINING_EXCLUSIONS]
         p["lightgbm"]["second_model"] = (f"Tweedie (power {gbm.TWEEDIE_POWER}) on raw demand; P50 = "
                                          f"{1 - gbm.TWEEDIE_SHARE:.1f} x L1 model + {gbm.TWEEDIE_SHARE:.1f} x Tweedie model")
-        p["P10_P90"] = "LightGBM quantile models (alpha 0.1 and 0.9), widened where needed to contain the blend"
+        p["P10_P90"] = ("LightGBM quantile models (alpha 0.1 and 0.9), scaled by the level anchor, adjusted by the business "
+                        "rules and widened where needed to contain the submitted forecast; coverage is after the rules")
+        p["business_rules"] = ("submitted model = level-anchored blend + the production rules, applied at each origin in "
+                               "the production order with only data up to it: lost accounts (10+ trailing months without "
+                               "orders) set to zero, successor ramp-up and predecessor phase-out for successions launching "
+                               "in the window (profile from successions completed by the origin), zero after end of life. "
+                               "The customer-shutdown rule is not scored: its only historical case, the Nexon strike in "
+                               "Europe (Oct-Nov 2023), is the event its factor was measured on")
     if kind == "personal":
         p["note"] = ("Internal only: for our own model choices. Not for the dashboard, report or slides. "
                      "Model changes (macro features, recency weights, shortage handling) and the cadence blend "

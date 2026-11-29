@@ -23,7 +23,13 @@
   "WAPE": "100 x sum|forecast - actual| / sum actual",
   "bias": "100 x sum(forecast - actual) / sum actual",
   "rounding": "forecasts rounded to non-negative whole units before scoring",
-  "settings": "fixed in advance; nothing was tuned on these windows",
+  "metadata": "customer and channel as known at the origin; a series with no record by the origin has neither",
+  "settings": "model choices (features, settings, blend weights) were made on two internal splits whose target months are Apr 2025 - Oct 2026 and then checked on these windows, so these windows are not untouched; selection_overlap gives the target months each window shares with those splits",
+  "selection_overlap": {
+    "Nov 2022–May 2024": "0 of 19 target months",
+    "Nov 2023–May 2025": "2 of 19 target months",
+    "Nov 2024–May 2026": "14 of 19 target months"
+  },
   "lightgbm": {
     "training_origins": "every 2 months within the 36 months before the origin",
     "objective": "L1 on demand / recent level, weighted by recent level and by recency (half-life 12 months)",
@@ -50,5 +56,6 @@
     "Nexon Motor Group strike, Europe (EV-038): 2023-10, 2023-11",
     "Red Sea delays and catch-up, Export to Europe and MEA (EV-039): 2024-01, 2024-02, 2024-03, 2024-04, 2024-05"
   ],
-  "P10_P90": "LightGBM quantile models (alpha 0.1 and 0.9), widened where needed to contain the blend"
+  "P10_P90": "LightGBM quantile models (alpha 0.1 and 0.9), scaled by the level anchor, adjusted by the business rules and widened where needed to contain the submitted forecast; coverage is after the rules",
+  "business_rules": "submitted model = level-anchored blend + the production rules, applied at each origin in the production order with only data up to it: lost accounts (10+ trailing months without orders) set to zero, successor ramp-up and predecessor phase-out for successions launching in the window (profile from successions completed by the origin), zero after end of life. The customer-shutdown rule is not scored: its only historical case, the Nexon strike in Europe (Oct-Nov 2023), is the event its factor was measured on"
 }
